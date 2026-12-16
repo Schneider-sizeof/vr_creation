@@ -7,7 +7,7 @@ class Migration(migrations.Migration):
 
     dependencies = [
         ("portfolio", "0001_initial"),
-        ("services", "0005_fix_case_study_links"),
+        ("services", "0006_fix_case_study_links"),
     ]
 
     operations = [

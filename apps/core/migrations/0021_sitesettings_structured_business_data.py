@@ -6,7 +6,7 @@ from django.db import migrations, models
 class Migration(migrations.Migration):
 
     dependencies = [
-        ("core", "0019_alter_sitesettings_address_and_more"),
+        ("core", "0020_clientlogo_testimonial_alter_sitesettings_address_and_more"),
     ]
 
     operations = [

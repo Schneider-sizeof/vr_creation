@@ -8,6 +8,8 @@ Disallow: /vrcreation_dashboard/
 Disallow: /fr/vrcreation_dashboard/
 Disallow: /en/vrcreation_dashboard/
 Disallow: /ar/vrcreation_dashboard/
+Disallow: /admin/
+Disallow: /accounts/
 Disallow: /i18n/
 
 Sitemap: https://vrcreationcompany.com/sitemap.xml

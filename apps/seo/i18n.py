@@ -17,7 +17,7 @@ from django.utils import translation
 
 LANG_CODES = [code for code, _name in settings.LANGUAGES]
 HREFLANG_MAP = {'fr': 'fr-MA', 'en': 'en', 'ar': 'ar-MA'}
-SEO_OBJECT_KEYS = ('seo_object', 'service', 'project', 'article', 'case_study', 'promotion', 'sector_page')
+SEO_OBJECT_KEYS = ('seo_object', 'service', 'project', 'article', 'case_study', 'promotion', 'sector_page', 'city')
 
 
 def object_url(obj, lang):

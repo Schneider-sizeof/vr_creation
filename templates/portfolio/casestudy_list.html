@@ -1,5 +1,9 @@
 {% extends "base.html" %}
-{% load i18n media_tags %}
+{% load i18n static media_tags seo_tags %}
+
+{% block jsonld_extra %}
+{% jsonld_breadcrumb "Études de cas" "" %}
+{% endblock %}
 
 {% block content %}
 {% trans "Études de cas : projets 3D et visites virtuelles" as page_title %}

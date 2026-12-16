@@ -49,7 +49,7 @@ def fix_links(apps, schema_editor):
 
 class Migration(migrations.Migration):
     dependencies = [
-        ('services', '0004_sync_service_slug_translations'),
+        ('services', '0005_city'),
         ('portfolio', '0001_initial'),
     ]
     operations = [migrations.RunPython(fix_links, migrations.RunPython.noop)]

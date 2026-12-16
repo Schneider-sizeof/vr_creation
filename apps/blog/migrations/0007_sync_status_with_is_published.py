@@ -14,5 +14,5 @@ def sync(apps, schema_editor):
 
 
 class Migration(migrations.Migration):
-    dependencies = [('blog', '0005_seed_draft_article_briefs')]
+    dependencies = [('blog', '0006_seed_draft_article_briefs')]
     operations = [migrations.RunPython(sync, migrations.RunPython.noop)]

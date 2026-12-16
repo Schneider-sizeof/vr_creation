@@ -253,3 +253,14 @@ IMAGE_AUTO_OPTIMIZE = os.environ.get('IMAGE_AUTO_OPTIMIZE', 'True').lower() in (
 # Google Tag Manager (loaded with Consent Mode v2, after page load)
 # =============================================================================
 GTM_ID = os.environ.get('GTM_ID', 'GTM-5XMMF7G5')
+
+# =============================================================================
+# CRM widget (crm.vrcreationcompany.com) — loaded on every public page in
+# production before this setting existed (added outside git). The key is the
+# public widget key embedded in the page, not a secret. Set CRM_WIDGET_ENABLED=False
+# to turn it off; override the URL / key / mode through the environment.
+# =============================================================================
+CRM_WIDGET_ENABLED = os.environ.get('CRM_WIDGET_ENABLED', 'True').lower() in ('true', '1', 'yes')
+CRM_WIDGET_SRC = os.environ.get('CRM_WIDGET_SRC', 'https://crm.vrcreationcompany.com/api/widget.js')
+CRM_WIDGET_KEY = os.environ.get('CRM_WIDGET_KEY', 'a9cb6a3d6417a3a037c2563b7677ce4e5a8b6a03')
+CRM_WIDGET_MODE = os.environ.get('CRM_WIDGET_MODE', 'connect')

@@ -3,8 +3,11 @@ Django Sitemaps for VR Creation Company.
 Includes all content types with full multilingual support (French, English, Arabic)
 and hreflang alternate links for Google Search Console.
 """
+from django.conf import settings
 from django.contrib.sitemaps import Sitemap
 from django.urls import reverse
+
+from apps.seo.i18n import HREFLANG_MAP
 
 from apps.services.models import Service
 from apps.portfolio.models import Project, CaseStudy
@@ -23,6 +26,22 @@ class BaseVRSitemap(Sitemap):
     def get_domain(self, site=None):
         return 'vrcreationcompany.com'
 
+    def _urls(self, page, protocol, domain):
+        """Align the sitemap alternates with the <link rel="alternate"> tags of
+        the pages: same hreflang codes (fr-MA / en / ar-MA) and an x-default that
+        points to the French URL. Django's default x-default strips the language
+        prefix, which here is only a redirect (prefix_default_language=True)."""
+        urls = super()._urls(page, protocol, domain)
+        for url in urls:
+            alternates = url.get('alternates') or []
+            by_lang = {a['lang_code']: a['location'] for a in alternates if a['lang_code'] != 'x-default'}
+            for alt in alternates:
+                if alt['lang_code'] == 'x-default':
+                    alt['location'] = by_lang.get(settings.LANGUAGE_CODE) or next(iter(by_lang.values()), alt['location'])
+                else:
+                    alt['lang_code'] = HREFLANG_MAP.get(alt['lang_code'], alt['lang_code'])
+        return urls
+
 
 class StaticViewSitemap(BaseVRSitemap):
     """Main static pages sitemap."""
@@ -38,6 +57,7 @@ class StaticViewSitemap(BaseVRSitemap):
         ('core:home', 'home'),
         ('core:about', 'about'),
         ('services:list', 'services'),
+        ('services:city_hub', 'city_hub'),
         ('portfolio:project_list', 'portfolio'),
         ('portfolio:casestudy_list', 'case_studies'),
         ('portfolio:virtual_tours', 'virtual_tours'),
@@ -60,7 +80,7 @@ class StaticViewSitemap(BaseVRSitemap):
 
 
 class LegalViewSitemap(BaseVRSitemap):
-    """Legal & compliance pages sitemap."""
+    """Legal & compliance pages sitemap — dynamically excludes any page marked no_index."""
     priority = 0.3
     changefreq = 'yearly'
 
@@ -160,9 +180,23 @@ class SectorPageSitemap(BaseVRSitemap):
         return obj.updated_at
 
 
+class CitySitemap(BaseVRSitemap):
+    """City / Service areas landing pages sitemap."""
+    changefreq = 'weekly'
+    priority = 0.85
+
+    def items(self):
+        from apps.services.models import City
+        return City.objects.filter(is_published=True).order_by('order')
+
+    def lastmod(self, obj):
+        return obj.updated_at
+
+
 VR_SITEMAPS = {
     'static': StaticViewSitemap,
     'services': ServiceSitemap,
+    'cities': CitySitemap,
     'projects': ProjectSitemap,
     'case_studies': CaseStudySitemap,
     'articles': ArticleSitemap,

@@ -137,3 +137,62 @@ class TextRepairTests(TestCase):
         self.assertEqual(repair_mojibake('Ø§Ù\x81ØªØ±Ø§Ø¶ÙŠØ©'), 'افتراضية')
         self.assertEqual(repair_mojibake('Déjà correct'), 'Déjà correct')
         self.assertEqual(repair_mojibake(None), None)
+
+
+class MergedProductionFeatureTests(TestCase):
+    """Features coming from the production branch (city pages, CRM widget)
+    combined with the SEO rules of this branch."""
+
+    def setUp(self):
+        cache.clear()
+        from apps.services.models import City
+        common = dict(intro_text='Intro', market_description='Marché', typical_projects='- Projet A\n- Projet B',
+                      services_tailored='- Service A', intervention_logistics='Logistique', is_published=True)
+        self.city = City.objects.create(
+            name='Tétouan', name_fr='Tétouan', name_en='Tetouan', name_ar='تطوان',
+            slug='tetouan', slug_fr='tetouan', slug_en='tetouan', slug_ar='tetouan',
+            region='Tanger-Tétouan-Al Hoceïma', meta_title_fr='Visites virtuelles à Tétouan',
+            meta_title_en='Virtual tours in Tetouan', **common)
+
+    def test_city_page_hreflang_canonical_and_schema(self):
+        for lang in ('fr', 'en', 'ar'):
+            resp = self.client.get(f'/{lang}/zones-intervention/tetouan/')
+            self.assertEqual(resp.status_code, 200, lang)
+            html = resp.content.decode()
+            self.assertEqual(canonical(html), f'https://vrcreationcompany.com/{lang}/zones-intervention/tetouan/')
+            self.assertEqual(set(alternates(html)), {'fr-MA', 'en', 'ar-MA', 'x-default'})
+            # The city Service points to the single business entity (no fake local branch).
+            self.assertIn('"provider":{"@id":"https://vrcreationcompany.com/#organization"}', html)
+        html = self.client.get('/en/zones-intervention/tetouan/').content.decode()
+        self.assertIn('<title>Virtual tours in Tetouan', html)
+
+    def test_city_pages_in_sitemap(self):
+        xml = self.client.get('/sitemap.xml').content.decode()
+        self.assertIn('<loc>https://vrcreationcompany.com/fr/zones-intervention/tetouan/</loc>', xml)
+        self.assertIn('<loc>https://vrcreationcompany.com/ar/zones-intervention/</loc>', xml)
+        # Sitemap alternates use the same hreflang codes and x-default as the pages.
+        self.assertIn('hreflang="ar-MA" href="https://vrcreationcompany.com/ar/zones-intervention/tetouan/"', xml)
+        self.assertIn('hreflang="x-default" href="https://vrcreationcompany.com/fr/zones-intervention/tetouan/"', xml)
+        self.assertNotIn('hreflang="fr" ', xml)
+        self.assertNotIn('href="https://vrcreationcompany.com/zones-intervention/', xml)
+
+    def test_single_website_node(self):
+        html = self.client.get('/fr/').content.decode()
+        self.assertEqual(html.count('"@id":"https://vrcreationcompany.com/#website"'), 1)
+
+    def test_crm_widget_loaded_and_configurable(self):
+        html = self.client.get('/fr/').content.decode()
+        self.assertIn('src="https://crm.vrcreationcompany.com/api/widget.js"', html)
+        self.assertIn('data-mode="connect"', html)
+        with self.settings(CRM_WIDGET_ENABLED=False):
+            self.assertNotIn('crm.vrcreationcompany.com', self.client.get('/fr/').content.decode())
+
+    def test_service_detail_faq_fallback_and_attribution(self):
+        from apps.services.models import Service
+        Service.objects.create(title='Test', title_fr='Test', slug='service-test', slug_fr='service-test',
+                               short_description='Desc', is_active=True)
+        resp = self.client.get('/fr/services/service-test/')
+        self.assertEqual(resp.status_code, 200)
+        html = resp.content.decode()
+        self.assertIn('"@type":"FAQPage"', html)
+        self.assertIn('?service=service-test', html)

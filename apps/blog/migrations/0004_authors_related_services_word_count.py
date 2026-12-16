@@ -7,8 +7,8 @@ from django.db import migrations, models
 class Migration(migrations.Migration):
 
     dependencies = [
-        ("blog", "0002_article_ai_generated_article_status"),
-        ("services", "0005_fix_case_study_links"),
+        ("blog", "0003_article_meta_description_article_meta_description_ar_and_more"),
+        ("services", "0006_fix_case_study_links"),
     ]
 
     operations = [

@@ -57,5 +57,5 @@ def fill(apps, schema_editor):
 
 
 class Migration(migrations.Migration):
-    dependencies = [('services', '0005_fix_case_study_links')]
+    dependencies = [('services', '0006_fix_case_study_links')]
     operations = [migrations.RunPython(fill, migrations.RunPython.noop)]

@@ -12,7 +12,7 @@
     {# Hreflang alternates #}
     {% hreflang_tags %}
 
-    {# JSON-LD LocalBusiness (all pages & locales) #}
+    {# JSON-LD business entity + WebSite graph (all pages & locales) #}
     {% jsonld_local_business %}
 
     {# Page-specific JSON-LD #}
@@ -125,5 +125,8 @@
     {% endif %}
 
     {% block extra_js %}{% endblock %}
+
+    {# CRM widget (crm.vrcreationcompany.com) — settings CRM_WIDGET_* #}
+    {% if crm_widget %}<script src="{{ crm_widget.src }}" data-key="{{ crm_widget.key }}" data-mode="{{ crm_widget.mode }}" defer></script>{% endif %}
 </body>
 </html>

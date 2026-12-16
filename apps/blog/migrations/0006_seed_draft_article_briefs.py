@@ -144,7 +144,7 @@ def unseed(apps, schema_editor):
 
 class Migration(migrations.Migration):
     dependencies = [
-        ('blog', '0004_recompute_reading_time'),
-        ('services', '0005_fix_case_study_links'),
+        ('blog', '0005_recompute_reading_time'),
+        ('services', '0006_fix_case_study_links'),
     ]
     operations = [migrations.RunPython(seed, unseed)]

@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: VR Creation 1.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-16 21:55+0100\n"
+"POT-Creation-Date: 2026-12-16 22:29+0100\n"
 "Language: fr\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -19,40 +19,45 @@ msgstr "Maillage interne"
 msgid "Contenu"
 msgstr "Contenu"
 
-#: apps/blog/admin.py:85
+#: apps/blog/admin.py:85 apps/sectors/admin.py:26 apps/services/admin.py:34
+#: apps/services/admin.py:73
+msgid "Optimisation SEO"
+msgstr "Optimisation SEO"
+
+#: apps/blog/admin.py:89
 msgid "Dates système"
 msgstr "Dates système"
 
-#: apps/blog/admin.py:91 apps/sectors/admin.py:29
+#: apps/blog/admin.py:95 apps/sectors/admin.py:29
 msgid "Langues prêtes"
 msgstr "Langues prêtes"
 
-#: apps/blog/admin.py:102 apps/blog/models.py:49 apps/blog/models.py:81
-#: apps/sectors/models.py:28
+#: apps/blog/admin.py:106 apps/blog/models.py:49 apps/blog/models.py:89
+#: apps/sectors/models.py:28 apps/services/models.py:143
 msgid "Publié"
 msgstr "Publié"
 
-#: apps/blog/admin.py:107 apps/blog/models.py:48 apps/sectors/models.py:28
+#: apps/blog/admin.py:111 apps/blog/models.py:48 apps/sectors/models.py:28
 #: templates/admin/blog/article/generate_ai.html:173
 msgid "Brouillon"
 msgstr "Brouillon"
 
-#: apps/blog/admin.py:109 apps/blog/models.py:79 apps/contact/admin.py:33
+#: apps/blog/admin.py:113 apps/blog/models.py:87 apps/contact/admin.py:33
 #: apps/sectors/models.py:32
 msgid "Statut"
 msgstr "Statut"
 
-#: apps/blog/admin.py:119
+#: apps/blog/admin.py:123
 msgid "IA"
 msgstr "IA"
 
-#: apps/blog/admin.py:128 apps/core/admin.py:111 apps/core/admin.py:130
+#: apps/blog/admin.py:132 apps/core/admin.py:111 apps/core/admin.py:130
 #: apps/portfolio/admin.py:63 apps/portfolio/admin.py:93
 #: apps/services/admin.py:50
 msgid "Aperçu"
 msgstr "Aperçu"
 
-#: apps/blog/admin.py:244
+#: apps/blog/admin.py:248
 #, python-format
 msgid ""
 "✨ L'article IA <strong>« %(title)s »</strong> a été généré avec succès en "
@@ -63,32 +68,32 @@ msgstr ""
 "mode <strong>Brouillon</strong>. Vous pouvez maintenant le relire et "
 "l'éditer."
 
-#: apps/blog/admin.py:254
+#: apps/blog/admin.py:258
 #, python-format
 msgid "Configuration requise : %(msg)s"
 msgstr "Configuration requise : %(msg)s"
 
-#: apps/blog/admin.py:259
+#: apps/blog/admin.py:263
 #, python-format
 msgid "Délai d'attente dépassé : %(msg)s"
 msgstr "Délai d'attente dépassé : %(msg)s"
 
-#: apps/blog/admin.py:264
+#: apps/blog/admin.py:268
 #, python-format
 msgid "Limite de requêtes : %(msg)s"
 msgstr "Limite de requêtes : %(msg)s"
 
-#: apps/blog/admin.py:269
+#: apps/blog/admin.py:273
 #, python-format
 msgid "Erreur IA Gemini : %(msg)s"
 msgstr "Erreur IA Gemini : %(msg)s"
 
-#: apps/blog/admin.py:275
+#: apps/blog/admin.py:279
 #, python-format
 msgid "Une erreur inattendue est survenue : %(msg)s"
 msgstr "Une erreur inattendue est survenue : %(msg)s"
 
-#: apps/blog/admin.py:283 templates/admin/blog/article/generate_ai.html:154
+#: apps/blog/admin.py:287 templates/admin/blog/article/generate_ai.html:154
 msgid "Générateur d'articles IA"
 msgstr "Générateur d'articles IA"
 
@@ -202,11 +207,11 @@ msgstr "Slug"
 msgid "Description"
 msgstr "Description"
 
-#: apps/blog/models.py:17 templates/blog/article_list.html:12
+#: apps/blog/models.py:17 templates/blog/article_list.html:16
 msgid "Catégories"
 msgstr "Catégories"
 
-#: apps/blog/models.py:29
+#: apps/blog/models.py:29 apps/core/models.py:548
 msgid "Fonction"
 msgstr "Fonction"
 
@@ -223,7 +228,7 @@ msgid "Profil public (LinkedIn, site…)"
 msgstr "Profil public (LinkedIn, site…)"
 
 #: apps/blog/models.py:33 apps/core/models.py:321 apps/core/models.py:348
-#: apps/core/models.py:424 apps/services/models.py:34
+#: apps/core/models.py:424 apps/core/models.py:571 apps/services/models.py:34
 msgid "Actif"
 msgstr "Actif"
 
@@ -268,49 +273,75 @@ msgstr "Extrait"
 msgid "Résumé de l'article (max 500 caractères)"
 msgstr "Résumé de l'article (max 500 caractères)"
 
-#: apps/blog/models.py:75 apps/core/models.py:404 apps/portfolio/models.py:39
+#: apps/blog/models.py:75 apps/sectors/models.py:62 apps/seo/models.py:16
+#: apps/seo/models.py:48 apps/services/models.py:26
+msgid "Titre SEO"
+msgstr "Titre SEO"
+
+#: apps/blog/models.py:76
+msgid ""
+"Titre pour les moteurs de recherche (max 70 caractères). Laisser vide pour "
+"utiliser le titre de l'article."
+msgstr ""
+"Titre pour les moteurs de recherche (max 70 caractères). Laisser vide pour "
+"utiliser le titre de l'article."
+
+#: apps/blog/models.py:79 apps/sectors/models.py:63 apps/seo/models.py:17
+#: apps/seo/models.py:49 apps/services/models.py:30
+msgid "Description SEO"
+msgstr "Description SEO"
+
+#: apps/blog/models.py:80
+msgid ""
+"Description pour les moteurs de recherche (max 160 caractères). Laisser vide"
+" pour utiliser l'extrait."
+msgstr ""
+"Description pour les moteurs de recherche (max 160 caractères). Laisser vide"
+" pour utiliser l'extrait."
+
+#: apps/blog/models.py:83 apps/core/models.py:404 apps/portfolio/models.py:39
 #: apps/portfolio/models.py:125 apps/sectors/models.py:60
 #: apps/services/models.py:23
 msgid "Image principale"
 msgstr "Image principale"
 
-#: apps/blog/models.py:77
+#: apps/blog/models.py:85
 msgid "Date de publication"
 msgstr "Date de publication"
 
-#: apps/blog/models.py:82
+#: apps/blog/models.py:90
 msgid "Généré par IA"
 msgstr "Généré par IA"
 
-#: apps/blog/models.py:84
+#: apps/blog/models.py:92
 msgid "Temps de lecture (min)"
 msgstr "Temps de lecture (min)"
 
-#: apps/blog/models.py:85
+#: apps/blog/models.py:93
 msgid "Calculé automatiquement à l'enregistrement (≈ 200 mots/min)."
 msgstr "Calculé automatiquement à l'enregistrement (≈ 200 mots/min)."
 
-#: apps/blog/models.py:87
+#: apps/blog/models.py:95
 msgid "Nombre de mots"
 msgstr "Nombre de mots"
 
-#: apps/blog/models.py:88 apps/core/models.py:448 apps/portfolio/models.py:63
+#: apps/blog/models.py:96 apps/core/models.py:448 apps/portfolio/models.py:63
 #: apps/portfolio/models.py:128 apps/sectors/models.py:65
 #: apps/services/models.py:35
 msgid "Créé le"
 msgstr "Créé le"
 
-#: apps/blog/models.py:89 apps/core/models.py:449 apps/portfolio/models.py:64
+#: apps/blog/models.py:97 apps/core/models.py:449 apps/portfolio/models.py:64
 #: apps/portfolio/models.py:129 apps/sectors/models.py:66
 #: apps/services/models.py:36
 msgid "Modifié le"
 msgstr "Modifié le"
 
-#: apps/blog/models.py:92
+#: apps/blog/models.py:100
 msgid "Article"
 msgstr "Article"
 
-#: apps/blog/models.py:93 templates/admin/blog/article/generate_ai.html:153
+#: apps/blog/models.py:101 templates/admin/blog/article/generate_ai.html:153
 msgid "Articles"
 msgstr "Articles"
 
@@ -323,7 +354,7 @@ msgid "Expéditeur"
 msgstr "Expéditeur"
 
 #: apps/contact/admin.py:24 apps/contact/models.py:28
-#: templates/contact/contact.html:133
+#: templates/contact/contact.html:153
 msgid "Message"
 msgstr "Message"
 
@@ -335,23 +366,23 @@ msgstr "Origine du lead"
 msgid "Canal"
 msgstr "Canal"
 
-#: apps/contact/forms.py:44 templates/contact/contact.html:99
+#: apps/contact/forms.py:44 templates/contact/contact.html:119
 msgid "Votre nom complet"
 msgstr "Votre nom complet"
 
-#: apps/contact/forms.py:49 templates/contact/contact.html:104
+#: apps/contact/forms.py:49 templates/contact/contact.html:124
 msgid "votre@email.com"
 msgstr "votre@email.com"
 
-#: apps/contact/forms.py:54 templates/contact/contact.html:112
+#: apps/contact/forms.py:54 templates/contact/contact.html:132
 msgid "Votre numéro de téléphone"
 msgstr "Votre numéro de téléphone"
 
-#: apps/contact/forms.py:59 templates/contact/contact.html:128
+#: apps/contact/forms.py:59 templates/contact/contact.html:148
 msgid "Sujet de votre message"
 msgstr "Sujet de votre message"
 
-#: apps/contact/forms.py:68 templates/contact/contact.html:134
+#: apps/contact/forms.py:68 templates/contact/contact.html:154
 msgid "Décrivez votre projet..."
 msgstr "Décrivez votre projet..."
 
@@ -387,24 +418,24 @@ msgstr "Événementiel"
 msgid "Autre"
 msgstr "Autre"
 
-#: apps/contact/models.py:20 templates/contact/contact.html:98
+#: apps/contact/models.py:20 templates/contact/contact.html:118
 msgid "Nom complet"
 msgstr "Nom complet"
 
-#: apps/contact/models.py:21 templates/contact/contact.html:49
-#: templates/contact/contact.html:103 templates/core/legal_notices.html:21
-#: templates/core/promotion_detail.html:433
+#: apps/contact/models.py:21 templates/contact/contact.html:66
+#: templates/contact/contact.html:123 templates/core/legal_notices.html:25
+#: templates/core/promotion_detail.html:437
 msgid "Email"
 msgstr "Email"
 
 #: apps/contact/models.py:22 apps/core/models.py:47
-#: templates/contact/contact.html:37 templates/contact/contact.html:111
-#: templates/core/legal_notices.html:20
-#: templates/core/promotion_detail.html:419
+#: templates/contact/contact.html:54 templates/contact/contact.html:131
+#: templates/core/legal_notices.html:24
+#: templates/core/promotion_detail.html:423
 msgid "Téléphone"
 msgstr "Téléphone"
 
-#: apps/contact/models.py:23 templates/contact/contact.html:127
+#: apps/contact/models.py:23 templates/contact/contact.html:147
 msgid "Sujet"
 msgstr "Sujet"
 
@@ -453,7 +484,7 @@ msgid "Recherche organique"
 msgstr "Recherche organique"
 
 #: apps/contact/models.py:67 apps/core/admin.py:35
-#: templates/core/promotion_detail.html:290
+#: templates/core/promotion_detail.html:294
 msgid "Réseaux sociaux"
 msgstr "Réseaux sociaux"
 
@@ -487,7 +518,7 @@ msgstr ""
 msgid "Identité du site"
 msgstr "Identité du site"
 
-#: apps/core/admin.py:23 templates/partials/footer.html:71
+#: apps/core/admin.py:23 templates/partials/footer.html:72
 msgid "Coordonnées"
 msgstr "Coordonnées"
 
@@ -555,8 +586,8 @@ msgstr "Favicon"
 msgid "Email de contact"
 msgstr "Email de contact"
 
-#: apps/core/models.py:50 templates/contact/contact.html:25
-#: templates/core/promotion_detail.html:412
+#: apps/core/models.py:50 templates/contact/contact.html:29
+#: templates/core/promotion_detail.html:416
 msgid "Adresse"
 msgstr "Adresse"
 
@@ -703,8 +734,8 @@ msgstr "TikTok"
 msgid "Behance"
 msgstr "Behance"
 
-#: apps/core/models.py:127 templates/core/promotion_detail.html:426
-#: templates/core/promotion_detail.html:427
+#: apps/core/models.py:127 templates/core/promotion_detail.html:430
+#: templates/core/promotion_detail.html:431
 msgid "WhatsApp"
 msgstr "WhatsApp"
 
@@ -756,7 +787,7 @@ msgstr "Longitude"
 msgid "Fiche Google Business Profile"
 msgstr "Fiche Google Business Profile"
 
-#: apps/core/models.py:155 templates/core/about.html:178
+#: apps/core/models.py:155 templates/core/about.html:182
 msgid "Zone d'intervention"
 msgstr "Zone d'intervention"
 
@@ -947,7 +978,7 @@ msgstr ""
 "d'autres pages."
 
 #: apps/core/models.py:430 templates/core/home.html:433
-#: templates/core/promotions_list.html:51
+#: templates/core/promotions_list.html:55
 msgid "Personnalisable"
 msgstr "Personnalisable"
 
@@ -1000,8 +1031,8 @@ msgstr ""
 msgid "Promotion"
 msgstr "Promotion"
 
-#: apps/core/models.py:453 templates/core/promotions_list.html:6
-#: templates/partials/footer.html:49 templates/partials/header.html:21
+#: apps/core/models.py:453 templates/core/promotions_list.html:10
+#: templates/partials/footer.html:50 templates/partials/header.html:21
 #: templates/partials/header.html:91
 msgid "Promotions"
 msgstr "Promotions"
@@ -1034,11 +1065,11 @@ msgstr "Prestations incluses"
 msgid "Fonctionnalité / Critère"
 msgstr "Fonctionnalité / Critère"
 
-#: apps/core/models.py:512 templates/core/promotion_detail.html:335
+#: apps/core/models.py:512 templates/core/promotion_detail.html:339
 msgid "Sans VR Creation"
 msgstr "Sans VR Creation"
 
-#: apps/core/models.py:513 templates/core/promotion_detail.html:336
+#: apps/core/models.py:513 templates/core/promotion_detail.html:340
 msgid "Avec VR Creation"
 msgstr "Avec VR Creation"
 
@@ -1061,6 +1092,70 @@ msgstr "Étape de l’offre"
 #: apps/core/models.py:537
 msgid "Étapes de l’offre"
 msgstr "Étapes de l’offre"
+
+#: apps/core/models.py:546
+msgid "Nom du client"
+msgstr "Nom du client"
+
+#: apps/core/models.py:547
+msgid "Entreprise / Établissement"
+msgstr "Entreprise / Établissement"
+
+#: apps/core/models.py:549
+msgid "Témoignage"
+msgstr "Témoignage"
+
+#: apps/core/models.py:550
+msgid "Projet concerné"
+msgstr "Projet concerné"
+
+#: apps/core/models.py:551
+msgid "Photo / Logo client"
+msgstr "Photo / Logo client"
+
+#: apps/core/models.py:552
+msgid "Note (sur 5)"
+msgstr "Note (sur 5)"
+
+#: apps/core/models.py:553
+msgid "Actif / Publié"
+msgstr "Actif / Publié"
+
+#: apps/core/models.py:554 apps/core/models.py:572 apps/services/models.py:142
+msgid "Ordre d'affichage"
+msgstr "Ordre d'affichage"
+
+#: apps/core/models.py:555 apps/services/models.py:145
+msgid "Date de création"
+msgstr "Date de création"
+
+#: apps/core/models.py:558
+msgid "Témoignage client"
+msgstr "Témoignage client"
+
+#: apps/core/models.py:559
+msgid "Témoignages clients"
+msgstr "Témoignages clients"
+
+#: apps/core/models.py:568
+msgid "Nom de l'entreprise"
+msgstr "Nom de l'entreprise"
+
+#: apps/core/models.py:569
+msgid "Logo (format PNG transparent ou SVG)"
+msgstr "Logo (format PNG transparent ou SVG)"
+
+#: apps/core/models.py:570
+msgid "Site web (optionnel)"
+msgstr "Site web (optionnel)"
+
+#: apps/core/models.py:575
+msgid "Logo client / Partenaire"
+msgstr "Logo client / Partenaire"
+
+#: apps/core/models.py:576
+msgid "Logos clients / Partenaires"
+msgstr "Logos clients / Partenaires"
 
 #: apps/core/urls.py:13
 msgid "a-propos/"
@@ -1095,8 +1190,8 @@ msgid "Visite virtuelle"
 msgstr "Visite virtuelle"
 
 #: apps/portfolio/models.py:17 apps/portfolio/models.py:31
-#: apps/portfolio/models.py:114 templates/contact/contact.html:116
-#: templates/portfolio/project_detail.html:155
+#: apps/portfolio/models.py:114 templates/contact/contact.html:136
+#: templates/portfolio/casestudy_detail.html:29
 msgid "Secteur"
 msgstr "Secteur"
 
@@ -1105,7 +1200,7 @@ msgstr "Secteur"
 msgid "Secteurs"
 msgstr "Secteurs"
 
-#: apps/portfolio/models.py:33 templates/portfolio/project_detail.html:143
+#: apps/portfolio/models.py:33
 msgid "Client"
 msgstr "Client"
 
@@ -1129,7 +1224,7 @@ msgstr "URL visite virtuelle"
 msgid "URL iframe de la visite virtuelle 360° (Pannellum, Matterport, etc.)"
 msgstr "URL iframe de la visite virtuelle 360° (Pannellum, Matterport, etc.)"
 
-#: apps/portfolio/models.py:46 templates/portfolio/project_detail.html:203
+#: apps/portfolio/models.py:46 templates/portfolio/project_detail.html:239
 msgid "Date de réalisation"
 msgstr "Date de réalisation"
 
@@ -1141,7 +1236,7 @@ msgstr "Localisation (ville)"
 msgid "Ex. : Tanger. Laisser vide si non communicable."
 msgstr "Ex. : Tanger. Laisser vide si non communicable."
 
-#: apps/portfolio/models.py:52 templates/portfolio/project_detail.html:179
+#: apps/portfolio/models.py:52 templates/portfolio/project_detail.html:215
 msgid "Services réalisés"
 msgstr "Services réalisés"
 
@@ -1207,7 +1302,7 @@ msgstr "Projet lié"
 msgid "Problème / Contexte"
 msgstr "Problème / Contexte"
 
-#: apps/portfolio/models.py:122 templates/portfolio/casestudy_detail.html:60
+#: apps/portfolio/models.py:122 templates/portfolio/casestudy_detail.html:86
 msgid "Résultat"
 msgstr "Résultat"
 
@@ -1221,7 +1316,7 @@ msgstr "Date"
 
 #: apps/portfolio/models.py:133 templates/partials/footer.html:45
 #: templates/partials/header.html:18 templates/partials/header.html:88
-#: templates/portfolio/casestudy_list.html:6
+#: templates/portfolio/casestudy_list.html:10
 msgid "Études de cas"
 msgstr "Études de cas"
 
@@ -1236,10 +1331,6 @@ msgstr "etudes-de-cas/"
 #: apps/portfolio/urls.py:16
 msgid "visites-virtuelles/"
 msgstr "visites-virtuelles/"
-
-#: apps/sectors/admin.py:26 apps/services/admin.py:34
-msgid "Optimisation SEO"
-msgstr "Optimisation SEO"
 
 #: apps/sectors/models.py:30
 msgid "Titre (H1)"
@@ -1306,16 +1397,6 @@ msgstr "Ajoute automatiquement les réalisations de ce secteur."
 msgid "Secteur pré-rempli dans le formulaire"
 msgstr "Secteur pré-rempli dans le formulaire"
 
-#: apps/sectors/models.py:62 apps/seo/models.py:16 apps/seo/models.py:48
-#: apps/services/models.py:26
-msgid "Titre SEO"
-msgstr "Titre SEO"
-
-#: apps/sectors/models.py:63 apps/seo/models.py:17 apps/seo/models.py:49
-#: apps/services/models.py:30
-msgid "Description SEO"
-msgstr "Description SEO"
-
 #: apps/sectors/models.py:69
 msgid "Page secteur"
 msgstr "Page secteur"
@@ -1340,7 +1421,7 @@ msgstr "Réponse"
 msgid "Question fréquente"
 msgstr "Question fréquente"
 
-#: apps/sectors/models.py:129 templates/core/about.html:202
+#: apps/sectors/models.py:129 templates/core/about.html:206
 #: templates/sectors/sector_detail.html:95
 msgid "Questions fréquentes"
 msgstr "Questions fréquentes"
@@ -1419,13 +1500,29 @@ msgstr "SEO — Métadonnées objet"
 msgid "SEO — Métadonnées objets"
 msgstr "SEO — Métadonnées objets"
 
-#: apps/seo/templatetags/seo_tags.py:312
+#: apps/seo/templatetags/seo_tags.py:364
 #: templates/admin/blog/article/generate_ai.html:151
 #: templates/core/html_sitemap.html:31 templates/partials/footer.html:41
 #: templates/partials/header.html:14 templates/partials/header.html:84
-#: templates/partials/page_hero.html:26
+#: templates/partials/page_hero.html:26 templates/services/city_detail.html:22
 msgid "Accueil"
 msgstr "Accueil"
+
+#: apps/seo/templatetags/seo_tags.py:558
+msgid "Modélisation 3D, rendus et visites virtuelles 360°"
+msgstr "Modélisation 3D, rendus et visites virtuelles 360°"
+
+#: apps/services/admin.py:63
+msgid "Identité & En-tête"
+msgstr "Identité & En-tête"
+
+#: apps/services/admin.py:66
+msgid "Contenu spécifique"
+msgstr "Contenu spécifique"
+
+#: apps/services/admin.py:69
+msgid "Foire aux questions (FAQ)"
+msgstr "Foire aux questions (FAQ)"
 
 #: apps/services/faq.py:9
 msgid "Quels documents sont nécessaires pour démarrer un projet 3D ?"
@@ -1571,7 +1668,7 @@ msgstr ""
 "Contactez notre équipe via le formulaire de devis ou par téléphone. Nous "
 "étudions votre projet sous 24h et vous remettons une proposition détaillée."
 
-#: apps/services/faq.py:39 templates/core/about.html:215
+#: apps/services/faq.py:39 templates/core/about.html:219
 msgid "Intervenez-vous en dehors de Tanger ?"
 msgstr "Intervenez-vous en dehors de Tanger ?"
 
@@ -1630,6 +1727,98 @@ msgstr "Image du service"
 #: apps/services/models.py:115
 msgid "Images du service"
 msgstr "Images du service"
+
+#: apps/services/models.py:124
+msgid "Nom de la ville"
+msgstr "Nom de la ville"
+
+#: apps/services/models.py:125
+msgid "Slug URL"
+msgstr "Slug URL"
+
+#: apps/services/models.py:126
+msgid "Région / Province"
+msgstr "Région / Province"
+
+#: apps/services/models.py:127
+msgid "Titre Hero (H1)"
+msgstr "Titre Hero (H1)"
+
+#: apps/services/models.py:128
+msgid "Sous-titre Hero"
+msgstr "Sous-titre Hero"
+
+#: apps/services/models.py:129
+msgid "Titre SEO (max 60 chars)"
+msgstr "Titre SEO (max 60 chars)"
+
+#: apps/services/models.py:130
+msgid "Meta description SEO (140–160 chars)"
+msgstr "Meta description SEO (140–160 chars)"
+
+#: apps/services/models.py:131
+msgid "Introduction spécifique (120+ mots)"
+msgstr "Introduction spécifique (120+ mots)"
+
+#: apps/services/models.py:132
+msgid "Contexte économique & immobilier local"
+msgstr "Contexte économique & immobilier local"
+
+#: apps/services/models.py:133
+msgid "Quartiers & Repères locaux"
+msgstr "Quartiers & Repères locaux"
+
+#: apps/services/models.py:133
+msgid "Séparés par des virgules"
+msgstr "Séparés par des virgules"
+
+#: apps/services/models.py:134
+msgid "Scénarios de projets types"
+msgstr "Scénarios de projets types"
+
+#: apps/services/models.py:135
+msgid "Déclinaison des 7 services pour cette ville"
+msgstr "Déclinaison des 7 services pour cette ville"
+
+#: apps/services/models.py:136
+msgid "Logistique & Déplacements depuis Tanger"
+msgstr "Logistique & Déplacements depuis Tanger"
+
+#: apps/services/models.py:137
+msgid "Questions fréquentes (FAQ)"
+msgstr "Questions fréquentes (FAQ)"
+
+#: apps/services/models.py:138
+msgid "Villes voisines à lier"
+msgstr "Villes voisines à lier"
+
+#: apps/services/models.py:139
+msgid "Distance depuis Tanger"
+msgstr "Distance depuis Tanger"
+
+#: apps/services/models.py:140
+msgid "Temps de trajet moyen"
+msgstr "Temps de trajet moyen"
+
+#: apps/services/models.py:141
+msgid "Image d'en-tête"
+msgstr "Image d'en-tête"
+
+#: apps/services/models.py:144
+msgid "Ville Hub (Tanger)"
+msgstr "Ville Hub (Tanger)"
+
+#: apps/services/models.py:146
+msgid "Dernière mise à jour"
+msgstr "Dernière mise à jour"
+
+#: apps/services/models.py:149
+msgid "Zone d'intervention (Ville)"
+msgstr "Zone d'intervention (Ville)"
+
+#: apps/services/models.py:150
+msgid "Zones d'intervention (Villes)"
+msgstr "Zones d'intervention (Villes)"
 
 #: apps/services/urls.py:12 apps/services/urls.py:13 apps/services/urls.py:14
 #: apps/services/urls.py:15
@@ -1700,8 +1889,9 @@ msgstr "Annuler et retourner aux articles"
 msgid "Rédaction par IA en cours..."
 msgstr "Rédaction par IA en cours..."
 
-#: templates/base.html:113 templates/contact/contact.html:70
-#: templates/partials/footer.html:91 templates/sectors/sector_detail.html:119
+#: templates/base.html:104 templates/contact/contact.html:90
+#: templates/partials/footer.html:93 templates/sectors/sector_detail.html:119
+#: templates/services/service_detail.html:248
 msgid ""
 "Bonjour VR Creation, je suis intéressé(e) par vos services. Pouvez-vous me "
 "donner plus d'informations ?"
@@ -1709,35 +1899,39 @@ msgstr ""
 "Bonjour VR Creation, je suis intéressé(e) par vos services. Pouvez-vous me "
 "donner plus d'informations ?"
 
-#: templates/base.html:121
+#: templates/base.html:112
 msgid "Retour en haut"
 msgstr "Retour en haut"
 
-#: templates/blog/article_detail.html:21
+#: templates/blog/article_detail.html:36
+msgid "de lecture"
+msgstr "de lecture"
+
+#: templates/blog/article_detail.html:47
 msgid "Mis à jour le"
 msgstr "Mis à jour le"
 
-#: templates/blog/article_detail.html:23
+#: templates/blog/article_detail.html:49
 msgid "min de lecture"
 msgstr "min de lecture"
 
-#: templates/blog/article_detail.html:31
+#: templates/blog/article_detail.html:57
 msgid "À propos de l’auteur"
 msgstr "À propos de l’auteur"
 
-#: templates/blog/article_detail.html:40
+#: templates/blog/article_detail.html:66
 msgid "Voir le profil"
 msgstr "Voir le profil"
 
-#: templates/blog/article_detail.html:47
+#: templates/blog/article_detail.html:73
 msgid "Nos services liés à ce sujet"
 msgstr "Nos services liés à ce sujet"
 
-#: templates/blog/article_detail.html:60
+#: templates/blog/article_detail.html:86
 msgid "Un projet en tête ?"
 msgstr "Un projet en tête ?"
 
-#: templates/blog/article_detail.html:61
+#: templates/blog/article_detail.html:87
 #: templates/sectors/sector_detail.html:114
 msgid ""
 "Décrivez-nous votre besoin : nous revenons vers vous avec une proposition "
@@ -1746,42 +1940,62 @@ msgstr ""
 "Décrivez-nous votre besoin : nous revenons vers vous avec une proposition "
 "adaptée."
 
-#: templates/blog/article_detail.html:62
+#: templates/blog/article_detail.html:89
 #: templates/sectors/sector_detail.html:116
-#: templates/services/service_detail.html:122
+#: templates/services/service_detail.html:243
 msgid "Demander un devis"
 msgstr "Demander un devis"
 
-#: templates/blog/article_detail.html:67
+#: templates/blog/article_detail.html:90
+msgid ""
+"Bonjour VR Creation, j'ai lu votre article de blog et je souhaite des "
+"informations sur vos services."
+msgstr ""
+"Bonjour VR Creation, j'ai lu votre article de blog et je souhaite des "
+"informations sur vos services."
+
+#: templates/blog/article_detail.html:97
 msgid "Retour aux articles"
 msgstr "Retour aux articles"
 
-#: templates/blog/article_detail.html:71
+#: templates/blog/article_detail.html:101
 msgid "Partager :"
 msgstr "Partager :"
 
-#: templates/blog/article_detail.html:83
+#: templates/blog/article_detail.html:102
+msgid "Partager sur LinkedIn"
+msgstr "Partager sur LinkedIn"
+
+#: templates/blog/article_detail.html:103
+msgid "Partager sur Facebook"
+msgstr "Partager sur Facebook"
+
+#: templates/blog/article_detail.html:104
+msgid "Partager sur WhatsApp"
+msgstr "Partager sur WhatsApp"
+
+#: templates/blog/article_detail.html:114
 msgid "À lire aussi"
 msgstr "À lire aussi"
 
-#: templates/blog/article_list.html:5
+#: templates/blog/article_list.html:9
 msgid "Blog : 3D, visites virtuelles et immobilier"
 msgstr "Blog : 3D, visites virtuelles et immobilier"
 
-#: templates/blog/article_list.html:6 templates/partials/footer.html:47
+#: templates/blog/article_list.html:10 templates/partials/footer.html:47
 #: templates/partials/header.html:19 templates/partials/header.html:89
 msgid "Blog"
 msgstr "Blog"
 
-#: templates/blog/article_list.html:13
+#: templates/blog/article_list.html:17
 msgid "Tous"
 msgstr "Tous"
 
-#: templates/blog/article_list.html:43
+#: templates/blog/article_list.html:47
 msgid "Lire la suite"
 msgstr "Lire la suite"
 
-#: templates/blog/article_list.html:49 templates/core/html_sitemap.html:118
+#: templates/blog/article_list.html:53 templates/core/html_sitemap.html:118
 msgid "Aucun article publié pour le moment."
 msgstr "Aucun article publié pour le moment."
 
@@ -1798,40 +2012,59 @@ msgstr ""
 "vous répondrons dans les plus brefs délais."
 
 #: templates/contact/confirmation.html:12 templates/core/404.html:23
-#: templates/core/500.html:23 templates/core/promotions_list.html:80
+#: templates/core/500.html:23 templates/core/promotions_list.html:84
 msgid "Retour à l'accueil"
 msgstr "Retour à l'accueil"
 
-#: templates/contact/contact.html:5
+#: templates/contact/contact.html:9
 msgid "Contactez-nous"
 msgstr "Contactez-nous"
 
-#: templates/contact/contact.html:6 templates/partials/footer.html:50
+#: templates/contact/contact.html:10 templates/partials/footer.html:51
 #: templates/partials/header.html:23 templates/partials/header.html:93
 msgid "Contact"
 msgstr "Contact"
 
-#: templates/contact/contact.html:16
+#: templates/contact/contact.html:20
 msgid "Nos Coordonnées"
 msgstr "Nos Coordonnées"
 
-#: templates/contact/contact.html:58
+#: templates/contact/contact.html:38 templates/core/html_sitemap.html:130
+#: templates/partials/footer.html:49 templates/services/city_detail.html:5
+#: templates/services/city_detail.html:24 templates/services/city_hub.html:5
+#: templates/services/city_hub.html:10
+msgid "Zones d'intervention"
+msgstr "Zones d'intervention"
+
+#: templates/contact/contact.html:40
+msgid ""
+"Tanger, Tétouan, Asilah, Larache, Chefchaouen, Al Hoceima, M'diq, Martil, "
+"Fnideq."
+msgstr ""
+"Tanger, Tétouan, Asilah, Larache, Chefchaouen, Al Hoceima, M'diq, Martil, "
+"Fnideq."
+
+#: templates/contact/contact.html:41
+msgid "Consulter nos zones d'intervention &rarr;"
+msgstr "Consulter nos zones d'intervention &rarr;"
+
+#: templates/contact/contact.html:75
 msgid "Suivez-nous"
 msgstr "Suivez-nous"
 
-#: templates/contact/contact.html:81
+#: templates/contact/contact.html:101
 msgid "Envoyez-nous un message"
 msgstr "Envoyez-nous un message"
 
-#: templates/contact/contact.html:141
+#: templates/contact/contact.html:161
 msgid "Envoyer le message"
 msgstr "Envoyer le message"
 
-#: templates/contact/contact.html:150
+#: templates/contact/contact.html:170
 msgid "Nous trouver"
 msgstr "Nous trouver"
 
-#: templates/contact/contact.html:152 templates/core/about.html:270
+#: templates/contact/contact.html:172 templates/core/about.html:360
 msgid "Localisation VR Creation — Tanger, Maroc"
 msgstr "Localisation VR Creation — Tanger, Maroc"
 
@@ -1935,7 +2168,22 @@ msgstr ""
 " palette complète de services adaptés aux besoins du marché local et "
 "régional."
 
-#: templates/core/about.html:39
+#: templates/core/about.html:35
+#, python-format
+msgid ""
+"Depuis nos bureaux à Tanger, nos équipes interviennent sur l'ensemble du "
+"littoral et de l'arrière-pays du Nord marocain : Tétouan, Asilah, Larache, "
+"Chefchaouen, Al Hoceima, M'diq, Martil et Fnideq. <a href=\"%(hub_url)s\" "
+"class=\"text-primary font-semibold hover:underline\">Découvrez le détail de "
+"nos zones d'intervention &rarr;</a>"
+msgstr ""
+"Depuis nos bureaux à Tanger, nos équipes interviennent sur l'ensemble du "
+"littoral et de l'arrière-pays du Nord marocain : Tétouan, Asilah, Larache, "
+"Chefchaouen, Al Hoceima, M'diq, Martil et Fnideq. <a href=\"%(hub_url)s\" "
+"class=\"text-primary font-semibold hover:underline\">Découvrez le détail de "
+"nos zones d'intervention &rarr;</a>"
+
+#: templates/core/about.html:43
 msgid ""
 "Chaque création est pensée comme une signature visuelle sur mesure, au "
 "service de votre réussite."
@@ -1943,90 +2191,90 @@ msgstr ""
 "Chaque création est pensée comme une signature visuelle sur mesure, au "
 "service de votre réussite."
 
-#: templates/core/about.html:45
+#: templates/core/about.html:49
 msgid "Studio de création 3D et audiovisuel VR Creation à Tanger"
 msgstr "Studio de création 3D et audiovisuel VR Creation à Tanger"
 
-#: templates/core/about.html:59
+#: templates/core/about.html:63
 msgid "Nos valeurs"
 msgstr "Nos valeurs"
 
-#: templates/core/about.html:60
+#: templates/core/about.html:64
 msgid "Les piliers de notre engagement"
 msgstr "Les piliers de notre engagement"
 
-#: templates/core/about.html:81
+#: templates/core/about.html:85
 msgid "Notre expertise"
 msgstr "Notre expertise"
 
-#: templates/core/about.html:82
+#: templates/core/about.html:86
 msgid "Des compétences complètes pour vos projets visuels"
 msgstr "Des compétences complètes pour vos projets visuels"
 
-#: templates/core/about.html:88
+#: templates/core/about.html:92
 msgid "Modélisation 3D"
 msgstr "Modélisation 3D"
 
-#: templates/core/about.html:89
+#: templates/core/about.html:93
 msgid ""
 "Rendus photoréalistes, maquettes interactives, perspectives architecturales."
 msgstr ""
 "Rendus photoréalistes, maquettes interactives, perspectives architecturales."
 
-#: templates/core/about.html:95
+#: templates/core/about.html:99
 msgid "Photographie professionnelle"
 msgstr "Photographie professionnelle"
 
-#: templates/core/about.html:96
+#: templates/core/about.html:100
 msgid "Architecture, produits, corporate, événementiel, drone."
 msgstr "Architecture, produits, corporate, événementiel, drone."
 
-#: templates/core/about.html:102 templates/core/html_sitemap.html:35
-#: templates/partials/footer.html:60
+#: templates/core/about.html:106 templates/core/html_sitemap.html:35
+#: templates/partials/footer.html:61
 msgid "Visites virtuelles 360°"
 msgstr "Visites virtuelles 360°"
 
-#: templates/core/about.html:103
+#: templates/core/about.html:107
 msgid "Immersion totale pour vos clients, navigable sur tous les appareils."
 msgstr "Immersion totale pour vos clients, navigable sur tous les appareils."
 
-#: templates/core/about.html:109
+#: templates/core/about.html:113
 msgid "Branding & communication visuelle"
 msgstr "Branding & communication visuelle"
 
-#: templates/core/about.html:110
+#: templates/core/about.html:114
 msgid "Logo, charte graphique, supports print et digitaux."
 msgstr "Logo, charte graphique, supports print et digitaux."
 
-#: templates/core/about.html:116
+#: templates/core/about.html:120
 msgid "Animation & motion design"
 msgstr "Animation & motion design"
 
-#: templates/core/about.html:117
+#: templates/core/about.html:121
 msgid "Vidéos 3D, survols architecturaux, teasers percutants."
 msgstr "Vidéos 3D, survols architecturaux, teasers percutants."
 
-#: templates/core/about.html:123
+#: templates/core/about.html:127
 msgid "Marketing digital"
 msgstr "Marketing digital"
 
-#: templates/core/about.html:124
+#: templates/core/about.html:128
 msgid "Stratégie de contenu, lead generation, présence digitale."
 msgstr "Stratégie de contenu, lead generation, présence digitale."
 
-#: templates/core/about.html:135
+#: templates/core/about.html:139
 msgid "Pourquoi nous choisir ?"
 msgstr "Pourquoi nous choisir ?"
 
-#: templates/core/about.html:136
+#: templates/core/about.html:140
 msgid "Ce qui fait la différence VR Creation"
 msgstr "Ce qui fait la différence VR Creation"
 
-#: templates/core/about.html:142
+#: templates/core/about.html:146
 msgid "Équipe locale et réactive"
 msgstr "Équipe locale et réactive"
 
-#: templates/core/about.html:143
+#: templates/core/about.html:147
 msgid ""
 "Basés à Tanger, nous intervenons rapidement sur tout le Nord du Maroc : "
 "Tétouan, Asilah, Larache, Chefchaouen, Al Hoceima."
@@ -2034,29 +2282,29 @@ msgstr ""
 "Basés à Tanger, nous intervenons rapidement sur tout le Nord du Maroc : "
 "Tétouan, Asilah, Larache, Chefchaouen, Al Hoceima."
 
-#: templates/core/about.html:149
+#: templates/core/about.html:153
 msgid "Qualité premium, tarifs compétitifs"
 msgstr "Qualité premium, tarifs compétitifs"
 
-#: templates/core/about.html:150
+#: templates/core/about.html:154
 msgid ""
 "Des livrables de qualité internationale à des prix adaptés au marché local."
 msgstr ""
 "Des livrables de qualité internationale à des prix adaptés au marché local."
 
-#: templates/core/about.html:156
+#: templates/core/about.html:160
 msgid "Accompagnement personnalisé"
 msgstr "Accompagnement personnalisé"
 
-#: templates/core/about.html:157
+#: templates/core/about.html:161
 msgid "Un interlocuteur dédié du premier rendez-vous à la livraison finale."
 msgstr "Un interlocuteur dédié du premier rendez-vous à la livraison finale."
 
-#: templates/core/about.html:163
+#: templates/core/about.html:167
 msgid "Technologies de pointe"
 msgstr "Technologies de pointe"
 
-#: templates/core/about.html:164
+#: templates/core/about.html:168
 msgid ""
 "Outils professionnels en 3D, photo, vidéo et design pour des résultats "
 "optimaux."
@@ -2064,11 +2312,11 @@ msgstr ""
 "Outils professionnels en 3D, photo, vidéo et design pour des résultats "
 "optimaux."
 
-#: templates/core/about.html:179
+#: templates/core/about.html:183
 msgid "Nous couvrons Tanger et le Nord du Maroc"
 msgstr "Nous couvrons Tanger et le Nord du Maroc"
 
-#: templates/core/about.html:180
+#: templates/core/about.html:184
 msgid ""
 "Depuis nos bureaux de Tanger, nous accompagnons les entreprises et "
 "institutions de toute la région nord."
@@ -2076,75 +2324,75 @@ msgstr ""
 "Depuis nos bureaux de Tanger, nous accompagnons les entreprises et "
 "institutions de toute la région nord."
 
-#: templates/core/about.html:183
+#: templates/core/about.html:187
 msgid "Tanger"
 msgstr "Tanger"
 
-#: templates/core/about.html:184
+#: templates/core/about.html:188
 msgid "Tétouan"
 msgstr "Tétouan"
 
-#: templates/core/about.html:185
+#: templates/core/about.html:189
 msgid "Asilah"
 msgstr "Asilah"
 
-#: templates/core/about.html:186
+#: templates/core/about.html:190
 msgid "Larache"
 msgstr "Larache"
 
-#: templates/core/about.html:187
+#: templates/core/about.html:191
 msgid "Chefchaouen"
 msgstr "Chefchaouen"
 
-#: templates/core/about.html:188
+#: templates/core/about.html:192
 msgid "Al Hoceima"
 msgstr "Al Hoceima"
 
-#: templates/core/about.html:189
+#: templates/core/about.html:193
 msgid "Fnideq"
 msgstr "Fnideq"
 
-#: templates/core/about.html:190
+#: templates/core/about.html:194
 msgid "M'diq"
 msgstr "M'diq"
 
-#: templates/core/about.html:191
+#: templates/core/about.html:195
 msgid "Ksar El Kébir"
 msgstr "Ksar El Kébir"
 
-#: templates/core/about.html:203
+#: templates/core/about.html:207
 msgid "FAQ — À propos de VR Creation"
 msgstr "FAQ — À propos de VR Creation"
 
-#: templates/core/about.html:208
+#: templates/core/about.html:212
 msgid "Où se trouvent vos bureaux ?"
 msgstr "Où se trouvent vos bureaux ?"
 
-#: templates/core/about.html:211
+#: templates/core/about.html:215
 msgid ""
 "Nos bureaux se situent à Ibn Batouta bureaux, Avenue Youssef Ibn Tachfine, "
 "Tanger 90000, Maroc. Nous recevons sur rendez-vous."
 msgstr ""
 "Nos bureaux se situent à Ibn Batouta bureaux, Avenue Youssef Ibn Tachfine, "
 "Tanger 90000, Maroc. Nous recevons sur rendez-vous."
-
-#: templates/core/about.html:218
-msgid ""
-"Oui, nous couvrons l'ensemble du Nord du Maroc : Tétouan, Asilah, Larache, "
-"Chefchaouen, Al Hoceima et les villes environnantes. Pour la modélisation "
-"3D, le branding et l'animation, nous travaillons également à distance pour "
-"tout le Maroc."
-msgstr ""
-"Oui, nous couvrons l'ensemble du Nord du Maroc : Tétouan, Asilah, Larache, "
-"Chefchaouen, Al Hoceima et les villes environnantes. Pour la modélisation "
-"3D, le branding et l'animation, nous travaillons également à distance pour "
-"tout le Maroc."
 
 #: templates/core/about.html:222
+msgid ""
+"Oui, nous couvrons l'ensemble du Nord du Maroc : Tétouan, Asilah, Larache, "
+"Chefchaouen, Al Hoceima et les villes environnantes. Pour la modélisation "
+"3D, le branding et l'animation, nous travaillons également à distance pour "
+"tout le Maroc."
+msgstr ""
+"Oui, nous couvrons l'ensemble du Nord du Maroc : Tétouan, Asilah, Larache, "
+"Chefchaouen, Al Hoceima et les villes environnantes. Pour la modélisation "
+"3D, le branding et l'animation, nous travaillons également à distance pour "
+"tout le Maroc."
+
+#: templates/core/about.html:226
 msgid "Comment demander un devis ?"
 msgstr "Comment demander un devis ?"
 
-#: templates/core/about.html:225
+#: templates/core/about.html:229
 msgid ""
 "Contactez-nous par téléphone au +212 625 07 1498, par WhatsApp, ou via notre"
 " formulaire de contact en ligne. Le devis est gratuit et personnalisé."
@@ -2152,11 +2400,11 @@ msgstr ""
 "Contactez-nous par téléphone au +212 625 07 1498, par WhatsApp, ou via notre"
 " formulaire de contact en ligne. Le devis est gratuit et personnalisé."
 
-#: templates/core/about.html:229
+#: templates/core/about.html:233
 msgid "Quels sont vos délais de livraison ?"
 msgstr "Quels sont vos délais de livraison ?"
 
-#: templates/core/about.html:232
+#: templates/core/about.html:236
 msgid ""
 "Les délais varient selon le projet : quelques jours pour un shooting photo, "
 "1 à 3 semaines pour un branding complet, 2 à 6 semaines pour la modélisation"
@@ -2166,11 +2414,11 @@ msgstr ""
 "1 à 3 semaines pour un branding complet, 2 à 6 semaines pour la modélisation"
 " 3D. Nous nous engageons sur un planning précis dès la validation du devis."
 
-#: templates/core/about.html:236
+#: templates/core/about.html:240
 msgid "Travaillez-vous avec les particuliers ?"
 msgstr "Travaillez-vous avec les particuliers ?"
 
-#: templates/core/about.html:239
+#: templates/core/about.html:243
 msgid ""
 "Oui, nous travaillons aussi bien avec les entreprises (promoteurs, "
 "commerces, restaurants, agences) qu'avec les particuliers (projets de villa,"
@@ -2180,11 +2428,39 @@ msgstr ""
 "commerces, restaurants, agences) qu'avec les particuliers (projets de villa,"
 " événements privés)."
 
-#: templates/core/about.html:249
+#: templates/core/about.html:254
+msgid "Notre Équipe"
+msgstr "Notre Équipe"
+
+#: templates/core/about.html:255
+msgid "Les talents derrière vos créations"
+msgstr "Les talents derrière vos créations"
+
+#: templates/core/about.html:256
+msgid ""
+"Des artistes 3D, photographes et spécialistes en communication visuelle "
+"basés à Tanger."
+msgstr ""
+"Des artistes 3D, photographes et spécialistes en communication visuelle "
+"basés à Tanger."
+
+#: templates/core/about.html:285 templates/core/home.html:524
+msgid "Témoignages Clients"
+msgstr "Témoignages Clients"
+
+#: templates/core/about.html:286 templates/core/home.html:525
+msgid "La confiance de nos partenaires"
+msgstr "La confiance de nos partenaires"
+
+#: templates/core/about.html:319 templates/core/home.html:558
+msgid "Ils nous font confiance à Tanger et dans le Nord"
+msgstr "Ils nous font confiance à Tanger et dans le Nord"
+
+#: templates/core/about.html:339
 msgid "Prêt à donner vie à votre projet ?"
 msgstr "Prêt à donner vie à votre projet ?"
 
-#: templates/core/about.html:250
+#: templates/core/about.html:340
 msgid ""
 "Contactez notre équipe à Tanger pour un premier échange gratuit et sans "
 "engagement."
@@ -2192,23 +2468,23 @@ msgstr ""
 "Contactez notre équipe à Tanger pour un premier échange gratuit et sans "
 "engagement."
 
-#: templates/core/about.html:253
+#: templates/core/about.html:343
 msgid "Demander un devis gratuit"
 msgstr "Demander un devis gratuit"
 
-#: templates/core/cookie_policy.html:5
+#: templates/core/cookie_policy.html:9
 msgid "Politique de Cookies"
 msgstr "Politique de Cookies"
 
-#: templates/core/cookie_policy.html:6 templates/partials/footer.html:105
+#: templates/core/cookie_policy.html:10 templates/partials/footer.html:134
 msgid "Cookies"
 msgstr "Cookies"
 
-#: templates/core/cookie_policy.html:14
+#: templates/core/cookie_policy.html:18
 msgid "Préférences de cookies"
 msgstr "Préférences de cookies"
 
-#: templates/core/cookie_policy.html:16
+#: templates/core/cookie_policy.html:20
 msgid ""
 "Vous pouvez à tout moment modifier vos préférences de cookies, accepter ou "
 "refuser le chargement des scripts analytiques ou marketing."
@@ -2216,15 +2492,15 @@ msgstr ""
 "Vous pouvez à tout moment modifier vos préférences de cookies, accepter ou "
 "refuser le chargement des scripts analytiques ou marketing."
 
-#: templates/core/cookie_policy.html:20
+#: templates/core/cookie_policy.html:24
 msgid "Gérer mes choix"
 msgstr "Gérer mes choix"
 
-#: templates/core/cookie_policy.html:25
+#: templates/core/cookie_policy.html:29
 msgid "Qu'est-ce qu'un cookie ?"
 msgstr "Qu'est-ce qu'un cookie ?"
 
-#: templates/core/cookie_policy.html:27
+#: templates/core/cookie_policy.html:31
 msgid ""
 "Un cookie est un petit fichier texte déposé sur votre terminal (ordinateur, "
 "tablette ou smartphone) lors de la visite d'un site internet. Il permet de "
@@ -2236,15 +2512,15 @@ msgstr ""
 "conserver des données utilisateur afin de faciliter la navigation et de "
 "permettre certaines fonctionnalités."
 
-#: templates/core/cookie_policy.html:30
+#: templates/core/cookie_policy.html:34
 msgid "Quels cookies utilisons-nous ?"
 msgstr "Quels cookies utilisons-nous ?"
 
-#: templates/core/cookie_policy.html:33
+#: templates/core/cookie_policy.html:37
 msgid "Cookies nécessaires"
 msgstr "Cookies nécessaires"
 
-#: templates/core/cookie_policy.html:34
+#: templates/core/cookie_policy.html:38
 msgid ""
 "Ces cookies sont essentiels au fonctionnement du site et ne peuvent pas être"
 " désactivés dans nos systèmes."
@@ -2252,11 +2528,11 @@ msgstr ""
 "Ces cookies sont essentiels au fonctionnement du site et ne peuvent pas être"
 " désactivés dans nos systèmes."
 
-#: templates/core/cookie_policy.html:37
+#: templates/core/cookie_policy.html:41
 msgid "Cookies analytiques (Google Analytics)"
 msgstr "Cookies analytiques (Google Analytics)"
 
-#: templates/core/cookie_policy.html:38
+#: templates/core/cookie_policy.html:42
 msgid ""
 "Ces cookies nous aident à mesurer l'audience de notre site, à analyser la "
 "navigation et à identifier d'éventuels dysfonctionnements pour améliorer "
@@ -2266,11 +2542,11 @@ msgstr ""
 "navigation et à identifier d'éventuels dysfonctionnements pour améliorer "
 "votre expérience utilisateur."
 
-#: templates/core/cookie_policy.html:41
+#: templates/core/cookie_policy.html:45
 msgid "Cookies de marketing et de partage"
 msgstr "Cookies de marketing et de partage"
 
-#: templates/core/cookie_policy.html:42
+#: templates/core/cookie_policy.html:46
 msgid ""
 "Ces cookies sont liés au partage sur les réseaux sociaux et peuvent être "
 "installés pour suivre l'activité sur d'autres sites."
@@ -2278,11 +2554,11 @@ msgstr ""
 "Ces cookies sont liés au partage sur les réseaux sociaux et peuvent être "
 "installés pour suivre l'activité sur d'autres sites."
 
-#: templates/core/cookie_policy.html:46
+#: templates/core/cookie_policy.html:50
 msgid "Durée de conservation"
 msgstr "Durée de conservation"
 
-#: templates/core/cookie_policy.html:48
+#: templates/core/cookie_policy.html:52
 msgid ""
 "Conformément à la réglementation RGPD, le consentement donné pour le dépôt "
 "de cookies a une durée de validité de 13 mois maximum. À l'issue de cette "
@@ -2332,7 +2608,7 @@ msgstr ""
 "visualisation, valorisation, expérience immersive et communication digitale."
 " L'objectif : transformer votre vision en un véritable outil de croissance."
 
-#: templates/core/home.html:112 templates/services/service_detail.html:138
+#: templates/core/home.html:112 templates/services/service_detail.html:259
 msgid "Nos Solutions"
 msgstr "Nos Solutions"
 
@@ -2510,16 +2786,16 @@ msgstr ""
 "Des formules adaptées à chaque étape de votre projet pour accélérer votre "
 "croissance et maximiser votre visibilité."
 
-#: templates/core/home.html:429 templates/core/promotions_list.html:47
+#: templates/core/home.html:429 templates/core/promotions_list.html:51
 msgid "Sur commission"
 msgstr "Sur commission"
 
 #: templates/core/home.html:459 templates/core/home.html:500
-#: templates/core/promotions_list.html:65
+#: templates/core/promotions_list.html:69
 msgid "Tarif"
 msgstr "Tarif"
 
-#: templates/core/home.html:463 templates/core/promotions_list.html:69
+#: templates/core/home.html:463 templates/core/promotions_list.html:73
 #: templates/partials/featured_pack_banner.html:32
 #: templates/partials/promotion_banner.html:21
 msgid "Découvrir l'offre"
@@ -2533,15 +2809,15 @@ msgstr "Voir toutes les promotions et packs"
 msgid "Voir les détails de l'offre"
 msgstr "Voir les détails de l'offre"
 
-#: templates/core/home.html:529
+#: templates/core/home.html:584
 msgid "Collaborons ensemble"
 msgstr "Collaborons ensemble"
 
-#: templates/core/home.html:531
+#: templates/core/home.html:586
 msgid "VOUS AVEZ UN PROJET EN PRÉPARATION ?"
 msgstr "VOUS AVEZ UN PROJET EN PRÉPARATION ?"
 
-#: templates/core/home.html:534
+#: templates/core/home.html:589
 msgid ""
 "Avant de construire, commencez déjà à le vendre. Présentez-nous votre projet"
 " et découvrons ensemble comment le transformer en une expérience commerciale"
@@ -2551,7 +2827,7 @@ msgstr ""
 " et découvrons ensemble comment le transformer en une expérience commerciale"
 " complète."
 
-#: templates/core/home.html:537
+#: templates/core/home.html:592
 msgid "Démarrer votre projet"
 msgstr "Démarrer votre projet"
 
@@ -2559,8 +2835,8 @@ msgstr "Démarrer votre projet"
 msgid "Plan du Site"
 msgstr "Plan du Site"
 
-#: templates/core/html_sitemap.html:10 templates/partials/footer.html:51
-#: templates/partials/footer.html:106
+#: templates/core/html_sitemap.html:10 templates/partials/footer.html:52
+#: templates/partials/footer.html:135
 msgid "Plan du site"
 msgstr "Plan du site"
 
@@ -2632,33 +2908,33 @@ msgstr "Projets Récents"
 msgid "Guides & Articles"
 msgstr "Guides & Articles"
 
-#: templates/core/html_sitemap.html:129
+#: templates/core/html_sitemap.html:151
 msgid "Légal & Sécurité"
 msgstr "Légal & Sécurité"
 
-#: templates/core/html_sitemap.html:132 templates/core/legal_notices.html:6
-#: templates/partials/footer.html:103
+#: templates/core/html_sitemap.html:154 templates/core/legal_notices.html:10
+#: templates/partials/footer.html:132
 msgid "Mentions légales"
 msgstr "Mentions légales"
 
-#: templates/core/html_sitemap.html:133
+#: templates/core/html_sitemap.html:155
 msgid "Politique de confidentialité (Loi 09-08)"
 msgstr "Politique de confidentialité (Loi 09-08)"
 
-#: templates/core/html_sitemap.html:134
+#: templates/core/html_sitemap.html:156
 #: templates/partials/cookie_banner.html:10
 msgid "Gestion des cookies"
 msgstr "Gestion des cookies"
 
-#: templates/core/legal_notices.html:5
+#: templates/core/legal_notices.html:9
 msgid "Mentions Légales"
 msgstr "Mentions Légales"
 
-#: templates/core/legal_notices.html:11
+#: templates/core/legal_notices.html:15
 msgid "Éditeur du site"
 msgstr "Éditeur du site"
 
-#: templates/core/legal_notices.html:13
+#: templates/core/legal_notices.html:17
 msgid ""
 "Société à Responsabilité Limitée d'Associé Unique au capital social "
 "enregistré à Tanger."
@@ -2666,47 +2942,47 @@ msgstr ""
 "Société à Responsabilité Limitée d'Associé Unique au capital social "
 "enregistré à Tanger."
 
-#: templates/core/legal_notices.html:15
+#: templates/core/legal_notices.html:19
 msgid "Siège social"
 msgstr "Siège social"
 
-#: templates/core/legal_notices.html:16
+#: templates/core/legal_notices.html:20
 msgid "Registre du Commerce (RC)"
 msgstr "Registre du Commerce (RC)"
 
-#: templates/core/legal_notices.html:16
+#: templates/core/legal_notices.html:20
 msgid "Tanger [Enregistrement en cours / N° RC]"
 msgstr "Tanger [Enregistrement en cours / N° RC]"
 
-#: templates/core/legal_notices.html:17
+#: templates/core/legal_notices.html:21
 msgid "Identifiant Commun de l'Entreprise (ICE)"
 msgstr "Identifiant Commun de l'Entreprise (ICE)"
 
-#: templates/core/legal_notices.html:18
+#: templates/core/legal_notices.html:22
 msgid "Identifiant Fiscal (IF)"
 msgstr "Identifiant Fiscal (IF)"
 
-#: templates/core/legal_notices.html:19
+#: templates/core/legal_notices.html:23
 msgid "Taxe Professionnelle / Patente"
 msgstr "Taxe Professionnelle / Patente"
 
-#: templates/core/legal_notices.html:22
+#: templates/core/legal_notices.html:26
 msgid "Site web officiel"
 msgstr "Site web officiel"
 
-#: templates/core/legal_notices.html:25
+#: templates/core/legal_notices.html:29
 msgid "Directeur de la publication"
 msgstr "Directeur de la publication"
 
-#: templates/core/legal_notices.html:26
+#: templates/core/legal_notices.html:30
 msgid "Direction de la communication — VR Creation Company SARL-AU."
 msgstr "Direction de la communication — VR Creation Company SARL-AU."
 
-#: templates/core/legal_notices.html:28
+#: templates/core/legal_notices.html:32
 msgid "Hébergement du site"
 msgstr "Hébergement du site"
 
-#: templates/core/legal_notices.html:29
+#: templates/core/legal_notices.html:33
 msgid ""
 "Le site est hébergé sur des serveurs haute performance administrés via "
 "cPanel & LiteSpeed Web Server, garantissant sécurité, haute disponibilité et"
@@ -2716,11 +2992,11 @@ msgstr ""
 "cPanel & LiteSpeed Web Server, garantissant sécurité, haute disponibilité et"
 " chiffrement SSL."
 
-#: templates/core/legal_notices.html:31
+#: templates/core/legal_notices.html:35
 msgid "Propriété intellectuelle"
 msgstr "Propriété intellectuelle"
 
-#: templates/core/legal_notices.html:32
+#: templates/core/legal_notices.html:36
 msgid ""
 "L'ensemble de ce site (textes, rendus 3D, vidéos, photographies, visites "
 "virtuelles, logos, éléments graphiques) est la propriété exclusive de VR "
@@ -2736,11 +3012,11 @@ msgstr ""
 "intégrale ou partielle, est strictement interdite sans autorisation écrite "
 "préalable."
 
-#: templates/core/legal_notices.html:34
+#: templates/core/legal_notices.html:38
 msgid "Protection des données personnelles (Loi 09-08)"
 msgstr "Protection des données personnelles (Loi 09-08)"
 
-#: templates/core/legal_notices.html:35
+#: templates/core/legal_notices.html:39
 msgid ""
 "Les informations recueillies via le formulaire de contact sont destinées "
 "exclusivement à VR Creation Company pour répondre à vos demandes de devis et"
@@ -2756,19 +3032,19 @@ msgstr ""
 "caractère personnel, vous disposez d'un droit d'accès, de rectification et "
 "d'opposition aux données vous concernant en nous contactant par email à"
 
-#: templates/core/privacy_policy.html:5
+#: templates/core/privacy_policy.html:9
 msgid "Politique de Confidentialité"
 msgstr "Politique de Confidentialité"
 
-#: templates/core/privacy_policy.html:6
+#: templates/core/privacy_policy.html:10
 msgid "Confidentialité"
 msgstr "Confidentialité"
 
-#: templates/core/privacy_policy.html:11
+#: templates/core/privacy_policy.html:15
 msgid "1. Responsable du traitement des données"
 msgstr "1. Responsable du traitement des données"
 
-#: templates/core/privacy_policy.html:13
+#: templates/core/privacy_policy.html:17
 msgid ""
 "Le responsable du traitement des données à caractère personnel collectées "
 "sur ce site est <strong>VR CREATION COMPANY SARL-AU</strong>, société "
@@ -2780,11 +3056,11 @@ msgstr ""
 "enregistrée à Tanger, sise à Ibn Batouta bureaux, Av. Youssef Ibn Tachfine, "
 "Tanger 90000, Maroc."
 
-#: templates/core/privacy_policy.html:16
+#: templates/core/privacy_policy.html:20
 msgid "2. Données personnelles collectées"
 msgstr "2. Données personnelles collectées"
 
-#: templates/core/privacy_policy.html:17
+#: templates/core/privacy_policy.html:21
 msgid ""
 "Nous collectons uniquement les données strictement nécessaires à l'exercice "
 "de notre activité professionnelle et au traitement de vos demandes :"
@@ -2792,11 +3068,11 @@ msgstr ""
 "Nous collectons uniquement les données strictement nécessaires à l'exercice "
 "de notre activité professionnelle et au traitement de vos demandes :"
 
-#: templates/core/privacy_policy.html:19
+#: templates/core/privacy_policy.html:23
 msgid "Formulaire de contact & devis :"
 msgstr "Formulaire de contact & devis :"
 
-#: templates/core/privacy_policy.html:19
+#: templates/core/privacy_policy.html:23
 msgid ""
 "Nom complet, adresse email professionnelle ou personnelle, numéro de "
 "téléphone, secteur d'activité, objet de la demande et descriptif du projet."
@@ -2804,11 +3080,11 @@ msgstr ""
 "Nom complet, adresse email professionnelle ou personnelle, numéro de "
 "téléphone, secteur d'activité, objet de la demande et descriptif du projet."
 
-#: templates/core/privacy_policy.html:20
+#: templates/core/privacy_policy.html:24
 msgid "Données de navigation & mesure d'audience :"
 msgstr "Données de navigation & mesure d'audience :"
 
-#: templates/core/privacy_policy.html:20
+#: templates/core/privacy_policy.html:24
 msgid ""
 "Adresse IP anonymisée, type de navigateur, pages consultées et durée de "
 "navigation (via cookies analytiques avec votre consentement)."
@@ -2816,43 +3092,43 @@ msgstr ""
 "Adresse IP anonymisée, type de navigateur, pages consultées et durée de "
 "navigation (via cookies analytiques avec votre consentement)."
 
-#: templates/core/privacy_policy.html:23
+#: templates/core/privacy_policy.html:27
 msgid "3. Finalité de la collecte"
 msgstr "3. Finalité de la collecte"
 
-#: templates/core/privacy_policy.html:24
+#: templates/core/privacy_policy.html:28
 msgid "Vos données sont traitées pour les finalités suivantes :"
 msgstr "Vos données sont traitées pour les finalités suivantes :"
 
-#: templates/core/privacy_policy.html:26
+#: templates/core/privacy_policy.html:30
 msgid ""
 "L'établissement et la transmission de devis personnalisés pour vos projets "
 "3D, visites virtuelles ou branding."
 msgstr ""
 "L'établissement et la transmission de devis personnalisés pour vos projets "
 "3D, visites virtuelles ou branding."
-
-#: templates/core/privacy_policy.html:27
-msgid ""
-"La gestion de la relation commerciale, des rendez-vous et du suivi de vos "
-"projets."
-msgstr ""
-"La gestion de la relation commerciale, des rendez-vous et du suivi de vos "
-"projets."
-
-#: templates/core/privacy_policy.html:28
-msgid ""
-"L'amélioration continue des fonctionnalités et de l'expérience utilisateur "
-"de notre site internet."
-msgstr ""
-"L'amélioration continue des fonctionnalités et de l'expérience utilisateur "
-"de notre site internet."
 
 #: templates/core/privacy_policy.html:31
+msgid ""
+"La gestion de la relation commerciale, des rendez-vous et du suivi de vos "
+"projets."
+msgstr ""
+"La gestion de la relation commerciale, des rendez-vous et du suivi de vos "
+"projets."
+
+#: templates/core/privacy_policy.html:32
+msgid ""
+"L'amélioration continue des fonctionnalités et de l'expérience utilisateur "
+"de notre site internet."
+msgstr ""
+"L'amélioration continue des fonctionnalités et de l'expérience utilisateur "
+"de notre site internet."
+
+#: templates/core/privacy_policy.html:35
 msgid "4. Durée de conservation des données"
 msgstr "4. Durée de conservation des données"
 
-#: templates/core/privacy_policy.html:33
+#: templates/core/privacy_policy.html:37
 msgid ""
 "Les données relatives aux prospects sont conservées pendant une durée "
 "maximale de 3 ans à compter du dernier contact émanant du prospect. Les "
@@ -2864,11 +3140,11 @@ msgstr ""
 "données relatives aux clients sont conservées pendant la durée de la "
 "relation contractuelle augmentée des délais légaux de prescription."
 
-#: templates/core/privacy_policy.html:36
+#: templates/core/privacy_policy.html:40
 msgid "5. Sécurité et confidentialité"
 msgstr "5. Sécurité et confidentialité"
 
-#: templates/core/privacy_policy.html:38
+#: templates/core/privacy_policy.html:42
 msgid ""
 "VR Creation met en œuvre toutes les mesures techniques et organisationnelles"
 " appropriées (chiffrement SSL/TLS HTTPS, restriction d'accès aux serveurs, "
@@ -2882,11 +3158,11 @@ msgstr ""
 "vos données personnelles et d'empêcher leur altération, perte ou divulgation"
 " non autorisée."
 
-#: templates/core/privacy_policy.html:41
+#: templates/core/privacy_policy.html:45
 msgid "6. Vos droits (Loi marocaine n° 09-08)"
 msgstr "6. Vos droits (Loi marocaine n° 09-08)"
 
-#: templates/core/privacy_policy.html:43
+#: templates/core/privacy_policy.html:47
 msgid ""
 "Conformément à la loi marocaine n° 09-08 relative à la protection des "
 "personnes physiques à l'égard du traitement des données à caractère "
@@ -2898,7 +3174,7 @@ msgstr ""
 "personnel, vous disposez d'un droit d'accès, d'information, de rectification"
 " et d'opposition concernant vos données."
 
-#: templates/core/privacy_policy.html:46
+#: templates/core/privacy_policy.html:50
 msgid ""
 "Pour exercer ces droits, vous pouvez nous adresser une demande accompagnée "
 "d'une preuve d'identité par email à :"
@@ -2906,40 +3182,40 @@ msgstr ""
 "Pour exercer ces droits, vous pouvez nous adresser une demande accompagnée "
 "d'une preuve d'identité par email à :"
 
-#: templates/core/promotion_detail.html:20
+#: templates/core/promotion_detail.html:24
 msgid "Offre sur commission — Zéro investissement"
 msgstr "Offre sur commission — Zéro investissement"
 
-#: templates/core/promotion_detail.html:42
+#: templates/core/promotion_detail.html:46
 msgid "Présentation"
 msgstr "Présentation"
 
-#: templates/core/promotion_detail.html:43
+#: templates/core/promotion_detail.html:47
 msgid "Découvrez notre offre en vidéo"
 msgstr "Découvrez notre offre en vidéo"
 
-#: templates/core/promotion_detail.html:50
+#: templates/core/promotion_detail.html:54
 msgid "Votre navigateur ne supporte pas la lecture vidéo."
 msgstr "Votre navigateur ne supporte pas la lecture vidéo."
 
-#: templates/core/promotion_detail.html:65
+#: templates/core/promotion_detail.html:69
 #: templates/portfolio/project_detail.html:41
 msgid "Le Défi"
 msgstr "Le Défi"
 
-#: templates/core/promotion_detail.html:78
+#: templates/core/promotion_detail.html:82
 msgid "Plans 2D abstraits"
 msgstr "Plans 2D abstraits"
 
-#: templates/core/promotion_detail.html:79
+#: templates/core/promotion_detail.html:83
 msgid "Les plans 2D ne parlent qu'aux architectes, pas aux acheteurs finaux."
 msgstr "Les plans 2D ne parlent qu'aux architectes, pas aux acheteurs finaux."
 
-#: templates/core/promotion_detail.html:87
+#: templates/core/promotion_detail.html:91
 msgid "Coûts de maquette physique élevés"
 msgstr "Coûts de maquette physique élevés"
 
-#: templates/core/promotion_detail.html:88
+#: templates/core/promotion_detail.html:92
 msgid ""
 "Les maquettes physiques coûtent cher et prennent de nombreuses semaines à "
 "fabriquer."
@@ -2947,11 +3223,11 @@ msgstr ""
 "Les maquettes physiques coûtent cher et prennent de nombreuses semaines à "
 "fabriquer."
 
-#: templates/core/promotion_detail.html:96
+#: templates/core/promotion_detail.html:100
 msgid "Hésitation et fuite des prospects"
 msgstr "Hésitation et fuite des prospects"
 
-#: templates/core/promotion_detail.html:97
+#: templates/core/promotion_detail.html:101
 msgid ""
 "Sans visuel fort, vos prospects hésitent, comparent et partent chez la "
 "concurrence qui a déjà de belles images."
@@ -2959,19 +3235,19 @@ msgstr ""
 "Sans visuel fort, vos prospects hésitent, comparent et partent chez la "
 "concurrence qui a déjà de belles images."
 
-#: templates/core/promotion_detail.html:116
+#: templates/core/promotion_detail.html:120
 msgid "La Solution"
 msgstr "La Solution"
 
-#: templates/core/promotion_detail.html:147
+#: templates/core/promotion_detail.html:151
 msgid "Le Contenu"
 msgstr "Le Contenu"
 
-#: templates/core/promotion_detail.html:148
+#: templates/core/promotion_detail.html:152
 msgid "Ce que vous obtenez avec cette offre"
 msgstr "Ce que vous obtenez avec cette offre"
 
-#: templates/core/promotion_detail.html:149
+#: templates/core/promotion_detail.html:153
 msgid ""
 "Chaque prestation est conçue pour maximiser votre impact commercial et "
 "accélérer vos ventes."
@@ -2979,19 +3255,19 @@ msgstr ""
 "Chaque prestation est conçue pour maximiser votre impact commercial et "
 "accélérer vos ventes."
 
-#: templates/core/promotion_detail.html:163
+#: templates/core/promotion_detail.html:167
 msgid "Prestation"
 msgstr "Prestation"
 
-#: templates/core/promotion_detail.html:203
+#: templates/core/promotion_detail.html:207
 msgid "Personnalisation"
 msgstr "Personnalisation"
 
-#: templates/core/promotion_detail.html:204
+#: templates/core/promotion_detail.html:208
 msgid "Personnalisez votre pack"
 msgstr "Personnalisez votre pack"
 
-#: templates/core/promotion_detail.html:205
+#: templates/core/promotion_detail.html:209
 msgid ""
 "Sélectionnez ou désélectionnez les services selon vos besoins. Les services "
 "inclus dans le pack sont pré-cochés."
@@ -2999,38 +3275,38 @@ msgstr ""
 "Sélectionnez ou désélectionnez les services selon vos besoins. Les services "
 "inclus dans le pack sont pré-cochés."
 
-#: templates/core/promotion_detail.html:233
-#: templates/core/promotion_detail.html:468
+#: templates/core/promotion_detail.html:237
+#: templates/core/promotion_detail.html:472
 msgid "Sélectionné"
 msgstr "Sélectionné"
 
-#: templates/core/promotion_detail.html:235
-#: templates/core/promotion_detail.html:459
+#: templates/core/promotion_detail.html:239
+#: templates/core/promotion_detail.html:463
 msgid "Ajouter"
 msgstr "Ajouter"
 
-#: templates/core/promotion_detail.html:250
+#: templates/core/promotion_detail.html:254
 msgid "Votre sélection"
 msgstr "Votre sélection"
 
-#: templates/core/promotion_detail.html:252
+#: templates/core/promotion_detail.html:256
 msgid "service(s) sélectionné(s)"
 msgstr "service(s) sélectionné(s)"
 
-#: templates/core/promotion_detail.html:258
+#: templates/core/promotion_detail.html:262
 #: templates/portfolio/virtual_tours.html:99
 msgid "Demander un devis personnalisé"
 msgstr "Demander un devis personnalisé"
 
-#: templates/core/promotion_detail.html:269
+#: templates/core/promotion_detail.html:273
 msgid "Notre approche"
 msgstr "Notre approche"
 
-#: templates/core/promotion_detail.html:270
+#: templates/core/promotion_detail.html:274
 msgid "Nous sélectionnons le meilleur pour vous"
 msgstr "Nous sélectionnons le meilleur pour vous"
 
-#: templates/core/promotion_detail.html:271
+#: templates/core/promotion_detail.html:275
 msgid ""
 "Nous analysons votre projet et mettons en place la stratégie la plus "
 "efficace. Vous ne payez rien — nous ne gagnons que si vous vendez."
@@ -3038,83 +3314,83 @@ msgstr ""
 "Nous analysons votre projet et mettons en place la stratégie la plus "
 "efficace. Vous ne payez rien — nous ne gagnons que si vous vendez."
 
-#: templates/core/promotion_detail.html:278
+#: templates/core/promotion_detail.html:282
 msgid "Site Web"
 msgstr "Site Web"
 
-#: templates/core/promotion_detail.html:282
+#: templates/core/promotion_detail.html:286
 msgid "Visites 3D"
 msgstr "Visites 3D"
 
-#: templates/core/promotion_detail.html:286
+#: templates/core/promotion_detail.html:290
 msgid "Branding"
 msgstr "Branding"
 
-#: templates/core/promotion_detail.html:294
+#: templates/core/promotion_detail.html:298
 msgid "Service client"
 msgstr "Service client"
 
-#: templates/core/promotion_detail.html:298
+#: templates/core/promotion_detail.html:302
 msgid "Dashboard"
 msgstr "Dashboard"
 
-#: templates/core/promotion_detail.html:309
+#: templates/core/promotion_detail.html:313
 msgid "Commission sur vente"
 msgstr "Commission sur vente"
 
-#: templates/core/promotion_detail.html:311
+#: templates/core/promotion_detail.html:315
 msgid "Vous ne payez que si vous vendez"
 msgstr "Vous ne payez que si vous vendez"
 
-#: templates/core/promotion_detail.html:327
+#: templates/core/promotion_detail.html:331
 msgid "Comparatif"
 msgstr "Comparatif"
 
-#: templates/core/promotion_detail.html:328
+#: templates/core/promotion_detail.html:332
 msgid "Pourquoi choisir notre solution"
 msgstr "Pourquoi choisir notre solution"
 
-#: templates/core/promotion_detail.html:360
+#: templates/core/promotion_detail.html:364
 msgid "Processus"
 msgstr "Processus"
 
-#: templates/core/promotion_detail.html:361
+#: templates/core/promotion_detail.html:365
 msgid "Comment ça marche"
 msgstr "Comment ça marche"
 
-#: templates/core/promotion_detail.html:387
+#: templates/core/promotion_detail.html:391
 msgid "Action Directe"
 msgstr "Action Directe"
 
-#: templates/core/promotion_detail.html:397
+#: templates/core/promotion_detail.html:401
 msgid "Conditions de l'offre"
 msgstr "Conditions de l'offre"
 
-#: templates/core/promotion_detail.html:402
+#: templates/core/promotion_detail.html:406
 msgid "Demander mon devis gratuit"
 msgstr "Demander mon devis gratuit"
 
-#: templates/core/promotion_detail.html:489
+#: templates/core/promotion_detail.html:493
 msgid "Pack"
 msgstr "Pack"
 
-#: templates/core/promotion_detail.html:489
+#: templates/core/promotion_detail.html:493
 msgid "Services sélectionnés"
 msgstr "Services sélectionnés"
 
-#: templates/core/promotions_list.html:5
+#: templates/core/promotions_list.html:9
 msgid "Nos Offres & Promotions"
 msgstr "Nos Offres & Promotions"
 
-#: templates/core/promotions_list.html:12
+#: templates/core/promotions_list.html:16
 msgid "Solutions Sur Mesure"
 msgstr "Solutions Sur Mesure"
 
-#: templates/core/promotions_list.html:13
+#: templates/core/promotions_list.html:17
 msgid "Nos offres exclusives pour accélérer vos projets"
 msgstr "Nos offres exclusives pour accélérer vos projets"
 
-#: templates/core/promotions_list.html:14
+#: templates/core/promotions_list.html:18
 msgid ""
 "Découvrez des packs de services conçus spécifiquement pour répondre à vos "
 "objectifs de commercialisation et de valorisation immobilière."
@@ -3122,11 +3398,11 @@ msgstr ""
 "Découvrez des packs de services conçus spécifiquement pour répondre à vos "
 "objectifs de commercialisation et de valorisation immobilière."
 
-#: templates/core/promotions_list.html:37
+#: templates/core/promotions_list.html:41
 msgid "Vedette"
 msgstr "Vedette"
 
-#: templates/core/promotions_list.html:79
+#: templates/core/promotions_list.html:83
 msgid "Aucune promotion active pour le moment. Revenez bientôt !"
 msgstr "Aucune promotion active pour le moment. Revenez bientôt !"
 
@@ -3141,8 +3417,8 @@ msgstr ""
 "statistiques de visites."
 
 #: templates/partials/cookie_banner.html:13
-msgid "En savoir plus"
-msgstr "En savoir plus"
+msgid "Notre politique de cookies"
+msgstr "Notre politique de cookies"
 
 #: templates/partials/cookie_banner.html:20
 msgid "Personnaliser mes choix"
@@ -3237,45 +3513,55 @@ msgstr "Réalisations"
 msgid "Démos 360°"
 msgstr "Démos 360°"
 
-#: templates/partials/footer.html:57
+#: templates/partials/footer.html:58
 msgid "Solutions 3D & Digitales"
 msgstr "Solutions 3D & Digitales"
 
-#: templates/partials/footer.html:59
+#: templates/partials/footer.html:60
 msgid "Modélisation 3D architecturale"
 msgstr "Modélisation 3D architecturale"
 
-#: templates/partials/footer.html:61
+#: templates/partials/footer.html:62
 msgid "Captures 360° d'espaces"
 msgstr "Captures 360° d'espaces"
 
-#: templates/partials/footer.html:62
+#: templates/partials/footer.html:63
 msgid "Photographie & drone"
 msgstr "Photographie & drone"
 
-#: templates/partials/footer.html:63
+#: templates/partials/footer.html:64
 msgid "Animation 3D & motion"
 msgstr "Animation 3D & motion"
 
-#: templates/partials/footer.html:64
+#: templates/partials/footer.html:65
 msgid "Branding & communication"
 msgstr "Branding & communication"
 
-#: templates/partials/footer.html:65
+#: templates/partials/footer.html:66
 msgid "Marketing digital & leads"
 msgstr "Marketing digital & leads"
 
-#: templates/partials/footer.html:79
+#: templates/partials/footer.html:80
 msgid ""
 "Zone d'intervention : Tanger, Tétouan, Asilah, Chefchaouen — Nord du Maroc"
 msgstr ""
 "Zone d'intervention : Tanger, Tétouan, Asilah, Chefchaouen — Nord du Maroc"
 
-#: templates/partials/footer.html:100
+#: templates/partials/footer.html:105
+msgid "Zones d'intervention (Nord du Maroc)"
+msgstr "Zones d'intervention (Nord du Maroc)"
+
+#: templates/partials/footer.html:109
+msgid ""
+"Déplacements rapides pour modélisation 3D, visites virtuelles et drones :"
+msgstr ""
+"Déplacements rapides pour modélisation 3D, visites virtuelles et drones :"
+
+#: templates/partials/footer.html:129
 msgid "Tous droits réservés."
 msgstr "Tous droits réservés."
 
-#: templates/partials/footer.html:104
+#: templates/partials/footer.html:133
 msgid "Politique de confidentialité"
 msgstr "Politique de confidentialité"
 
@@ -3333,31 +3619,53 @@ msgstr ""
 "poser la première pierre grâce à notre pack visuel 3D et visite virtuelle "
 "tout-en-un — conçu sans budget d'agence."
 
-#: templates/portfolio/casestudy_detail.html:27
+#: templates/portfolio/casestudy_detail.html:25
+msgid "Fiche Synthétique du Projet"
+msgstr "Fiche Synthétique du Projet"
+
+#: templates/portfolio/casestudy_detail.html:33
+#: templates/portfolio/project_detail.html:154
+#: templates/portfolio/project_detail.html:203
+msgid "Localisation"
+msgstr "Localisation"
+
+#: templates/portfolio/casestudy_detail.html:37
+msgid "Périmètre"
+msgstr "Périmètre"
+
+#: templates/portfolio/casestudy_detail.html:38
+msgid "Production visuelle & immersive"
+msgstr "Production visuelle & immersive"
+
+#: templates/portfolio/casestudy_detail.html:41
+msgid "Outils mobilisés"
+msgstr "Outils mobilisés"
+
+#: templates/portfolio/casestudy_detail.html:53
 msgid "Le Problème"
 msgstr "Le Problème"
 
-#: templates/portfolio/casestudy_detail.html:38
+#: templates/portfolio/casestudy_detail.html:64
 msgid "Importance du Service"
 msgstr "Importance du Service"
 
-#: templates/portfolio/casestudy_detail.html:50
+#: templates/portfolio/casestudy_detail.html:76
 msgid "Efficacité"
 msgstr "Efficacité"
 
-#: templates/portfolio/casestudy_detail.html:71
+#: templates/portfolio/casestudy_detail.html:97
 msgid "Voir le projet détaillé"
 msgstr "Voir le projet détaillé"
 
-#: templates/portfolio/casestudy_list.html:5
+#: templates/portfolio/casestudy_list.html:9
 msgid "Études de cas : projets 3D et visites virtuelles"
 msgstr "Études de cas : projets 3D et visites virtuelles"
 
-#: templates/portfolio/casestudy_list.html:29
+#: templates/portfolio/casestudy_list.html:33
 msgid "Lire l'étude"
 msgstr "Lire l'étude"
 
-#: templates/portfolio/casestudy_list.html:36
+#: templates/portfolio/casestudy_list.html:40
 msgid "Aucune étude de cas disponible."
 msgstr "Aucune étude de cas disponible."
 
@@ -3393,19 +3701,39 @@ msgstr "Agrandir l'image"
 msgid "Fiche Technique"
 msgstr "Fiche Technique"
 
-#: templates/portfolio/project_detail.html:167
-msgid "Localisation"
-msgstr "Localisation"
+#: templates/portfolio/project_detail.html:143
+msgid "Client & Type"
+msgstr "Client & Type"
 
-#: templates/portfolio/project_detail.html:191
+#: templates/portfolio/project_detail.html:165
+msgid "Secteur & Périmètre"
+msgstr "Secteur & Périmètre"
+
+#: templates/portfolio/project_detail.html:176
+msgid "Services mobilisés"
+msgstr "Services mobilisés"
+
+#: templates/portfolio/project_detail.html:179
+msgid "Modélisation 3D, Visite Virtuelle 360°, Rendu 4K"
+msgstr "Modélisation 3D, Visite Virtuelle 360°, Rendu 4K"
+
+#: templates/portfolio/project_detail.html:181
+msgid "Modélisation 3D & Perspectives d'architecture"
+msgstr "Modélisation 3D & Perspectives d'architecture"
+
+#: templates/portfolio/project_detail.html:192
+msgid "Technologies & Outils"
+msgstr "Technologies & Outils"
+
+#: templates/portfolio/project_detail.html:227
 msgid "Outils"
 msgstr "Outils"
 
-#: templates/portfolio/project_detail.html:211
+#: templates/portfolio/project_detail.html:247
 msgid "Projet Similaire en vue ?"
 msgstr "Projet Similaire en vue ?"
 
-#: templates/portfolio/project_detail.html:213
+#: templates/portfolio/project_detail.html:249
 msgid ""
 "Confiez-nous vos plans 2D et laissez-nous les transformer en une expérience "
 "immersive."
@@ -3413,46 +3741,46 @@ msgstr ""
 "Confiez-nous vos plans 2D et laissez-nous les transformer en une expérience "
 "immersive."
 
-#: templates/portfolio/project_detail.html:216
+#: templates/portfolio/project_detail.html:252
 msgid "Estimer mon projet"
 msgstr "Estimer mon projet"
 
-#: templates/portfolio/project_detail.html:227
+#: templates/portfolio/project_detail.html:263
 msgid "Projets Connexes"
 msgstr "Projets Connexes"
 
-#: templates/portfolio/project_detail.html:253
-#: templates/services/service_detail.html:172
+#: templates/portfolio/project_detail.html:289
+#: templates/services/service_detail.html:293
 msgid "Fermer"
 msgstr "Fermer"
 
-#: templates/portfolio/project_detail.html:258
-#: templates/services/service_detail.html:175
+#: templates/portfolio/project_detail.html:294
+#: templates/services/service_detail.html:296
 msgid "Précédent"
 msgstr "Précédent"
 
-#: templates/portfolio/project_detail.html:261
-#: templates/services/service_detail.html:178
+#: templates/portfolio/project_detail.html:297
+#: templates/services/service_detail.html:299
 msgid "Suivant"
 msgstr "Suivant"
 
-#: templates/portfolio/project_detail.html:271
+#: templates/portfolio/project_detail.html:307
 msgid "Agrandissement du projet 3D"
 msgstr "Agrandissement du projet 3D"
 
-#: templates/portfolio/project_list.html:5
+#: templates/portfolio/project_list.html:9
 msgid "Nos réalisations 3D et visites virtuelles"
 msgstr "Nos réalisations 3D et visites virtuelles"
 
-#: templates/portfolio/project_list.html:6
+#: templates/portfolio/project_list.html:10
 msgid "Portfolio"
 msgstr "Portfolio"
 
-#: templates/portfolio/project_list.html:23
+#: templates/portfolio/project_list.html:27
 msgid "Voir le projet"
 msgstr "Voir le projet"
 
-#: templates/portfolio/project_list.html:34
+#: templates/portfolio/project_list.html:38
 msgid "Aucun projet disponible pour le moment."
 msgstr "Aucun projet disponible pour le moment."
 
@@ -3570,45 +3898,436 @@ msgstr ""
 "comment nous adaptons la 3D, les visites virtuelles et la production "
 "visuelle à votre activité."
 
+#: templates/services/city_detail.html:20
+msgid "Fil d'Ariane"
+msgstr "Fil d'Ariane"
+
+#: templates/services/city_detail.html:45
+msgid "Siège central VR Creation"
+msgstr "Siège central VR Creation"
+
+#: templates/services/city_detail.html:50 templates/services/city_hub.html:104
+msgid "Distance depuis Tanger :"
+msgstr "Distance depuis Tanger :"
+
+#: templates/services/city_detail.html:54
+msgid "Temps d'accès moyen :"
+msgstr "Temps d'accès moyen :"
+
+#: templates/services/city_detail.html:58
+msgid "Demander un devis local"
+msgstr "Demander un devis local"
+
+#: templates/services/city_detail.html:71
+msgid "Présence Locale"
+msgstr "Présence Locale"
+
+#: templates/services/city_detail.html:73
+#, python-format
+msgid "Expertise visuelle 3D et captation immersive à %(city_name)s"
+msgstr "Expertise visuelle 3D et captation immersive à %(city_name)s"
+
+#: templates/services/city_detail.html:87
+msgid "Secteurs & quartiers couverts fréquemment :"
+msgstr "Secteurs & quartiers couverts fréquemment :"
+
+#: templates/services/city_detail.html:107
+msgid "Bureau d'appui Tanger"
+msgstr "Bureau d'appui Tanger"
+
+#: templates/services/city_detail.html:108
+msgid "Déplacements quotidiens dans le Nord"
+msgstr "Déplacements quotidiens dans le Nord"
+
+#: templates/services/city_detail.html:112
+msgid "Devis gratuit sous 24 heures"
+msgstr "Devis gratuit sous 24 heures"
+
+#: templates/services/city_detail.html:113
+msgid "Télépilotes drone certifiés DCAA"
+msgstr "Télépilotes drone certifiés DCAA"
+
+#: templates/services/city_detail.html:114
+msgid "Scanners 360° LiDAR & HDR"
+msgstr "Scanners 360° LiDAR & HDR"
+
+#: templates/services/city_detail.html:115
+msgid "Livraison hébergée ou fichiers bruts"
+msgstr "Livraison hébergée ou fichiers bruts"
+
+#: templates/services/city_detail.html:117
+#, python-format
+msgid "Bonjour, je souhaite un devis pour un projet à %(city_name)s."
+msgstr "Bonjour, je souhaite un devis pour un projet à %(city_name)s."
+
+#: templates/services/city_detail.html:119
+#: templates/services/city_detail.html:320
+msgid "WhatsApp direct Tanger"
+msgstr "WhatsApp direct Tanger"
+
+#: templates/services/city_detail.html:123
+msgid "Formulaire de contact"
+msgstr "Formulaire de contact"
+
+#: templates/services/city_detail.html:134
+msgid "Prestations Disponibles"
+msgstr "Prestations Disponibles"
+
+#: templates/services/city_detail.html:136
+#, python-format
+msgid "Nos solutions visuelles déployées à %(city_name)s"
+msgstr "Nos solutions visuelles déployées à %(city_name)s"
+
+#: templates/services/city_detail.html:139
+msgid ""
+"Chaque prestation est adaptée aux typologies architecturales, aux "
+"contraintes lumineuses et aux attentes du public cible local."
+msgstr ""
+"Chaque prestation est adaptée aux typologies architecturales, aux "
+"contraintes lumineuses et aux attentes du public cible local."
+
+#: templates/services/city_detail.html:159
+msgid "Consulter le catalogue complet de nos 7 services"
+msgstr "Consulter le catalogue complet de nos 7 services"
+
+#: templates/services/city_detail.html:171
+msgid "Cas d'usage concrets"
+msgstr "Cas d'usage concrets"
+
+#: templates/services/city_detail.html:173
+#, python-format
+msgid "Projets types à %(city_name)s"
+msgstr "Projets types à %(city_name)s"
+
+#: templates/services/city_detail.html:176
+msgid ""
+"Exemples de missions que nous pouvons mener pour les architectes, promoteurs"
+" et exploitants d'espaces."
+msgstr ""
+"Exemples de missions que nous pouvons mener pour les architectes, promoteurs"
+" et exploitants d'espaces."
+
+#: templates/services/city_detail.html:193
+msgid "Scénario type"
+msgstr "Scénario type"
+
+#: templates/services/city_detail.html:206
+msgid "Organisation & Déplacement"
+msgstr "Organisation & Déplacement"
+
+#: templates/services/city_detail.html:208
+#, python-format
+msgid "Logistique d'intervention à %(city_name)s"
+msgstr "Logistique d'intervention à %(city_name)s"
+
+#: templates/services/city_detail.html:218
+msgid "Assurance & Autorisations"
+msgstr "Assurance & Autorisations"
+
+#: templates/services/city_detail.html:219
+msgid "Démarches administratives prises en charge pour les vols de drone."
+msgstr "Démarches administratives prises en charge pour les vols de drone."
+
+#: templates/services/city_detail.html:223
+msgid "Réactivité Météo"
+msgstr "Réactivité Météo"
+
+#: templates/services/city_detail.html:224
+msgid "Créneaux flexibles selon le vent et la couverture nuageuse locale."
+msgstr "Créneaux flexibles selon le vent et la couverture nuageuse locale."
+
+#: templates/services/city_detail.html:228
+msgid "Livraison Rapide"
+msgstr "Livraison Rapide"
+
+#: templates/services/city_detail.html:229
+msgid "Serveurs cloud sécurisés ou intégration iframe immédiate."
+msgstr "Serveurs cloud sécurisés ou intégration iframe immédiate."
+
+#: templates/services/city_detail.html:240
+msgid "Foire Aux Questions"
+msgstr "Foire Aux Questions"
+
+#: templates/services/city_detail.html:242
+#, python-format
+msgid "Questions fréquentes sur nos services à %(city_name)s"
+msgstr "Questions fréquentes sur nos services à %(city_name)s"
+
+#: templates/services/city_detail.html:245
+msgid ""
+"Retrouvez les réponses aux interrogations les plus courantes concernant nos "
+"déplacements, délais et spécificités techniques."
+msgstr ""
+"Retrouvez les réponses aux interrogations les plus courantes concernant nos "
+"déplacements, délais et spécificités techniques."
+
+#: templates/services/city_detail.html:274
+msgid "Maillage Régional"
+msgstr "Maillage Régional"
+
+#: templates/services/city_detail.html:276
+#, python-format
+msgid "Villes voisines de %(city_name)s également couvertes"
+msgstr "Villes voisines de %(city_name)s également couvertes"
+
+#: templates/services/city_detail.html:280
+msgid "Voir toutes les zones d'intervention"
+msgstr "Voir toutes les zones d'intervention"
+
+#: templates/services/city_detail.html:305
+msgid "Lancement de mission"
+msgstr "Lancement de mission"
+
+#: templates/services/city_detail.html:308
+#, python-format
+msgid "Prêt à valoriser votre projet à %(city_name)s ?"
+msgstr "Prêt à valoriser votre projet à %(city_name)s ?"
+
+#: templates/services/city_detail.html:311
+#, python-format
+msgid ""
+"Contactez notre équipe basée à Tanger pour organiser un repérage sur site à "
+"%(city_name)s et obtenir une proposition technique chiffrée sous 24h."
+msgstr ""
+"Contactez notre équipe basée à Tanger pour organiser un repérage sur site à "
+"%(city_name)s et obtenir une proposition technique chiffrée sous 24h."
+
+#: templates/services/city_detail.html:316
+#: templates/services/city_hub.html:172
+msgid "Demander un devis en ligne"
+msgstr "Demander un devis en ligne"
+
+#: templates/services/city_detail.html:318
+#, python-format
+msgid ""
+"Bonjour, je souhaite démarrer un projet de production visuelle à "
+"%(city_name)s. Pouvez-vous me transmettre une offre ?"
+msgstr ""
+"Bonjour, je souhaite démarrer un projet de production visuelle à "
+"%(city_name)s. Pouvez-vous me transmettre une offre ?"
+
+#: templates/services/city_hub.html:11
+msgid "Nord du Maroc"
+msgstr "Nord du Maroc"
+
+#: templates/services/city_hub.html:17
+msgid "Couverture Régionale"
+msgstr "Couverture Régionale"
+
+#: templates/services/city_hub.html:19
+msgid "Studio 3D, Visites Virtuelles & Drone dans tout le Nord du Maroc"
+msgstr "Studio 3D, Visites Virtuelles & Drone dans tout le Nord du Maroc"
+
+#: templates/services/city_hub.html:22
+msgid ""
+"Basé au cœur de <strong>Tanger</strong> (Centre d'affaires Ibn Batouta, Av. "
+"Youssef Ibn Tachfine), <strong>VR Creation</strong> déploie ses équipes "
+"techniques et son matériel de pointe (scanners 360° HDR, drones télépilotés "
+"et caméras cinéma) sur l'ensemble des villes et pôles économiques de la "
+"région Tanger-Tétouan-Al Hoceïma."
+msgstr ""
+"Basé au cœur de <strong>Tanger</strong> (Centre d'affaires Ibn Batouta, Av. "
+"Youssef Ibn Tachfine), <strong>VR Creation</strong> déploie ses équipes "
+"techniques et son matériel de pointe (scanners 360° HDR, drones télépilotés "
+"et caméras cinéma) sur l'ensemble des villes et pôles économiques de la "
+"région Tanger-Tétouan-Al Hoceïma."
+
+#: templates/services/city_hub.html:25
+msgid ""
+"Que vous soyez promoteur immobilier sur la côte tétouanaise, gestionnaire de"
+" riad à Chefchaouen ou Asilah, hôtelier à M'diq ou investisseur à Al "
+"Hoceima, nous assurons des interventions rapides sous 24 à 48 heures avec un"
+" niveau d'exigence technique identique à notre studio tangérois."
+msgstr ""
+"Que vous soyez promoteur immobilier sur la côte tétouanaise, gestionnaire de"
+" riad à Chefchaouen ou Asilah, hôtelier à M'diq ou investisseur à Al "
+"Hoceima, nous assurons des interventions rapides sous 24 à 48 heures avec un"
+" niveau d'exigence technique identique à notre studio tangérois."
+
+#: templates/services/city_hub.html:39
+msgid "Siège Central & Hub Régional"
+msgstr "Siège Central & Hub Régional"
+
+#: templates/services/city_hub.html:47
+msgid "Départ immédiat"
+msgstr "Départ immédiat"
+
+#: templates/services/city_hub.html:48
+msgid "Interventions quotidiennes"
+msgstr "Interventions quotidiennes"
+
+#: templates/services/city_hub.html:51
+msgid "Voir les services & réalisations à Tanger"
+msgstr "Voir les services & réalisations à Tanger"
+
+#: templates/services/city_hub.html:59
+msgid "Tanger Centre"
+msgstr "Tanger Centre"
+
+#: templates/services/city_hub.html:61
+msgid "Bureaux ouverts du lundi au vendredi"
+msgstr "Bureaux ouverts du lundi au vendredi"
+
+#: templates/services/city_hub.html:76
+msgid "Villes du Nord couvertes par nos équipes"
+msgstr "Villes du Nord couvertes par nos équipes"
+
+#: templates/services/city_hub.html:79
+msgid ""
+"Sélectionnez votre ville pour découvrir nos solutions visuelles dédiées, les"
+" projets types et les conditions d'intervention."
+msgstr ""
+"Sélectionnez votre ville pour découvrir nos solutions visuelles dédiées, les"
+" projets types et les conditions d'intervention."
+
+#: templates/services/city_hub.html:110
+#, python-format
+msgid "Découvrir nos services à %(city_name)s"
+msgstr "Découvrir nos services à %(city_name)s"
+
+#: templates/services/city_hub.html:124
+msgid "Mobilité & Réactivité"
+msgstr "Mobilité & Réactivité"
+
+#: templates/services/city_hub.html:126
+msgid "Comment se déroulent nos interventions dans le Nord ?"
+msgstr "Comment se déroulent nos interventions dans le Nord ?"
+
+#: templates/services/city_hub.html:134
+msgid "1. Devis & Planification 24h"
+msgstr "1. Devis & Planification 24h"
+
+#: templates/services/city_hub.html:136
+msgid ""
+"Étude de votre cahier des charges à distance, validation des conditions "
+"d'ensoleillement et planification de la mission."
+msgstr ""
+"Étude de votre cahier des charges à distance, validation des conditions "
+"d'ensoleillement et planification de la mission."
+
+#: templates/services/city_hub.html:143
+msgid "2. Déplacement avec Équipement"
+msgstr "2. Déplacement avec Équipement"
+
+#: templates/services/city_hub.html:145
+msgid ""
+"Notre équipe se déplace sur site avec scanners 360°, drones certifiés et "
+"caméras haute résolution autonomes."
+msgstr ""
+"Notre équipe se déplace sur site avec scanners 360°, drones certifiés et "
+"caméras haute résolution autonomes."
+
+#: templates/services/city_hub.html:152
+msgid "3. Post-production & Livraison"
+msgstr "3. Post-production & Livraison"
+
+#: templates/services/city_hub.html:154
+msgid ""
+"Traitement, calculs 3D et intégration web réalisés dans notre studio de "
+"Tanger avec livraison dématérialisée clé en main."
+msgstr ""
+"Traitement, calculs 3D et intégration web réalisés dans notre studio de "
+"Tanger avec livraison dématérialisée clé en main."
+
+#: templates/services/city_hub.html:165
+msgid "Un projet immobilier ou commercial dans le Nord du Maroc ?"
+msgstr "Un projet immobilier ou commercial dans le Nord du Maroc ?"
+
+#: templates/services/city_hub.html:168
+msgid ""
+"Contactez nos équipes pour un devis personnalisé adapté aux spécificités de "
+"votre ville et de votre calendrier."
+msgstr ""
+"Contactez nos équipes pour un devis personnalisé adapté aux spécificités de "
+"votre ville et de votre calendrier."
+
+#: templates/services/city_hub.html:174
+msgid "Bonjour, je souhaite un devis pour un projet dans le Nord du Maroc."
+msgstr "Bonjour, je souhaite un devis pour un projet dans le Nord du Maroc."
+
+#: templates/services/city_hub.html:176
+msgid "Échanger sur WhatsApp"
+msgstr "Échanger sur WhatsApp"
+
 #: templates/services/service_detail.html:30
 msgid "Présentation du service"
 msgstr "Présentation du service"
 
-#: templates/services/service_detail.html:45
+#: templates/services/service_detail.html:49
+msgid "Pour qui ?"
+msgstr "Pour qui ?"
+
+#: templates/services/service_detail.html:60
+msgid "Délais indicatifs"
+msgstr "Délais indicatifs"
+
+#: templates/services/service_detail.html:72
+msgid "Livrables & Spécifications techniques"
+msgstr "Livrables & Spécifications techniques"
+
+#: templates/services/service_detail.html:93
 msgid "Galerie de réalisations"
 msgstr "Galerie de réalisations"
 
-#: templates/services/service_detail.html:70
+#: templates/services/service_detail.html:118
 msgid "Portfolio & Réalisations"
 msgstr "Portfolio & Réalisations"
 
-#: templates/services/service_detail.html:71
+#: templates/services/service_detail.html:119
 msgid "Découvrez nos projets concrets"
 msgstr "Découvrez nos projets concrets"
 
-#: templates/services/service_detail.html:72
+#: templates/services/service_detail.html:120
 msgid ""
 "Consultez nos réalisations récentes pour promoteurs et architectes à Tanger."
 msgstr ""
 "Consultez nos réalisations récentes pour promoteurs et architectes à Tanger."
 
-#: templates/services/service_detail.html:75
+#: templates/services/service_detail.html:123
 msgid "Voir les réalisations"
 msgstr "Voir les réalisations"
 
-#: templates/services/service_detail.html:81
+#: templates/services/service_detail.html:131
+msgid "Démonstrations 360° en direct"
+msgstr "Démonstrations 360° en direct"
+
+#: templates/services/service_detail.html:132
+msgid "Explorez nos visites immersives en ligne"
+msgstr "Explorez nos visites immersives en ligne"
+
+#: templates/services/service_detail.html:133
+msgid ""
+"Manipulez nos projets d'exemple dans la visionneuse interactive pour tester "
+"le rendu final."
+msgstr ""
+"Manipulez nos projets d'exemple dans la visionneuse interactive pour tester "
+"le rendu final."
+
+#: templates/services/service_detail.html:136
+msgid "Tester les démos 360°"
+msgstr "Tester les démos 360°"
+
+#: templates/services/service_detail.html:143
 msgid "Notre méthode de travail"
 msgstr "Notre méthode de travail"
 
-#: templates/services/service_detail.html:100
+#: templates/services/service_detail.html:173
 msgid "Questions fréquentes sur ce service"
 msgstr "Questions fréquentes sur ce service"
 
-#: templates/services/service_detail.html:118
+#: templates/services/service_detail.html:196
+msgid "Services complémentaires recommandés"
+msgstr "Services complémentaires recommandés"
+
+#: templates/services/service_detail.html:214
+msgid "Exemples de réalisations associées"
+msgstr "Exemples de réalisations associées"
+
+#: templates/services/service_detail.html:239
 msgid "Intéressé par ce service ?"
 msgstr "Intéressé par ce service ?"
 
-#: templates/services/service_detail.html:119
+#: templates/services/service_detail.html:240
 msgid ""
 "Contactez-nous pour un devis gratuit et personnalisé. Notre équipe à Tanger "
 "est à votre écoute."
@@ -3616,11 +4335,11 @@ msgstr ""
 "Contactez-nous pour un devis gratuit et personnalisé. Notre équipe à Tanger "
 "est à votre écoute."
 
-#: templates/services/service_detail.html:156
+#: templates/services/service_detail.html:277
 msgid "Besoin d'informations ?"
 msgstr "Besoin d'informations ?"
 
-#: templates/services/service_detail.html:158
+#: templates/services/service_detail.html:279
 msgid ""
 "Contactez nos experts à Tanger pour en savoir plus et obtenir un devis "
 "personnalisé."
@@ -3628,11 +4347,11 @@ msgstr ""
 "Contactez nos experts à Tanger pour en savoir plus et obtenir un devis "
 "personnalisé."
 
-#: templates/services/service_detail.html:161
+#: templates/services/service_detail.html:282
 msgid "Nous Contacter"
 msgstr "Nous Contacter"
 
-#: templates/services/service_detail.html:182
+#: templates/services/service_detail.html:303
 msgid "Galerie VR Creation"
 msgstr "Galerie VR Creation"
 
@@ -3679,7 +4398,3 @@ msgstr ""
 "visuelle moderne : modélisation 3D, scans et captures 360° réelles, "
 "photographie d'architecture et prises de vues aériennes par drone, identité "
 "de marque et génération de prospects qualifiés."
-
-#: templates/partials/cookie_banner.html:13
-msgid "Notre politique de cookies"
-msgstr "Notre politique de cookies"

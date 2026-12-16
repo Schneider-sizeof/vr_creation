@@ -12,5 +12,5 @@ def recompute(apps, schema_editor):
 
 
 class Migration(migrations.Migration):
-    dependencies = [('blog', '0003_authors_related_services_word_count')]
+    dependencies = [('blog', '0004_authors_related_services_word_count')]
     operations = [migrations.RunPython(recompute, migrations.RunPython.noop)]

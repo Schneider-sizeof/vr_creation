@@ -6,8 +6,11 @@ from django.shortcuts import render, get_object_or_404
 from django.utils.translation import gettext_lazy as _
 from django.views.decorators.cache import cache_page
 
-from .models import TeamMember, Value, Strength, ProcessStep, HeroSlide, StrategicSuccess, Promotion
-from apps.services.models import Service
+from .models import (
+    TeamMember, Value, Strength, ProcessStep, HeroSlide, StrategicSuccess, Promotion,
+    Testimonial, ClientLogo
+)
+from apps.services.models import Service, City
 from apps.portfolio.models import Project, CaseStudy
 from apps.blog.models import Article
 from apps.seo.models import PageSEO
@@ -70,6 +73,9 @@ def home(request):
         ]
     
     promotions = list(Promotion.objects.filter(is_active=True).order_by('order'))
+    testimonials = Testimonial.objects.filter(is_active=True)
+    client_logos = ClientLogo.objects.filter(is_active=True)
+    team_members = TeamMember.objects.all()
 
     context = {
         'services': services,
@@ -81,6 +87,9 @@ def home(request):
         'hero_slides': hero_slides,
         'strategic_successes': strategic_successes,
         'promotions': promotions,
+        'testimonials': testimonials,
+        'client_logos': client_logos,
+        'team_members': team_members,
         'page_seo': get_page_seo('home'),
         'page_identifier': 'home',
     }
@@ -93,12 +102,16 @@ def about(request):
     values = Value.objects.all()
     process_steps = ProcessStep.objects.all()
     strengths = Strength.objects.all()
+    testimonials = Testimonial.objects.filter(is_active=True)
+    client_logos = ClientLogo.objects.filter(is_active=True)
     
     context = {
         'team_members': team_members,
         'values': values,
         'process_steps': process_steps,
         'strengths': strengths,
+        'testimonials': testimonials,
+        'client_logos': client_logos,
         'page_seo': get_page_seo('about'),
         'page_identifier': 'about',
     }
@@ -132,6 +145,7 @@ def cookie_policy(request):
 def html_sitemap(request):
     """HTML Sitemap page for visitors and search engines."""
     services = Service.objects.filter(is_active=True)
+    cities = City.objects.filter(is_published=True).order_by('order')
     projects = Project.objects.all()[:12]
     case_studies = CaseStudy.objects.all()
     active_promotions = Promotion.objects.filter(is_active=True)
@@ -139,6 +153,7 @@ def html_sitemap(request):
 
     return render(request, 'core/html_sitemap.html', {
         'services': services,
+        'cities': cities,
         'projects': projects,
         'case_studies': case_studies,
         'promotions': active_promotions,

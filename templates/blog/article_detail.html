@@ -9,8 +9,34 @@
 {% block content %}
 {% include "partials/page_hero.html" with title=article.title breadcrumb_label=article.title %}
 
-<section class="section bg-white">
+<section class="section bg-white py-16">
     <div class="container mx-auto px-4 max-w-4xl">
+        <!-- Article Meta Info Header -->
+        <div class="flex flex-wrap items-center gap-4 text-sm text-gray-500 mb-8 pb-6 border-b border-gray-100">
+            <!-- TODO_OWNER: confirm real authors and bios -->
+            <span class="flex items-center gap-2 font-semibold text-dark">
+                <i class="fas fa-user-circle text-primary text-base"></i>
+                {{ article.author|default:"Équipe VR Creation" }}
+            </span>
+            <span class="text-gray-300">•</span>
+            <span class="flex items-center gap-1.5">
+                <i class="far fa-calendar-alt text-gray-400"></i>
+                {{ article.published_date|date:"d F Y" }}
+            </span>
+            {% if article.category %}
+            <span class="text-gray-300">•</span>
+            <span class="flex items-center gap-1.5 text-primary font-medium">
+                <i class="fas fa-tag text-xs"></i>
+                {{ article.category.name }}
+            </span>
+            {% endif %}
+            <span class="text-gray-300">•</span>
+            <span class="flex items-center gap-1.5 text-gray-500">
+                <i class="far fa-clock text-gray-400"></i>
+                {{ article.reading_time|default:"5" }} min {% trans "de lecture" %}
+            </span>
+        </div>
+
         {% if article.featured_image %}
         {% responsive_image article.featured_image alt=article.title css="w-full h-auto rounded-2xl shadow-md mb-12" sizes="(min-width:896px) 896px, 100vw" loading="eager" %}
         {% endif %}
@@ -59,21 +85,26 @@
         <div class="mt-12 p-8 rounded-2xl bg-gradient-to-br from-slate-900 to-primary-dark text-white text-center" data-track-zone="article_cta">
             <h2 class="text-2xl font-bold mb-3 text-white">{% trans "Un projet en tête ?" %}</h2>
             <p class="text-gray-300 mb-6">{% trans "Décrivez-nous votre besoin : nous revenons vers vous avec une proposition adaptée." %}</p>
-            <a href="{% url 'contact:contact' %}{% if related_services %}?service={{ related_services.0.slug_fr|urlencode }}{% endif %}" class="btn btn-primary px-8 py-3 font-bold" data-track-quote="article">{% trans "Demander un devis" %}</a>
+            <div class="flex flex-wrap justify-center gap-4">
+                <a href="{% url 'contact:contact' %}{% if related_services %}?service={{ related_services.0.slug_fr|urlencode }}{% endif %}" class="btn btn-primary px-8 py-3 font-bold" data-track-quote="article">{% trans "Demander un devis" %}</a>
+                {% trans "Bonjour VR Creation, j'ai lu votre article de blog et je souhaite des informations sur vos services." as wa_blog_msg %}<a href="https://wa.me/{{ site_settings.whatsapp_number|default:'212625071498' }}?text={{ wa_blog_msg|urlencode }}" target="_blank" rel="noopener" class="btn bg-[#25D366] text-white px-8 py-3 font-bold hover:bg-[#20bd5a]"><i class="fab fa-whatsapp mr-2 rtl:mr-0 rtl:ml-2"></i>WhatsApp</a>
+            </div>
         </div>
         
-        <div class="mt-12 pt-8 border-t flex justify-between items-center">
-            <a href="{% url 'blog:list' %}" class="btn btn-outline">
-                <i class="fas fa-arrow-left mr-2"></i> {% trans "Retour aux articles" %}
+        <!-- Social Share Bar & Back Link -->
+        <div class="mt-12 pt-8 border-t border-gray-100 flex flex-col sm:flex-row justify-between items-center gap-4">
+            <a href="{% url 'blog:list' %}" class="btn btn-outline text-sm">
+                <i class="fas fa-arrow-left rtl:rotate-180 mr-2 rtl:mr-0 rtl:ml-2"></i> {% trans "Retour aux articles" %}
             </a>
             
             <div class="flex items-center gap-3">
                 <span class="text-gray-500 text-sm font-medium">{% trans "Partager :" %}</span>
-                <a href="https://www.linkedin.com/sharing/share-offsite/?url={{ request.build_absolute_uri }}" target="_blank" rel="noopener" class="w-8 h-8 rounded-full bg-gray-100 flex items-center justify-center text-gray-500 hover:bg-primary hover:text-white transition-colors" title="LinkedIn"><i class="fab fa-linkedin-in text-xs"></i></a>
-                <a href="https://www.facebook.com/sharer/sharer.php?u={{ request.build_absolute_uri }}" target="_blank" rel="noopener" class="w-8 h-8 rounded-full bg-gray-100 flex items-center justify-center text-gray-500 hover:bg-primary hover:text-white transition-colors" title="Facebook"><i class="fab fa-facebook-f text-xs"></i></a>
-                <a href="https://api.whatsapp.com/send?text={{ article.title|urlencode }}%20{{ request.build_absolute_uri }}" target="_blank" rel="noopener" class="w-8 h-8 rounded-full bg-gray-100 flex items-center justify-center text-gray-500 hover:bg-green-500 hover:text-white transition-colors" title="WhatsApp"><i class="fab fa-whatsapp text-xs"></i></a>
+                <a href="https://www.linkedin.com/sharing/share-offsite/?url={{ request.build_absolute_uri|urlencode }}" target="_blank" rel="noopener" class="w-9 h-9 rounded-full bg-gray-100 flex items-center justify-center text-gray-500 hover:bg-primary hover:text-white transition-colors" title="LinkedIn" aria-label="{% trans 'Partager sur LinkedIn' %}"><i class="fab fa-linkedin-in text-sm"></i></a>
+                <a href="https://www.facebook.com/sharer/sharer.php?u={{ request.build_absolute_uri|urlencode }}" target="_blank" rel="noopener" class="w-9 h-9 rounded-full bg-gray-100 flex items-center justify-center text-gray-500 hover:bg-primary hover:text-white transition-colors" title="Facebook" aria-label="{% trans 'Partager sur Facebook' %}"><i class="fab fa-facebook-f text-sm"></i></a>
+                <a href="https://api.whatsapp.com/send?text={{ article.title|urlencode }}%20{{ request.build_absolute_uri|urlencode }}" target="_blank" rel="noopener" class="w-9 h-9 rounded-full bg-gray-100 flex items-center justify-center text-gray-500 hover:bg-green-500 hover:text-white transition-colors" title="WhatsApp" aria-label="{% trans 'Partager sur WhatsApp' %}"><i class="fab fa-whatsapp text-sm"></i></a>
             </div>
         </div>
+
     </div>
 </section>
 

@@ -263,6 +263,6 @@ def seed(apps, schema_editor):
 class Migration(migrations.Migration):
     dependencies = [
         ('sectors', '0001_initial'),
-        ('services', '0005_fix_case_study_links'),
+        ('services', '0006_fix_case_study_links'),
     ]
     operations = [migrations.RunPython(seed, migrations.RunPython.noop)]

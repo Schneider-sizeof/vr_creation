@@ -28,6 +28,23 @@ register = template.Library()
 LOCALE_MAP = {'fr': 'fr_MA', 'en': 'en_US', 'ar': 'ar_MA'}
 INLANGUAGE_MAP = {'fr': 'fr-MA', 'en': 'en', 'ar': 'ar-MA'}
 
+# Default social image per page type (used only when neither the PageSEO entry
+# nor the page object defines one).
+PAGE_OG_IMAGES = {
+    'home': '/static/img/strategic/projet-immobilier.jpg',
+    'about': '/media/site/hero/vitrage-panoramique-coulissant-accordeon.jpeg',
+    'services': '/media/services/visites-virtuelles-featured.webp',
+    'portfolio': '/media/portfolio/projet-immobilier.webp',
+    'case_studies': '/media/case_studies/projet-immobilier.webp',
+    'virtual_tours': '/media/services/captures-360-featured.webp',
+    'blog': '/static/img/strategic/magasin-concept-store.jpg',
+    'promotions': '/static/img/promotions/offre-performance.jpg',
+    'contact': '/media/services/espace-bureau.webp',
+    'sitemap': '/static/img/strategic/villa-en-construction.jpg',
+    'city_hub': '/media/services/visites-virtuelles-featured.webp',
+    'city_detail': '/media/services/visites-virtuelles-featured.webp',
+}
+
 
 def _base_url():
     return getattr(settings, 'SITE_URL', 'https://vrcreationcompany.com').rstrip('/')
@@ -102,23 +119,33 @@ def seo_meta_tags(context):
         # modeltranslation fallback is used only if nothing exists in it
         # (avoids e.g. an English page with a French <title>).
         if not title:
-            title = (_lang_value(obj, 'meta_title', lang) or _lang_value(obj, 'title', lang)
-                     or getattr(obj, 'meta_title', None) or getattr(obj, 'title', ''))
+            title_fields = ('meta_title', 'title', 'hero_title', 'name')
+            title = next((v for v in (_lang_value(obj, f, lang) for f in title_fields) if v), '') or next(
+                (v for v in (getattr(obj, f, '') for f in title_fields) if v), '')
         if not description:
-            candidates = ('meta_description', 'short_description', 'excerpt', 'description',
-                          'problem', 'value_proposition')
+            candidates = ('meta_description', 'short_description', 'hero_description', 'excerpt',
+                          'description', 'problem', 'value_proposition')
             description = next((v for v in (_lang_value(obj, f, lang) for f in candidates) if v), '') or next(
                 (v for v in (getattr(obj, f, '') for f in candidates) if v), '')
         if not og_image:
-            og_image = _image_url(getattr(obj, 'featured_image', None))
+            og_image = _image_url(getattr(obj, 'featured_image', None) or getattr(obj, 'hero_image', None))
         no_index = no_index or bool(getattr(obj, 'seo_noindex', False))
 
+    if not title and context.get('page_title'):
+        title = context.get('page_title')
+    if not description and context.get('page_desc'):
+        description = context.get('page_desc')
+
+    # Page-type social image when neither the PageSEO entry nor the object has one.
+    page_id = context.get('page_identifier') or (page_seo.page_identifier if page_seo else '')
+    if not og_image and page_id in PAGE_OG_IMAGES:
+        og_image = _abs(PAGE_OG_IMAGES[page_id])
     if not og_image and site_settings and site_settings.default_og_image:
         og_image = _image_url(site_settings.default_og_image)
     if not og_image:
         og_image = _abs('/static/img/strategic/projet-immobilier.jpg')
 
-    description = _clean(description, 155)
+    description = _clean(description, 160)
 
     brand_suffix = ' | VR Creation'
     if title:
@@ -130,9 +157,15 @@ def seo_meta_tags(context):
         else:
             full_title = title
         if len(full_title) > 60:
-            full_title = full_title[:57].rsplit(' ', 1)[0] + '...'
+            clean_words = full_title[:60].rsplit(' ', 1)[0]
+            full_title = clean_words if len(clean_words) >= 40 else full_title[:57] + '...'
+        # Open Graph / Twitter titles can be longer than the <title> (up to ~90 chars).
+        if 'VR Creation' in title or len(title) + len(brand_suffix) > 90:
+            social_title = title
+        else:
+            social_title = f'{title}{brand_suffix}'
     else:
-        full_title = 'VR Creation | Studio 3D Tanger'
+        full_title = social_title = 'VR Creation | Studio 3D Tanger'
 
     current_url = _base_url() + (request.path if request else '/')
     canonical = current_url  # always self-referencing (one canonical per language version)
@@ -141,7 +174,7 @@ def seo_meta_tags(context):
     site_name = (site_settings.site_name if site_settings else '') or 'VR Creation Company'
     og_type = 'article' if context.get('article') is not None else 'website'
 
-    e_title, e_desc = escape(full_title), escape(description)
+    e_title, e_desc, e_social = escape(full_title), escape(description), escape(social_title)
     parts = [f'<title>{e_title}</title>']
     if description:
         parts.append(f'<meta name="description" content="{e_desc}">')
@@ -155,8 +188,19 @@ def seo_meta_tags(context):
     if gsc_id:
         parts.append(f'<meta name="google-site-verification" content="{escape(gsc_id)}">')
 
-    parts.append(f'<meta property="og:title" content="{e_title}">')
+    parts.append(f'<meta property="og:title" content="{e_social}">')
     parts.append(f'<meta property="og:type" content="{og_type}">')
+    article = context.get('article')
+    if article is not None:
+        if getattr(article, 'published_date', None):
+            parts.append(f'<meta property="article:published_time" content="{article.published_date.isoformat()}">')
+        modified = getattr(article, 'content_updated_at', None) or getattr(article, 'updated_at', None)
+        if modified:
+            parts.append(f'<meta property="article:modified_time" content="{modified.isoformat()}">')
+        author_obj = getattr(article, 'author_profile', None)
+        author_name = author_obj.name if author_obj is not None else (getattr(article, 'author', '') or '')
+        if author_name:
+            parts.append(f'<meta property="article:author" content="{escape(author_name)}">')
     parts.append(f'<meta property="og:url" content="{escape(current_url)}">')
     parts.append(f'<meta property="og:site_name" content="{escape(site_name)}">')
     parts.append(f'<meta property="og:locale" content="{LOCALE_MAP.get(lang, "fr_MA")}">')
@@ -168,7 +212,7 @@ def seo_meta_tags(context):
     if og_image:
         parts.append(f'<meta property="og:image" content="{escape(og_image)}">')
     parts.append('<meta name="twitter:card" content="summary_large_image">')
-    parts.append(f'<meta name="twitter:title" content="{e_title}">')
+    parts.append(f'<meta name="twitter:title" content="{e_social}">')
     if description:
         parts.append(f'<meta name="twitter:description" content="{e_desc}">')
     if og_image:
@@ -297,6 +341,13 @@ def jsonld_local_business(context):
 
 # Kept for backward compatibility with older templates.
 jsonld_organization = register.simple_tag(takes_context=True, name='jsonld_organization')(jsonld_local_business)
+
+
+@register.simple_tag(takes_context=True)
+def jsonld_website(context):
+    """The WebSite node is already part of the site-wide graph emitted by
+    jsonld_local_business (same @id); emitting it twice would duplicate it."""
+    return ''
 
 
 @register.simple_tag(takes_context=True)
@@ -485,3 +536,37 @@ def localize_url(url):
     base, qsep, query = base.partition('?')
     out = localize_path(base, lang)
     return out + (qsep + query if qsep else '') + (sep + rest if sep else '')
+
+
+@register.simple_tag(takes_context=True)
+def jsonld_city(context):
+    """Service-area page: a Service offered by the single business entity in that city.
+
+    No separate local business / address is declared for the city: the company
+    has one office (Tanger) and travels to the other cities.
+    """
+    city = context.get('city')
+    if not city:
+        return ''
+    url = _abs(city.get_absolute_url())
+    lang = get_language() or 'fr'
+    data = {
+        '@context': 'https://schema.org',
+        '@type': 'Service',
+        '@id': url + '#service',
+        'name': _clean(city.hero_title or city.meta_title or f'VR Creation — {city.name}'),
+        'serviceType': gettext('Modélisation 3D, rendus et visites virtuelles 360°'),
+        'description': _clean(city.meta_description or city.hero_description, 300),
+        'url': url,
+        'provider': {'@id': org_id()},
+        'areaServed': {
+            '@type': 'City',
+            'name': city.name,
+            'containedInPlace': {'@type': 'AdministrativeArea', 'name': city.region or 'Tanger-Tétouan-Al Hoceïma'},
+        },
+        'inLanguage': INLANGUAGE_MAP.get(lang, 'fr-MA'),
+    }
+    image = _image_url(getattr(city, 'hero_image', None))
+    if image:
+        data['image'] = image
+    return _ld(data)
