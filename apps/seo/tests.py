@@ -196,3 +196,12 @@ class MergedProductionFeatureTests(TestCase):
         html = resp.content.decode()
         self.assertIn('"@type":"FAQPage"', html)
         self.assertIn('?service=service-test', html)
+
+    def test_testimonial_stars_reflect_stored_rating(self):
+        from apps.core.models import Testimonial
+        Testimonial.objects.create(client_name='Client réel', quote='Très bon travail', rating=3, is_active=True)
+        html = self.client.get('/fr/').content.decode()
+        block = html[html.index('Client réel') - 3000:html.index('Client réel')]
+        self.assertEqual(block.count('fa-star text-xs'), 3)
+        self.assertIn('Note : 3 sur 5', block)
+        self.assertNotIn('AggregateRating', html)

@@ -4305,3 +4305,8 @@ msgstr ""
 " ثلاثية الأبعاد، والمسح والتصوير الحقيقي 360 درجة، والتصوير الفوتوغرافي "
 "المعماري، والتصوير الجوي بالدرون، وتطوير الهوية البصرية، وتوليد العملاء "
 "المؤهلين."
+
+#: templates/core/home.html:530 templates/core/about.html:292
+#, python-format
+msgid "Note : %(rating)s sur 5"
+msgstr "التقييم: %(rating)s من 5"

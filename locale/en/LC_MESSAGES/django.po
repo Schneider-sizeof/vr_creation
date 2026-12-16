@@ -4351,3 +4351,8 @@ msgstr ""
 "visual production: 3D modeling, real 360° scans and captures, architectural "
 "photography, aerial drone cinematography, brand identity, and qualified lead"
 " generation."
+
+#: templates/core/home.html:530 templates/core/about.html:292
+#, python-format
+msgid "Note : %(rating)s sur 5"
+msgstr "Rating: %(rating)s out of 5"

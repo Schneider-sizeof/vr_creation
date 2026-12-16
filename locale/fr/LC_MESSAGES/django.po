@@ -4398,3 +4398,8 @@ msgstr ""
 "visuelle moderne : modélisation 3D, scans et captures 360° réelles, "
 "photographie d'architecture et prises de vues aériennes par drone, identité "
 "de marque et génération de prospects qualifiés."
+
+#: templates/core/home.html:530 templates/core/about.html:292
+#, python-format
+msgid "Note : %(rating)s sur 5"
+msgstr "Note : %(rating)s sur 5"
