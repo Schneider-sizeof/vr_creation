@@ -1,5 +1,5 @@
 {% extends "base.html" %}
-{% load i18n static %}
+{% load i18n static media_tags %}
 
 {% block content %}
 {% include "partials/page_hero.html" with title=promotion.title breadcrumb_label=promotion.title %}
@@ -155,7 +155,7 @@
                 {% if item.image %}
                 <!-- Visual card with uploaded image -->
                 <div class="relative aspect-[16/9] overflow-hidden bg-gray-100">
-                    <img src="{{ item.image.url }}" alt="{{ item.title }}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                    {% responsive_image item.image alt=item.title css="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" sizes="(min-width:1024px) 33vw, 100vw" %}
                     <div class="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent"></div>
                     <div class="absolute bottom-4 left-4 right-4">
                         <span class="inline-flex items-center gap-2 bg-white/90 backdrop-blur-sm text-primary font-bold text-xs px-3 py-1.5 rounded-full">

@@ -8,7 +8,7 @@ document.addEventListener('DOMContentLoaded', () => {
       } else {
         header.classList.remove('scrolled');
       }
-    });
+    }, { passive: true });
   }
 
   // 2. Mobile Menu Toggle
@@ -77,7 +77,7 @@ document.addEventListener('DOMContentLoaded', () => {
     window.addEventListener('scroll', () => {
       const scrollPos = window.scrollY;
       heroImage.style.transform = `translateY(${scrollPos * 0.4}px)`;
-    });
+    }, { passive: true });
   }
 
   // 6. Back to Top Button
@@ -91,7 +91,7 @@ document.addEventListener('DOMContentLoaded', () => {
         backToTopBtn.classList.remove('opacity-100', 'pointer-events-auto', 'translate-y-0');
         backToTopBtn.classList.add('opacity-0', 'pointer-events-none', 'translate-y-4');
       }
-    });
+    }, { passive: true });
 
     backToTopBtn.addEventListener('click', () => {
       window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -99,7 +99,9 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   // 7. Interactive 3D Card Tilt Effect
-  const tiltCards = document.querySelectorAll('.card, [class*="aspect-[4/3]"]');
+  const allowTilt = window.matchMedia('(hover: hover) and (pointer: fine)').matches &&
+    !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const tiltCards = allowTilt ? document.querySelectorAll('.card, [class*="aspect-[4/3]"]') : [];
   tiltCards.forEach(card => {
     card.style.transition = 'transform 0.15s ease-out, box-shadow 0.3s ease';
     

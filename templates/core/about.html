@@ -1,5 +1,5 @@
 {% extends "base.html" %}
-{% load i18n static seo_tags %}
+{% load i18n static seo_tags media_tags %}
 
 {% block jsonld_extra %}
 {% jsonld_breadcrumb "À propos" "" %}
@@ -42,9 +42,9 @@
             
             <div class="lg:col-span-7 rounded-[28px] overflow-hidden shadow-xl relative min-h-[350px] animate-on-scroll slide-right" style="transition-delay: 150ms;">
                 {% if site_settings.about_image %}
-                <img src="{{ site_settings.about_image.url }}" alt="{% trans 'Studio de création 3D et audiovisuel VR Creation à Tanger' %}" class="absolute inset-0 w-full h-full object-cover" loading="lazy" width="800" height="500">
+                {% trans 'Studio de création 3D et audiovisuel VR Creation à Tanger' as about_alt %}{% responsive_image site_settings.about_image alt=about_alt css="absolute inset-0 w-full h-full object-cover" sizes="(min-width:1024px) 50vw, 100vw" %}
                 {% else %}
-                <img src="https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?w=1000&q=80" alt="{% trans 'Studio de création 3D et audiovisuel VR Creation à Tanger' %}" class="absolute inset-0 w-full h-full object-cover" loading="lazy" width="800" height="500">
+                <img src="/static/img/strategic/projet-immobilier.webp" alt="" class="absolute inset-0 w-full h-full object-cover" loading="lazy" width="1200" height="630">
                 {% endif %}
             </div>
         </div>

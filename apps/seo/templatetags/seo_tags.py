@@ -1,82 +1,132 @@
 """
-SEO template tags for meta tags, JSON-LD, hreflang, breadcrumbs.
-Strictly canonicalized to https://vrcreationcompany.com.
+SEO template tags: meta tags, canonical, hreflang, JSON-LD.
+
+Principles
+  * canonical = self-referencing absolute URL of the current language version;
+  * hreflang alternates are built from the translated objects (apps/seo/i18n.py),
+    never by swapping the language prefix of the current URL;
+  * a single business entity with a stable @id (SITE_URL/#organization) that all
+    other schemas reference (Service.provider, BlogPosting.publisher, ...);
+  * structured data only describes what is visible on the page — no ratings,
+    reviews or invented commercial data.
 """
 import json
+import re
+
 from django import template
 from django.conf import settings
-from django.urls import reverse, resolve, translate_url
+from django.urls import reverse
+from django.utils import translation
+from django.utils.html import escape, strip_tags
 from django.utils.safestring import mark_safe
-from django.utils.translation import get_language
+from django.utils.translation import get_language, gettext
+
+from apps.seo.i18n import HREFLANG_MAP, localize_links, localize_path, page_alternates, seo_object_from_context
 
 register = template.Library()
+
+LOCALE_MAP = {'fr': 'fr_MA', 'en': 'en_US', 'ar': 'ar_MA'}
+INLANGUAGE_MAP = {'fr': 'fr-MA', 'en': 'en', 'ar': 'ar-MA'}
+
+
+def _base_url():
+    return getattr(settings, 'SITE_URL', 'https://vrcreationcompany.com').rstrip('/')
+
+
+def org_id():
+    return f'{_base_url()}/#organization'
+
+
+def website_id():
+    return f'{_base_url()}/#website'
+
+
+def _abs(url):
+    if not url:
+        return ''
+    return url if url.startswith('http') else _base_url() + url
+
+
+def _clean(text, limit=None):
+    text = strip_tags(str(text or '')).replace('\r', ' ').replace('\n', ' ')
+    text = ' '.join(text.split())
+    if limit and len(text) > limit:
+        text = text[:limit - 3].rsplit(' ', 1)[0] + '...'
+    return text
+
+
+def _ld(data):
+    payload = json.dumps(data, ensure_ascii=False, indent=None, separators=(',', ':'))
+    payload = payload.replace('</', '<\\/')  # never close the <script> early
+    return mark_safe(f'<script type="application/ld+json">{payload}</script>')
+
+
+def _image_url(field):
+    try:
+        return _abs(field.url) if field else ''
+    except Exception:
+        return ''
+
+
+# ---------------------------------------------------------------------------
+# <title>, meta description, canonical, robots, Open Graph, Twitter
+# ---------------------------------------------------------------------------
+def _lang_value(obj, field, lang):
+    """Value of `field` in `lang` without modeltranslation fallback."""
+    if hasattr(obj, f'{field}_{lang}'):
+        return getattr(obj, f'{field}_{lang}', '') or ''
+    return getattr(obj, field, '') or ''
 
 
 @register.simple_tag(takes_context=True)
 def seo_meta_tags(context):
-    """Render <title>, meta description, keywords, canonical, Open Graph, Twitter Cards."""
     request = context.get('request')
     page_seo = context.get('page_seo')
     site_settings = context.get('site_settings')
 
-    # Determine values from page_seo or defaults
-    title = ''
-    description = ''
-    og_image = ''
-    no_index = False
-    canonical = ''
-    keywords = ''
+    title = description = og_image = keywords = ''
+    no_index = bool(context.get('noindex'))
 
+    lang = get_language() or 'fr'
     if page_seo:
-        title = page_seo.meta_title or ''
-        description = page_seo.meta_description or ''
+        title = _lang_value(page_seo, 'meta_title', lang) or page_seo.meta_title or ''
+        description = _lang_value(page_seo, 'meta_description', lang) or page_seo.meta_description or ''
         keywords = getattr(page_seo, 'keywords', '') or ''
         if page_seo.og_image:
-            og_image = page_seo.og_image.url
-        no_index = page_seo.no_index
-        canonical = page_seo.canonical_url or ''
+            og_image = _image_url(page_seo.og_image)
+        no_index = no_index or page_seo.no_index
 
-    # Fallbacks for dynamic content
-    obj = context.get('service') or context.get('project') or context.get('article') or context.get('case_study') or context.get('promotion')
-    if obj:
+    obj = seo_object_from_context(context)
+    if obj is not None:
+        # Prefer values written in the current language; the French
+        # modeltranslation fallback is used only if nothing exists in it
+        # (avoids e.g. an English page with a French <title>).
         if not title:
-            title = getattr(obj, 'meta_title', None) or getattr(obj, 'title', '')
+            title = (_lang_value(obj, 'meta_title', lang) or _lang_value(obj, 'title', lang)
+                     or getattr(obj, 'meta_title', None) or getattr(obj, 'title', ''))
         if not description:
-            description = getattr(obj, 'meta_description', None) or getattr(obj, 'short_description', '') or getattr(obj, 'excerpt', '') or ''
-            if not description:
-                desc_field = getattr(obj, 'description', '') or getattr(obj, 'problem', '') or ''
-                description = desc_field if desc_field else ''
-        if not keywords:
-            keywords = getattr(obj, 'keywords', '') or ''
+            candidates = ('meta_description', 'short_description', 'excerpt', 'description',
+                          'problem', 'value_proposition')
+            description = next((v for v in (_lang_value(obj, f, lang) for f in candidates) if v), '') or next(
+                (v for v in (getattr(obj, f, '') for f in candidates) if v), '')
         if not og_image:
-            img = getattr(obj, 'featured_image', None)
-            if img:
-                og_image = img.url
+            og_image = _image_url(getattr(obj, 'featured_image', None))
+        no_index = no_index or bool(getattr(obj, 'seo_noindex', False))
 
-    base_url = getattr(settings, 'SITE_URL', 'https://vrcreationcompany.com')
-
-    # Fallback to default OG image from site settings or branded fallback banner
     if not og_image and site_settings and site_settings.default_og_image:
-        og_image = site_settings.default_og_image.url
+        og_image = _image_url(site_settings.default_og_image)
     if not og_image:
-        og_image = "/static/img/strategic/projet-immobilier.jpg"
+        og_image = _abs('/static/img/strategic/projet-immobilier.jpg')
 
-    # Strict description trimming at word boundary (≤ 155 chars)
-    if description:
-        description = description.strip().replace('\r', ' ').replace('\n', ' ')
-        if len(description) > 155:
-            trimmed = description[:152].rsplit(' ', 1)[0]
-            description = f"{trimmed}..."
+    description = _clean(description, 155)
 
-    # Strict title enforcement: <= 60 characters
-    site_name = site_settings.site_name if site_settings else 'VR Creation Tanger'
     brand_suffix = ' | VR Creation'
     if title:
-        title = title.strip()
+        title = _clean(title)
         if 'VR Creation' in title:
             full_title = title
         elif len(title) + len(brand_suffix) <= 60:
-            full_title = f"{title}{brand_suffix}"
+            full_title = f'{title}{brand_suffix}'
         else:
             full_title = title
         if len(full_title) > 60:
@@ -84,368 +134,354 @@ def seo_meta_tags(context):
     else:
         full_title = 'VR Creation | Studio 3D Tanger'
 
-    current_url = base_url + request.path if request else base_url
-    if not canonical:
-        canonical = current_url
-    elif not canonical.startswith('http'):
-        canonical = base_url + canonical
-
-    if og_image and not og_image.startswith('http'):
-        og_image = base_url + og_image
+    current_url = _base_url() + (request.path if request else '/')
+    canonical = current_url  # always self-referencing (one canonical per language version)
 
     lang = get_language() or 'fr'
-    locale_map = {'fr': 'fr_MA', 'en': 'en_US', 'ar': 'ar_MA'}
-    og_locale = locale_map.get(lang, 'fr_FR')
+    site_name = (site_settings.site_name if site_settings else '') or 'VR Creation Company'
+    og_type = 'article' if context.get('article') is not None else 'website'
 
-    parts = []
-    parts.append(f'<title>{full_title}</title>')
+    e_title, e_desc = escape(full_title), escape(description)
+    parts = [f'<title>{e_title}</title>']
     if description:
-        parts.append(f'<meta name="description" content="{description}">')
-    parts.append(f'<link rel="canonical" href="{canonical}">')
+        parts.append(f'<meta name="description" content="{e_desc}">')
+    parts.append(f'<link rel="canonical" href="{escape(canonical)}">')
     if no_index:
         parts.append('<meta name="robots" content="noindex, follow">')
+    else:
+        parts.append('<meta name="robots" content="index, follow, max-image-preview:large">')
 
-    # Google Search Console verification
-    gsc_id = ''
-    if site_settings and site_settings.google_search_console_id:
-        gsc_id = site_settings.google_search_console_id
-    if not gsc_id:
-        gsc_id = getattr(settings, 'GOOGLE_SEARCH_CONSOLE_ID', '')
+    gsc_id = (site_settings.google_search_console_id if site_settings else '') or getattr(settings, 'GOOGLE_SEARCH_CONSOLE_ID', '')
     if gsc_id:
-        parts.append(f'<meta name="google-site-verification" content="{gsc_id}">')
+        parts.append(f'<meta name="google-site-verification" content="{escape(gsc_id)}">')
 
-    # Open Graph
-    parts.append(f'<meta property="og:title" content="{full_title}">')
-    parts.append('<meta property="og:type" content="website">')
-    parts.append(f'<meta property="og:url" content="{current_url}">')
-    parts.append(f'<meta property="og:site_name" content="{site_name}">')
-    parts.append(f'<meta property="og:locale" content="{og_locale}">')
-    if description:
-        parts.append(f'<meta property="og:description" content="{description}">')
-    if og_image:
-        parts.append(f'<meta property="og:image" content="{og_image}">')
-        parts.append('<meta property="og:image:width" content="1200">')
-        parts.append('<meta property="og:image:height" content="630">')
-
-    # OG locale alternates
-    for l_code, l_locale in locale_map.items():
+    parts.append(f'<meta property="og:title" content="{e_title}">')
+    parts.append(f'<meta property="og:type" content="{og_type}">')
+    parts.append(f'<meta property="og:url" content="{escape(current_url)}">')
+    parts.append(f'<meta property="og:site_name" content="{escape(site_name)}">')
+    parts.append(f'<meta property="og:locale" content="{LOCALE_MAP.get(lang, "fr_MA")}">')
+    for l_code, l_locale in LOCALE_MAP.items():
         if l_code != lang:
             parts.append(f'<meta property="og:locale:alternate" content="{l_locale}">')
-
-    # Twitter Card
-    parts.append('<meta name="twitter:card" content="summary_large_image">')
-    parts.append(f'<meta name="twitter:title" content="{full_title}">')
     if description:
-        parts.append(f'<meta name="twitter:description" content="{description}">')
+        parts.append(f'<meta property="og:description" content="{e_desc}">')
     if og_image:
-        parts.append(f'<meta name="twitter:image" content="{og_image}">')
-
+        parts.append(f'<meta property="og:image" content="{escape(og_image)}">')
+    parts.append('<meta name="twitter:card" content="summary_large_image">')
+    parts.append(f'<meta name="twitter:title" content="{e_title}">')
+    if description:
+        parts.append(f'<meta name="twitter:description" content="{e_desc}">')
+    if og_image:
+        parts.append(f'<meta name="twitter:image" content="{escape(og_image)}">')
     return mark_safe('\n    '.join(parts))
 
 
+# ---------------------------------------------------------------------------
+# hreflang + language switcher
+# ---------------------------------------------------------------------------
 @register.simple_tag(takes_context=True)
 def hreflang_tags(context):
-    """
-    Generate hreflang alternate links:
-    fr-MA, en, ar-MA, and x-default pointing to French translation.
-    """
-    request = context.get('request')
-    if not request:
+    if context.get('noindex'):
         return ''
-
-    base_url = getattr(settings, 'SITE_URL', 'https://vrcreationcompany.com')
-    current_path = request.path
-
-    hreflang_map = {
-        'fr': 'fr-MA',
-        'en': 'en',
-        'ar': 'ar-MA',
-    }
-
+    page_seo = context.get('page_seo')
+    if page_seo and getattr(page_seo, 'no_index', False):
+        return ''
+    alternates = page_alternates(context)
+    if len(alternates) < 2:
+        return ''
+    base = _base_url()
     parts = []
-    for lang_code, _lang_name in settings.LANGUAGES:
-        translated = translate_url(current_path, lang_code)
-        if translated:
-            full_url = base_url + translated
-            hl_code = hreflang_map.get(lang_code, lang_code)
-            parts.append(f'<link rel="alternate" hreflang="{hl_code}" href="{full_url}">')
-
-    # x-default points to French (default language)
-    default_url = base_url + translate_url(current_path, 'fr')
-    parts.append(f'<link rel="alternate" hreflang="x-default" href="{default_url}">')
-
+    for lang, path in alternates.items():
+        parts.append(f'<link rel="alternate" hreflang="{HREFLANG_MAP.get(lang, lang)}" href="{escape(base + path)}">')
+    default = alternates.get(settings.LANGUAGE_CODE) or next(iter(alternates.values()))
+    parts.append(f'<link rel="alternate" hreflang="x-default" href="{escape(base + default)}">')
     return mark_safe('\n    '.join(parts))
 
 
 @register.simple_tag(takes_context=True)
 def get_translated_url(context, lang_code):
-    """Return the current page URL translated into the given language code."""
+    """URL of the current page in `lang_code` (object-aware); home page of that language as fallback."""
+    alternates = page_alternates(context)
+    url = alternates.get(lang_code)
+    if not url:
+        with translation.override(lang_code):
+            url = reverse('core:home')
     request = context.get('request')
-    if not request:
-        return f"/{lang_code}/"
-    path = request.get_full_path()
-    translated = translate_url(path, lang_code)
-    return translated or f"/{lang_code}/"
+    query = request.META.get('QUERY_STRING', '') if request else ''
+    if query and alternates.get(lang_code):
+        url += '?' + query
+    return url
+
+
+@register.filter
+def localize_internal_links(html):
+    """Rewrite internal links of DB rich text (written with /fr/ URLs) for the current language."""
+    return mark_safe(localize_links(str(html or '')))
+
+
+# ---------------------------------------------------------------------------
+# JSON-LD
+# ---------------------------------------------------------------------------
+def _business_entity(site_settings, full=True):
+    base = _base_url()
+    s = site_settings
+    data = {
+        '@type': ['Organization', 'ProfessionalService'],
+        '@id': org_id(),
+        'name': 'VR Creation Company',
+        'alternateName': 'VR Creation',
+        'url': f'{base}/',
+    }
+    if not full:
+        return data
+    if s and s.logo:
+        data['logo'] = _image_url(s.logo)
+        data['image'] = data['logo']
+    else:
+        data['image'] = _abs('/static/img/favicon-512x512.png')
+    if s:
+        if s.phone_e164:
+            data['telephone'] = s.phone_e164
+        if s.email:
+            data['email'] = s.email
+        address = {'@type': 'PostalAddress'}
+        for key, attr in (('streetAddress', 'street_address'), ('postalCode', 'postal_code'),
+                          ('addressLocality', 'address_locality'), ('addressRegion', 'address_region'),
+                          ('addressCountry', 'address_country')):
+            value = getattr(s, attr, '')
+            if value:
+                address[key] = value
+        if len(address) > 1:
+            data['address'] = address
+        if s.latitude is not None and s.longitude is not None:
+            data['geo'] = {'@type': 'GeoCoordinates', 'latitude': float(s.latitude), 'longitude': float(s.longitude)}
+        cities = s.service_area_list
+        if cities:
+            data['areaServed'] = [{'@type': 'City', 'name': c} for c in cities] + [
+                {'@type': 'AdministrativeArea', 'name': s.address_region or 'Tanger-Tétouan-Al Hoceïma'}]
+        same_as = []
+        for field in ('social_instagram', 'social_linkedin', 'social_facebook', 'social_youtube',
+                      'social_tiktok', 'social_twitter', 'social_behance', 'google_business_url'):
+            url = getattr(s, field, '')
+            if url and url not in same_as:
+                same_as.append(url)
+        if same_as:
+            data['sameAs'] = same_as
+        if s.tagline:
+            data['slogan'] = s.tagline
+    data['knowsAbout'] = [
+        'Modélisation 3D architecturale', 'Rendu 3D photoréaliste', 'Visite virtuelle 360°',
+        'Capture 360° / numérisation d’espaces', 'Photographie architecturale',
+        'Animation 3D et motion design', 'Branding', 'Marketing immobilier',
+    ]
+    return data
 
 
 @register.simple_tag(takes_context=True)
-def jsonld_organization(context):
-    """JSON-LD Organization schema with Tanger/Morocco locality."""
+def jsonld_local_business(context):
+    """Site-wide graph: the business entity (stable @id) + the WebSite."""
     site_settings = context.get('site_settings')
-    base_url = getattr(settings, 'SITE_URL', 'https://vrcreationcompany.com')
+    graph = [
+        _business_entity(site_settings),
+        {
+            '@type': 'WebSite',
+            '@id': website_id(),
+            'url': f'{_base_url()}/',
+            'name': 'VR Creation',
+            'inLanguage': [INLANGUAGE_MAP[c] for c, _n in settings.LANGUAGES],
+            'publisher': {'@id': org_id()},
+        },
+    ]
+    return _ld({'@context': 'https://schema.org', '@graph': graph})
 
-    data = {
-        "@context": "https://schema.org",
-        "@type": "Organization",
-        "name": site_settings.site_name if site_settings else "VR Creation Company",
-        "url": base_url,
-        "description": site_settings.tagline if site_settings else "L'innovation en action",
-        "email": site_settings.email if site_settings else "contact@vrcreationcompany.com",
-        "telephone": site_settings.phone if site_settings else "+212625071498",
-    }
 
-    if site_settings and site_settings.logo:
-        data["logo"] = base_url + site_settings.logo.url
-
-    social = []
-    if site_settings:
-        for field in ['social_facebook', 'social_instagram', 'social_linkedin',
-                       'social_youtube', 'social_twitter', 'social_tiktok', 'social_behance']:
-            url = getattr(site_settings, field, '')
-            if url:
-                social.append(url)
-    if social:
-        data["sameAs"] = social
-
-    if site_settings and site_settings.address:
-        data["address"] = {
-            "@type": "PostalAddress",
-            "streetAddress": site_settings.address,
-            "addressLocality": "Tanger",
-            "addressRegion": "Tanger-Tétouan-Al Hoceïma",
-            "postalCode": "90000",
-            "addressCountry": "MA",
-        }
-
-    data["areaServed"] = {
-        "@type": "City",
-        "name": "Tanger",
-        "containedInPlace": {
-            "@type": "Country",
-            "name": "Morocco",
-        }
-    }
-
-    return mark_safe(f'<script type="application/ld+json">{json.dumps(data, ensure_ascii=False)}</script>')
+# Kept for backward compatibility with older templates.
+jsonld_organization = register.simple_tag(takes_context=True, name='jsonld_organization')(jsonld_local_business)
 
 
 @register.simple_tag(takes_context=True)
 def jsonld_breadcrumb(context, *breadcrumbs):
     """
-    JSON-LD BreadcrumbList.
-    Usage: {% jsonld_breadcrumb "Services" "/fr/services/" "Modélisation 3D" "" %}
-    Pairs of (name, url). Empty url = current page.
+    {% jsonld_breadcrumb "Services" "/fr/services/" service.title "" %}
+    Pairs of (label, url). Labels are translated (gettext) and /fr/ URLs are
+    converted to the current language. Empty url = current page.
     """
     request = context.get('request')
-    base_url = getattr(settings, 'SITE_URL', 'https://vrcreationcompany.com')
-
-    items = [{"@type": "ListItem", "position": 1, "name": "Accueil", "item": base_url + "/fr/"}]
-
+    lang = get_language() or 'fr'
+    with translation.override(lang):
+        home = reverse('core:home')
+    items = [{'@type': 'ListItem', 'position': 1, 'name': gettext('Accueil'), 'item': _abs(home)}]
     pos = 2
     for i in range(0, len(breadcrumbs), 2):
-        name = breadcrumbs[i]
-        url = breadcrumbs[i + 1] if i + 1 < len(breadcrumbs) else ''
-        item = {"@type": "ListItem", "position": pos, "name": str(name)}
+        name = str(breadcrumbs[i])
+        url = str(breadcrumbs[i + 1]) if i + 1 < len(breadcrumbs) else ''
+        item = {'@type': 'ListItem', 'position': pos, 'name': gettext(name) if name else name}
         if url:
-            item["item"] = base_url + str(url) if not str(url).startswith('http') else str(url)
-        pos += 1
+            item['item'] = _abs(localize_path(url, lang))
+        elif request is not None:
+            item['item'] = _abs(request.path)
         items.append(item)
-
-    data = {
-        "@context": "https://schema.org",
-        "@type": "BreadcrumbList",
-        "itemListElement": items,
-    }
-    return mark_safe(f'<script type="application/ld+json">{json.dumps(data, ensure_ascii=False)}</script>')
+        pos += 1
+    return _ld({'@context': 'https://schema.org', '@type': 'BreadcrumbList', 'itemListElement': items})
 
 
 @register.simple_tag(takes_context=True)
 def jsonld_service(context):
-    """JSON-LD Service schema for service detail pages."""
     service = context.get('service')
     if not service:
         return ''
-
-    base_url = getattr(settings, 'SITE_URL', 'https://vrcreationcompany.com')
     site_settings = context.get('site_settings')
-
     data = {
-        "@context": "https://schema.org",
-        "@type": "Service",
-        "name": service.title,
-        "description": service.short_description or (service.full_description[:200] if service.full_description else ""),
-        "url": base_url + service.get_absolute_url(),
-        "provider": {
-            "@type": "Organization",
-            "name": site_settings.site_name if site_settings else "VR Creation Company",
-            "url": base_url,
-        },
-        "areaServed": [
-            {"@type": "City", "name": "Tanger"},
-            {"@type": "City", "name": "Tétouan"},
-            {"@type": "AdministrativeArea", "name": "Northern Morocco"}
-        ]
+        '@context': 'https://schema.org',
+        '@type': 'Service',
+        '@id': _abs(service.get_absolute_url()) + '#service',
+        'name': service.title,
+        'serviceType': service.title,
+        'description': _clean(service.short_description or service.full_description, 300),
+        'url': _abs(service.get_absolute_url()),
+        'provider': {'@id': org_id()},
+        'inLanguage': INLANGUAGE_MAP.get(get_language() or 'fr', 'fr-MA'),
     }
-
-    if service.featured_image:
-        data["image"] = base_url + service.featured_image.url
-
-    return mark_safe(f'<script type="application/ld+json">{json.dumps(data, ensure_ascii=False)}</script>')
+    if site_settings and site_settings.service_area_list:
+        data['areaServed'] = [{'@type': 'City', 'name': c} for c in site_settings.service_area_list]
+    image = _image_url(service.featured_image)
+    if image:
+        data['image'] = image
+    return _ld(data)
 
 
 @register.simple_tag(takes_context=True)
 def jsonld_article(context):
-    """JSON-LD Article schema for blog posts."""
+    """BlogPosting for blog articles."""
     article = context.get('article')
     if not article:
         return ''
-
-    base_url = getattr(settings, 'SITE_URL', 'https://vrcreationcompany.com')
-
+    author_obj = getattr(article, 'author_profile', None)
+    if author_obj is not None:
+        author = {'@type': 'Person', 'name': author_obj.name}
+        if author_obj.job_title:
+            author['jobTitle'] = author_obj.job_title
+        if getattr(author_obj, 'profile_url', ''):
+            author['url'] = author_obj.profile_url
+        author['worksFor'] = {'@id': org_id()}
+    else:
+        author = {'@id': org_id()} if not article.author or article.author.strip().lower().startswith('vr creation') \
+            else {'@type': 'Person', 'name': article.author}
+    url = _abs(article.get_absolute_url())
     data = {
-        "@context": "https://schema.org",
-        "@type": "Article",
-        "headline": article.title,
-        "description": article.excerpt,
-        "author": {"@type": "Person", "name": article.author},
-        "datePublished": article.published_date.isoformat(),
-        "dateModified": article.updated_at.isoformat(),
-        "url": base_url + article.get_absolute_url(),
+        '@context': 'https://schema.org',
+        '@type': 'BlogPosting',
+        '@id': url + '#article',
+        'headline': _clean(article.title, 110),
+        'description': _clean(article.excerpt, 300),
+        'author': author,
+        'publisher': {'@id': org_id()},
+        'datePublished': article.published_date.isoformat(),
+        'dateModified': (getattr(article, 'content_updated_at', None) or article.updated_at).isoformat(),
+        'mainEntityOfPage': url,
+        'url': url,
+        'inLanguage': INLANGUAGE_MAP.get(get_language() or 'fr', 'fr-MA'),
+        'isPartOf': {'@id': website_id()},
     }
-
-    if article.featured_image:
-        data["image"] = base_url + article.featured_image.url
-
-    return mark_safe(f'<script type="application/ld+json">{json.dumps(data, ensure_ascii=False)}</script>')
+    words = getattr(article, 'word_count', None)
+    if words:
+        data['wordCount'] = words
+    if article.category:
+        data['articleSection'] = article.category.name
+    image = _image_url(article.featured_image)
+    if image:
+        data['image'] = image
+    return _ld(data)
 
 
 @register.simple_tag(takes_context=True)
 def jsonld_project(context):
-    """JSON-LD CreativeWork schema for portfolio project detail pages."""
+    """CreativeWork for portfolio projects."""
     project = context.get('project')
     if not project:
         return ''
-
-    base_url = getattr(settings, 'SITE_URL', 'https://vrcreationcompany.com')
-    site_settings = context.get('site_settings')
-
+    url = _abs(project.get_absolute_url())
     data = {
-        "@context": "https://schema.org",
-        "@type": "CreativeWork",
-        "name": project.title,
-        "description": (project.description[:160] if project.description else ""),
-        "url": base_url + project.get_absolute_url(),
-        "creator": {
-            "@type": "Organization",
-            "name": site_settings.site_name if site_settings else "VR Creation Company",
-            "url": base_url
-        }
+        '@context': 'https://schema.org',
+        '@type': 'CreativeWork',
+        '@id': url + '#work',
+        'name': project.title,
+        'description': _clean(project.description, 300),
+        'url': url,
+        'creator': {'@id': org_id()},
+        'inLanguage': INLANGUAGE_MAP.get(get_language() or 'fr', 'fr-MA'),
     }
-
-    if project.featured_image:
-        data["image"] = base_url + project.featured_image.url
-
-    return mark_safe(f'<script type="application/ld+json">{json.dumps(data, ensure_ascii=False)}</script>')
+    if project.sector:
+        data['genre'] = project.sector.name
+    location = getattr(project, 'location', '')
+    if location:
+        data['locationCreated'] = {'@type': 'Place', 'name': location}
+    if project.date:
+        data['dateCreated'] = project.date.isoformat()
+    image = _image_url(project.featured_image)
+    if image:
+        data['image'] = image
+    return _ld(data)
 
 
 @register.simple_tag(takes_context=True)
 def jsonld_faq(context, faqs=None):
-    """Generate JSON-LD FAQPage structured data from a list of (question, answer) dicts or tuples."""
+    """FAQPage from (question, answer) pairs or dicts — must mirror the visible FAQ."""
     if not faqs:
         return ''
-
-    main_entities = []
+    entities = []
     for item in faqs:
         if isinstance(item, dict):
-            q = item.get('question') or item.get('q')
-            a = item.get('answer') or item.get('a')
+            q, a = item.get('question') or item.get('q'), item.get('answer') or item.get('a')
+        elif hasattr(item, 'question') and hasattr(item, 'answer'):
+            q, a = item.question, item.answer
         elif isinstance(item, (list, tuple)) and len(item) >= 2:
             q, a = item[0], item[1]
         else:
             continue
-
         if q and a:
-            main_entities.append({
-                "@type": "Question",
-                "name": str(q),
-                "acceptedAnswer": {
-                    "@type": "Answer",
-                    "text": str(a)
-                }
-            })
-
-    if not main_entities:
+            entities.append({'@type': 'Question', 'name': _clean(q),
+                             'acceptedAnswer': {'@type': 'Answer', 'text': _clean(a)}})
+    if not entities:
         return ''
-
-    data = {
-        "@context": "https://schema.org",
-        "@type": "FAQPage",
-        "mainEntity": main_entities
-    }
-    return mark_safe(f'<script type="application/ld+json">\n{json.dumps(data, ensure_ascii=False, indent=2)}\n</script>')
+    return _ld({'@context': 'https://schema.org', '@type': 'FAQPage', 'mainEntity': entities})
 
 
 @register.simple_tag(takes_context=True)
-def jsonld_local_business(context):
-    """JSON-LD Organization + ProfessionalService / LocalBusiness structured data."""
-    site_settings = context.get('site_settings')
-    base_url = getattr(settings, 'SITE_URL', 'https://vrcreationcompany.com')
-
-    logo_url = (base_url + site_settings.logo.url) if (site_settings and site_settings.logo) else f"{base_url}/media/site/logo.png"
-
-    social = []
-    if site_settings:
-        for field in ['social_instagram', 'social_linkedin', 'social_tiktok', 'social_facebook', 'social_youtube']:
-            url = getattr(site_settings, field, '')
-            if url and url not in social:
-                social.append(url)
-    if not social:
-        social = [
-            "https://instagram.com/vrcreation",
-            "https://linkedin.com/company/vrcreation",
-            "https://tiktok.com/@vrcreation"
-        ]
-
+def jsonld_video(context, video_field=None, name='', description='', thumbnail=None, upload_date=None):
+    """VideoObject — only rendered when name, description, thumbnail and upload date are all known."""
+    if not video_field or not name or not description or not thumbnail or not upload_date:
+        return ''
     data = {
-        "@context": "https://schema.org",
-        "@type": ["Organization", "ProfessionalService"],
-        "name": "VR Creation Company",
-        "image": logo_url,
-        "@id": f"{base_url}/#organization",
-        "url": f"{base_url}/",
-        "telephone": site_settings.phone if (site_settings and site_settings.phone) else "+212625071498",
-        "email": (site_settings.email if site_settings else "contact@vrcreationcompany.com"),
-        "priceRange": "$$",
-        "address": {
-            "@type": "PostalAddress",
-            "streetAddress": "Ibn Batouta bureaux, Av. Youssef Ibn Tachfine",
-            "addressLocality": "Tanger",
-            "addressRegion": "Tanger-Tétouan-Al Hoceïma",
-            "postalCode": "90000",
-            "addressCountry": "MA"
-        },
-        "geo": {
-            "@type": "GeoCoordinates",
-            "latitude": 35.7772,
-            "longitude": -5.8047
-        },
-        "areaServed": [
-            {"@type": "City", "name": "Tanger"},
-            {"@type": "City", "name": "Tétouan"},
-            {"@type": "City", "name": "Chefchaouen"},
-            {"@type": "AdministrativeArea", "name": "Nord du Maroc"}
-        ],
-        "sameAs": social + ["https://share.google/CEh7vvvHw6o1atT6d"]
+        '@context': 'https://schema.org',
+        '@type': 'VideoObject',
+        'name': _clean(name),
+        'description': _clean(description, 300),
+        'thumbnailUrl': _image_url(thumbnail) if not isinstance(thumbnail, str) else _abs(thumbnail),
+        'uploadDate': upload_date.isoformat() if hasattr(upload_date, 'isoformat') else str(upload_date),
+        'contentUrl': _image_url(video_field),
+        'publisher': {'@id': org_id()},
     }
+    return _ld(data)
 
-    return mark_safe(f'<script type="application/ld+json">\n{json.dumps(data, ensure_ascii=False, indent=2)}\n</script>')
+
+@register.filter
+def localize_url(url):
+    """Internal URL stored in the admin ('/contact/', '/fr/contact/') -> the
+    current-language URL, avoiding a 301 hop. External / anchor URLs unchanged."""
+    if not url or not isinstance(url, str) or not url.startswith('/') or url.startswith('//'):
+        return url
+    lang = get_language() or 'fr'
+    path = url
+    if not re.match(r'^/(fr|en|ar)/', path):
+        path = f'/fr{path}'
+        try:
+            from django.urls import resolve
+            with translation.override('fr'):
+                resolve(path.split('?')[0].split('#')[0])
+        except Exception:
+            return url
+    base, sep, rest = path.partition('#')
+    base, qsep, query = base.partition('?')
+    out = localize_path(base, lang)
+    return out + (qsep + query if qsep else '') + (sep + rest if sep else '')

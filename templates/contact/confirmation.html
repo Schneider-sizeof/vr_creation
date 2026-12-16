@@ -13,3 +13,7 @@
     </div>
 </section>
 {% endblock %}
+
+{% block extra_js %}
+{% if lead_event %}{{ lead_event|json_script:"vr-lead-event" }}{% endif %}
+{% endblock %}

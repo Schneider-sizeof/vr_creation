@@ -128,12 +128,60 @@ class SiteSettings(SingletonModel):
         help_text=_('Numéro WhatsApp au format international (ex: +33612345678)')
     )
 
+    # --- Structured business data (single source for footer, contact page and JSON-LD) ---
+    street_address = models.CharField(
+        _('Adresse — rue'), max_length=255, blank=True,
+        default='Ibn Batouta bureaux, Av. Youssef Ibn Tachfine',
+        help_text=_('Utilisé dans les données structurées (schema.org PostalAddress).')
+    )
+    postal_code = models.CharField(_('Code postal'), max_length=20, blank=True, default='90000')
+    address_locality = models.CharField(_('Ville'), max_length=100, blank=True, default='Tanger')
+    address_region = models.CharField(
+        _('Région'), max_length=150, blank=True, default='Tanger-Tétouan-Al Hoceïma'
+    )
+    address_country = models.CharField(
+        _('Pays (code ISO)'), max_length=2, blank=True, default='MA'
+    )
+    latitude = models.DecimalField(
+        _('Latitude'), max_digits=9, decimal_places=6, blank=True, null=True,
+        help_text=_('Coordonnées GPS du bureau (à vérifier avec la fiche Google Business Profile).')
+    )
+    longitude = models.DecimalField(_('Longitude'), max_digits=9, decimal_places=6, blank=True, null=True)
+    google_business_url = models.URLField(
+        _('Fiche Google Business Profile'), blank=True,
+        default='https://share.google/CEh7vvvHw6o1atT6d'
+    )
+    service_area = models.CharField(
+        _("Zone d'intervention"), max_length=300, blank=True,
+        default='Tanger, Tétouan, Asilah, Larache, Chefchaouen, Al Hoceïma, M’diq, Martil, Fnideq',
+        help_text=_('Villes séparées par des virgules (données structurées areaServed).')
+    )
+
     class Meta:
         verbose_name = _('Paramètres du site')
         verbose_name_plural = _('Paramètres du site')
 
     def __str__(self):
         return self.site_name
+
+    @property
+    def phone_e164(self):
+        """Phone number without spaces/dashes, for tel: links and schema.org."""
+        raw = (self.phone or '').strip()
+        digits = ''.join(ch for ch in raw if ch.isdigit())
+        if not digits:
+            return ''
+        return ('+' + digits) if raw.startswith('+') or digits.startswith('212') else digits
+
+    @property
+    def whatsapp_number(self):
+        """Digits only, as expected by wa.me links (falls back to the phone number)."""
+        raw = self.social_whatsapp or self.phone or ''
+        return ''.join(ch for ch in raw if ch.isdigit())
+
+    @property
+    def service_area_list(self):
+        return [c.strip() for c in (self.service_area or '').split(',') if c.strip()]
 
 
 class TeamMember(models.Model):
@@ -329,21 +377,21 @@ class StrategicSuccess(models.Model):
 
         lower = (self.title or '').lower()
         if any(k in lower for k in ['magasin', 'store', 'boutique', 'commerce', 'retail', 'متجر']):
-            return '/static/img/strategic/magasin-concept-store.jpg'
+            return '/static/img/strategic/magasin-concept-store.webp'
         if any(k in lower for k in ['event', 'evenement', 'salon', 'stand', 'فعاليات']):
-            return '/static/img/strategic/evenementiel.jpg'
+            return '/static/img/strategic/evenementiel.webp'
         if any(k in lower for k in ['projet', 'immobilier', 'immeuble', 'building', 'عقاري']):
-            return '/static/img/strategic/projet-immobilier.jpg'
+            return '/static/img/strategic/projet-immobilier.webp'
         if any(k in lower for k in ['villa', 'maison', 'construction', 'فيلا']):
-            return '/static/img/strategic/villa-en-construction.jpg'
+            return '/static/img/strategic/villa-en-construction.webp'
 
         order_map = {
-            1: '/static/img/strategic/projet-immobilier.jpg',
-            2: '/static/img/strategic/villa-en-construction.jpg',
-            3: '/static/img/strategic/magasin-concept-store.jpg',
-            4: '/static/img/strategic/evenementiel.jpg',
+            1: '/static/img/strategic/projet-immobilier.webp',
+            2: '/static/img/strategic/villa-en-construction.webp',
+            3: '/static/img/strategic/magasin-concept-store.webp',
+            4: '/static/img/strategic/evenementiel.webp',
         }
-        return order_map.get(self.order, '/static/img/strategic/projet-immobilier.jpg')
+        return order_map.get(self.order, '/static/img/strategic/projet-immobilier.webp')
 
 
 class Promotion(models.Model):
@@ -423,11 +471,11 @@ class Promotion(models.Model):
 
         slug_lower = (self.slug or '').lower()
         if 'debutant' in slug_lower:
-            return '/static/img/promotions/pack-debutants.jpg'
+            return '/static/img/promotions/pack-debutants.webp'
         if 'performance' in slug_lower or 'commission' in slug_lower:
-            return '/static/img/promotions/offre-performance.jpg'
+            return '/static/img/promotions/offre-performance.webp'
 
-        return '/static/img/promotions/pack-debutants.jpg'
+        return '/static/img/promotions/pack-debutants.webp'
 
 
 class PromotionDeliverable(models.Model):

@@ -34,31 +34,39 @@ def home(request):
     if not strategic_successes:
         from django.utils.translation import get_language
         lang = (get_language() or 'fr')[:2]
+        # Fallback mirrors the 4 entries seeded by migration 0016 and only uses
+        # images that actually exist in static/img/strategic/ (no broken images).
+        fallback = [
+            ('Projet immobilier', 'Real estate project', 'مشروع عقاري',
+             "Les acheteurs veulent se projeter avant d'investir.",
+             'Buyers want to envision before investing.',
+             'يريد المشترون التصور قبل الاستثمار.',
+             'fas fa-building', 'projet-immobilier.jpg'),
+            ('Villa en construction', 'Villa under construction', 'فيلا قيد الإنشاء',
+             "Le client veut visualiser le résultat final pour s'engager.",
+             'The client wants to visualize the final result before committing.',
+             'يرغب العميل في معاينة النتيجة النهائية بكل ثقة قبل الالتزام.',
+             'fas fa-home', 'villa-en-construction.jpg'),
+            ('Magasin ou concept-store', 'Store or concept store', 'متجر أو مساحة تجارية',
+             'Attirer les clients dès la phase de pré-lancement.',
+             'Attract customers from the pre-launch phase.',
+             'جذب الزوار وبناء الترقب منذ مرحلة ما قبل الافتتاح.',
+             'fas fa-store', 'magasin-concept-store.jpg'),
+            ('Événementiel & Salons', 'Events & Exhibitions', 'فعاليات ومعارض',
+             'Séduire et engager un public exigeant.',
+             'Captivate and engage a demanding audience.',
+             'إبهار الجمهور واستقطاب اهتمام الشركاء بتجارب ثلاثية الأبعاد تفاعلية.',
+             'fas fa-calendar-check', 'evenementiel.jpg'),
+        ]
+        idx = {'fr': 0, 'en': 1, 'ar': 2}.get(lang, 0)
         strategic_successes = [
             {
-                'title': {'fr': 'Entreprise & startup', 'en': 'Business & startup', 'ar': 'شركة ومشروع ناشئ'}.get(lang, 'Entreprise & startup'),
-                'importance': {'fr': "Construire une image de marque forte pour se lancer avec impact.", 'en': 'Build a strong brand image to launch with impact.', 'ar': 'بناء صورة علامة تجارية قوية للانطلاق بتأثير.'}.get(lang, "Construire une image de marque forte pour se lancer avec impact."),
-                'get_font_awesome_icon': 'fas fa-briefcase',
-                'get_image_url': '/static/img/strategic/entreprise-startup.jpg',
-            },
-            {
-                'title': {'fr': 'Restaurant & commerce', 'en': 'Restaurant & retail', 'ar': 'مطعم وتجارة'}.get(lang, 'Restaurant & commerce'),
-                'importance': {'fr': "Attirer les clients avec un visuel professionnel et engageant.", 'en': 'Attract customers with professional and engaging visuals.', 'ar': 'جذب العملاء بمرئيات احترافية وجذابة.'}.get(lang, "Attirer les clients avec un visuel professionnel et engageant."),
-                'get_font_awesome_icon': 'fas fa-store',
-                'get_image_url': '/static/img/strategic/restaurant-commerce.jpg',
-            },
-            {
-                'title': {'fr': 'Professionnel & freelance', 'en': 'Professional & freelancer', 'ar': 'مهني ومستقل'}.get(lang, 'Professionnel & freelance'),
-                'importance': {'fr': 'Se démarquer avec un portfolio et une présence digitale unique.', 'en': 'Stand out with a unique portfolio and digital presence.', 'ar': 'التميز بملف أعمال وحضور رقمي فريد.'}.get(lang, 'Se démarquer avec un portfolio et une présence digitale unique.'),
-                'get_font_awesome_icon': 'fas fa-user-tie',
-                'get_image_url': '/static/img/strategic/professionnel-freelance.jpg',
-            },
-            {
-                'title': {'fr': 'Événementiel & salons', 'en': 'Events & exhibitions', 'ar': 'فعاليات ومعارض'}.get(lang, 'Événementiel & salons'),
-                'importance': {'fr': 'Captiver votre audience avec des visuels et vidéos percutants.', 'en': 'Captivate your audience with striking visuals and videos.', 'ar': 'إبهار الجمهور بمرئيات وفيديوهات مؤثرة.'}.get(lang, 'Captiver votre audience avec des visuels et vidéos percutants.'),
-                'get_font_awesome_icon': 'fas fa-calendar-star',
-                'get_image_url': '/static/img/strategic/evenementiel.jpg',
-            },
+                'title': row[idx],
+                'importance': row[3 + idx],
+                'get_font_awesome_icon': row[6],
+                'get_image_url': '/static/img/strategic/' + row[7].replace('.jpg', '.webp'),
+            }
+            for row in fallback
         ]
     
     promotions = list(Promotion.objects.filter(is_active=True).order_by('order'))
@@ -172,9 +180,13 @@ def promotion_detail(request, slug):
 
 def custom_404(request, exception):
     """Custom 404 error page."""
-    return render(request, 'core/404.html', status=404)
+    return render(request, 'core/404.html', {'noindex': True, 'no_alternates': True, 'page_identifier': '404'}, status=404)
 
 
 def custom_500(request):
     """Custom 500 error page."""
-    return render(request, 'core/500.html', status=500)
+    try:
+        return render(request, 'core/500.html', {'noindex': True, 'no_alternates': True}, status=500)
+    except Exception:
+        from django.http import HttpResponseServerError
+        return HttpResponseServerError('<h1>Server Error (500)</h1>')

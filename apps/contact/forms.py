@@ -35,7 +35,9 @@ class ContactForm(forms.ModelForm):
 
     class Meta:
         model = ContactSubmission
-        fields = ['name', 'email', 'phone', 'subject', 'sector', 'message']
+        fields = ['name', 'email', 'phone', 'subject', 'sector', 'message',
+                  'service_interest', 'sector_page', 'source_page', 'landing_page', 'referrer',
+                  'utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 'utm_content']
         widgets = {
             'name': forms.TextInput(attrs={
                 'class': 'form-input',
@@ -71,6 +73,14 @@ class ContactForm(forms.ModelForm):
 
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
+        # Attribution fields are hidden, optional and truncated: a malformed
+        # value must never block a real enquiry.
+        for name in ContactSubmission.ATTRIBUTION_FIELDS:
+            field = self.fields[name]
+            field.required = False
+            field.widget = forms.HiddenInput(attrs={'data-attribution': name})
+            field.max_length = None
+            field.validators = []
         if not self.is_bound:
             self.initial['form_time'] = int(time.time())
 
@@ -94,3 +104,11 @@ class ContactForm(forms.ModelForm):
             except (ValueError, TypeError):
                 pass
         return raw_val
+
+    def clean(self):
+        cleaned = super().clean()
+        for name in ContactSubmission.ATTRIBUTION_FIELDS:
+            value = (cleaned.get(name) or '').strip()
+            max_len = ContactSubmission._meta.get_field(name).max_length
+            cleaned[name] = value.replace('\n', ' ').replace('\r', ' ')[:max_len]
+        return cleaned

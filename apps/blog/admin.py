@@ -14,7 +14,7 @@ from django.utils.text import slugify
 from django.utils.translation import gettext_lazy as _, gettext
 from modeltranslation.admin import TabbedTranslationAdmin
 
-from .models import Category, Article
+from .models import Author, Category, Article
 from .forms import AIGeneratePostForm
 from .services import (
     generate_blog_post_with_gemini,
@@ -46,28 +46,38 @@ class CategoryAdmin(TabbedTranslationAdmin):
     prepopulated_fields = {'slug': ('name',)}
 
 
+@admin.register(Author)
+class AuthorAdmin(TabbedTranslationAdmin):
+    list_display = ('name', 'job_title', 'is_active')
+    prepopulated_fields = {'slug': ('name',)}
+
+
 @admin.register(Article)
 class ArticleAdmin(TabbedTranslationAdmin):
     change_list_template = 'admin/blog/article/change_list.html'
 
     list_display = (
         'title', 'category', 'author', 'status_badge', 'ai_badge',
-        'published_date', 'reading_time', 'image_preview'
+        'published_date', 'reading_time', 'languages_ready', 'image_preview'
     )
     list_filter = ('status', 'is_published', 'ai_generated', 'category')
     list_editable = ()
     search_fields = ('title', 'excerpt', 'content')
     prepopulated_fields = {'slug': ('title',)}
     date_hierarchy = 'published_date'
-    readonly_fields = ('created_at', 'updated_at')
+    readonly_fields = ('created_at', 'updated_at', 'reading_time', 'word_count')
+    filter_horizontal = ('related_services',)
 
     fieldsets = (
         (None, {
             'fields': (
-                'title', 'slug', 'category', 'author',
+                'title', 'slug', 'category', 'author', 'author_profile',
                 'status', 'is_published', 'ai_generated',
-                'published_date', 'reading_time'
+                'published_date', 'reading_time', 'word_count'
             )
+        }),
+        (_('Maillage interne'), {
+            'fields': ('related_services',),
         }),
         (_('Contenu'), {
             'fields': ('excerpt', 'content', 'featured_image')
@@ -77,6 +87,11 @@ class ArticleAdmin(TabbedTranslationAdmin):
             'classes': ('collapse',),
         }),
     )
+
+    @admin.display(description=_('Langues prêtes'))
+    def languages_ready(self, obj):
+        return ' '.join(l.upper() for l in ('fr', 'en', 'ar')
+                        if getattr(obj, f'title_{l}', None) and getattr(obj, f'content_{l}', None)) or '—'
 
     def status_badge(self, obj):
         """Displays status as a colored badge."""

@@ -9,8 +9,8 @@ from django.contrib import admin
 from django.contrib.sitemaps.views import sitemap
 from django.urls import include, path, re_path
 from django.views.generic import RedirectView
-from django.views.static import serve
 
+from apps.core.media_views import serve_media
 from apps.seo.sitemaps import VR_SITEMAPS
 from apps.seo.views import robots_txt
 
@@ -52,14 +52,15 @@ urlpatterns += i18n_patterns(
     path('', include('apps.services.urls')),
     path('', include('apps.portfolio.urls')),
     path('', include('apps.blog.urls')),
+    path('', include('apps.sectors.urls')),
     path('', include('apps.contact.urls')),
     prefix_default_language=True,
 )
 
-# Always serve media files (user uploads) — uses django.views.static.serve directly
-# because Django's static() helper silently returns [] when DEBUG=False
+# Always serve media files (user uploads) — Django's static() helper returns [] when DEBUG=False.
+# serve_media adds Cache-Control + HTTP Range support (needed for MP4 playback on Safari/iOS).
 urlpatterns += [
-    re_path(r'^media/(?P<path>.*)$', serve, {'document_root': settings.MEDIA_ROOT}),
+    re_path(r'^media/(?P<path>.*)$', serve_media, {'document_root': settings.MEDIA_ROOT}),
 ]
 
 # Serve static files in development

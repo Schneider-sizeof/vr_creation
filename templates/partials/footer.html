@@ -1,13 +1,13 @@
-{% load i18n static %}
+{% load i18n static media_tags site_tags %}
 <footer class="main-footer">
     <div class="container mx-auto px-4 py-12">
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
             <!-- Col 1: À propos -->
             <div>
-                <h4 class="text-sm font-bold text-white mb-4 uppercase tracking-wider">{% trans "À propos" %}</h4>
+                <h2 class="text-sm font-bold text-white mb-4 uppercase tracking-wider">{% trans "À propos" %}</h2>
                 <div class="flex items-center gap-3 mb-4">
                     {% if site_settings.logo %}
-                    <img src="{{ site_settings.logo.url }}" alt="{{ site_settings.site_name|default:'VR Creation' }}" class="h-9 w-auto brightness-0 invert" width="140" height="36" loading="lazy">
+                    {% responsive_image site_settings.logo alt=site_settings.site_name css="h-9 w-auto brightness-0 invert" sizes="140px" %}
                     {% endif %}
                     <span class="text-2xl font-bold text-white tracking-tight">VR<span class="text-accent">CREATION</span></span>
                 </div>
@@ -30,13 +30,13 @@
                     {% if site_settings.social_tiktok %}
                     <a href="{{ site_settings.social_tiktok }}" target="_blank" rel="noopener" class="w-9 h-9 rounded-full bg-white/10 flex items-center justify-center hover:bg-accent hover:text-dark transition-all text-white text-sm" aria-label="TikTok"><i class="fab fa-tiktok"></i></a>
                     {% endif %}
-                    <a href="https://share.google/CEh7vvvHw6o1atT6d" target="_blank" rel="noopener" class="w-9 h-9 rounded-full bg-white/10 flex items-center justify-center hover:bg-accent hover:text-dark transition-all text-white text-sm" aria-label="Google Business Profile"><i class="fab fa-google"></i></a>
+                    <a href="{{ site_settings.google_business_url|default:'https://share.google/CEh7vvvHw6o1atT6d' }}" target="_blank" rel="noopener" class="w-9 h-9 rounded-full bg-white/10 flex items-center justify-center hover:bg-accent hover:text-dark transition-all text-white text-sm" aria-label="Google Business Profile"><i class="fab fa-google"></i></a>
                 </div>
             </div>
             
             <!-- Col 2: Navigation -->
             <div>
-                <h4 class="text-sm font-bold text-white mb-4 uppercase tracking-wider">{% trans "Navigation" %}</h4>
+                <h2 class="text-sm font-bold text-white mb-4 uppercase tracking-wider">{% trans "Navigation" %}</h2>
                 <ul class="space-y-2 text-sm">
                     <li><a href="{% url 'core:home' %}" class="footer-link"><i class="fas fa-chevron-right text-xs text-primary mr-2 rtl:mr-0 rtl:ml-2"></i>{% trans "Accueil" %}</a></li>
                     <li><a href="{% url 'core:about' %}" class="footer-link"><i class="fas fa-chevron-right text-xs text-primary mr-2 rtl:mr-0 rtl:ml-2"></i>{% trans "À propos" %}</a></li>
@@ -44,6 +44,8 @@
                     <li><a href="{% url 'portfolio:project_list' %}" class="footer-link"><i class="fas fa-chevron-right text-xs text-primary mr-2 rtl:mr-0 rtl:ml-2"></i>{% trans "Réalisations" %}</a></li>
                     <li><a href="{% url 'portfolio:casestudy_list' %}" class="footer-link"><i class="fas fa-chevron-right text-xs text-primary mr-2 rtl:mr-0 rtl:ml-2"></i>{% trans "Études de cas" %}</a></li>
                     <li><a href="{% url 'portfolio:virtual_tours' %}" class="footer-link"><i class="fas fa-chevron-right text-xs text-primary mr-2 rtl:mr-0 rtl:ml-2"></i>{% trans "Démos 360°" %}</a></li>
+                    <li><a href="{% url 'blog:list' %}" class="footer-link"><i class="fas fa-chevron-right text-xs text-primary mr-2 rtl:mr-0 rtl:ml-2"></i>{% trans "Blog" %}</a></li>
+                    {% sectors_url as sectors_link %}{% if sectors_link %}<li><a href="{{ sectors_link }}" class="footer-link"><i class="fas fa-chevron-right text-xs text-primary mr-2 rtl:mr-0 rtl:ml-2"></i>{% trans "Secteurs" %}</a></li>{% endif %}
                     <li><a href="{% url 'core:promotions' %}" class="footer-link"><i class="fas fa-chevron-right text-xs text-primary mr-2 rtl:mr-0 rtl:ml-2"></i>{% trans "Promotions" %}</a></li>
                     <li><a href="{% url 'contact:contact' %}" class="footer-link"><i class="fas fa-chevron-right text-xs text-primary mr-2 rtl:mr-0 rtl:ml-2"></i>{% trans "Contact" %}</a></li>
                     <li><a href="{% url 'core:html_sitemap' %}" class="footer-link"><i class="fas fa-chevron-right text-xs text-primary mr-2 rtl:mr-0 rtl:ml-2"></i>{% trans "Plan du site" %}</a></li>
@@ -52,21 +54,21 @@
 
             <!-- Col 3: Solutions 3D & Digitales -->
             <div>
-                <h4 class="text-sm font-bold text-white mb-4 uppercase tracking-wider">{% trans "Solutions 3D & Digitales" %}</h4>
+                <h2 class="text-sm font-bold text-white mb-4 uppercase tracking-wider">{% trans "Solutions 3D & Digitales" %}</h2>
                 <ul class="space-y-2 text-sm">
-                    <li><a href="{% url 'services:detail' 'modelisation-3d' %}" class="footer-link"><i class="fas fa-cube text-xs text-primary mr-2 rtl:mr-0 rtl:ml-2"></i>{% trans "Modélisation 3D architecturale" %}</a></li>
-                    <li><a href="{% url 'services:detail' 'visites-virtuelles' %}" class="footer-link"><i class="fas fa-vr-cardboard text-xs text-primary mr-2 rtl:mr-0 rtl:ml-2"></i>{% trans "Visites virtuelles 360°" %}</a></li>
-                    <li><a href="{% url 'services:detail' 'captures-360' %}" class="footer-link"><i class="fas fa-camera-retro text-xs text-primary mr-2 rtl:mr-0 rtl:ml-2"></i>{% trans "Captures 360° d'espaces" %}</a></li>
-                    <li><a href="{% url 'services:detail' 'photographie' %}" class="footer-link"><i class="fas fa-camera text-xs text-primary mr-2 rtl:mr-0 rtl:ml-2"></i>{% trans "Photographie & drone" %}</a></li>
-                    <li><a href="{% url 'services:detail' 'animation-motion-design' %}" class="footer-link"><i class="fas fa-film text-xs text-primary mr-2 rtl:mr-0 rtl:ml-2"></i>{% trans "Animation 3D & motion" %}</a></li>
-                    <li><a href="{% url 'services:detail' 'branding-visuel' %}" class="footer-link"><i class="fas fa-palette text-xs text-primary mr-2 rtl:mr-0 rtl:ml-2"></i>{% trans "Branding & communication" %}</a></li>
-                    <li><a href="{% url 'services:detail' 'lead-generation' %}" class="footer-link"><i class="fas fa-bullseye text-xs text-primary mr-2 rtl:mr-0 rtl:ml-2"></i>{% trans "Marketing digital & leads" %}</a></li>
+                    {% service_url 'modelisation-3d' as su %}{% if su %}<li><a href="{{ su }}" class="footer-link"><i class="fas fa-cube text-xs text-primary mr-2 rtl:mr-0 rtl:ml-2"></i>{% trans "Modélisation 3D architecturale" %}</a></li>{% endif %}
+                    {% service_url 'visites-virtuelles' as su %}{% if su %}<li><a href="{{ su }}" class="footer-link"><i class="fas fa-vr-cardboard text-xs text-primary mr-2 rtl:mr-0 rtl:ml-2"></i>{% trans "Visites virtuelles 360°" %}</a></li>{% endif %}
+                    {% service_url 'captures-360' as su %}{% if su %}<li><a href="{{ su }}" class="footer-link"><i class="fas fa-camera-retro text-xs text-primary mr-2 rtl:mr-0 rtl:ml-2"></i>{% trans "Captures 360° d'espaces" %}</a></li>{% endif %}
+                    {% service_url 'photographie' as su %}{% if su %}<li><a href="{{ su }}" class="footer-link"><i class="fas fa-camera text-xs text-primary mr-2 rtl:mr-0 rtl:ml-2"></i>{% trans "Photographie & drone" %}</a></li>{% endif %}
+                    {% service_url 'animation-motion-design' as su %}{% if su %}<li><a href="{{ su }}" class="footer-link"><i class="fas fa-film text-xs text-primary mr-2 rtl:mr-0 rtl:ml-2"></i>{% trans "Animation 3D & motion" %}</a></li>{% endif %}
+                    {% service_url 'branding-visuel' as su %}{% if su %}<li><a href="{{ su }}" class="footer-link"><i class="fas fa-palette text-xs text-primary mr-2 rtl:mr-0 rtl:ml-2"></i>{% trans "Branding & communication" %}</a></li>{% endif %}
+                    {% service_url 'lead-generation' as su %}{% if su %}<li><a href="{{ su }}" class="footer-link"><i class="fas fa-bullseye text-xs text-primary mr-2 rtl:mr-0 rtl:ml-2"></i>{% trans "Marketing digital & leads" %}</a></li>{% endif %}
                 </ul>
             </div>
             
             <!-- Col 4: Coordonnées -->
             <div>
-                <h4 class="text-sm font-bold text-white mb-4 uppercase tracking-wider">{% trans "Coordonnées" %}</h4>
+                <h2 class="text-sm font-bold text-white mb-4 uppercase tracking-wider">{% trans "Coordonnées" %}</h2>
                 <ul class="space-y-4">
                     <li class="flex items-start gap-3">
                         <i class="fas fa-map-marker-alt text-accent mt-1 text-sm shrink-0"></i>
@@ -78,15 +80,15 @@
                     </li>
                     <li class="flex items-center gap-3">
                         <i class="fas fa-phone-alt text-accent text-sm shrink-0"></i>
-                        <a href="tel:+212625071498" class="text-gray-300 hover:text-accent transition-colors text-sm">+212 625 07 1498</a>
+                        <a href="tel:{{ site_settings.phone_e164|default:'+212625071498' }}" class="text-gray-300 hover:text-accent transition-colors text-sm" dir="ltr">{{ site_settings.phone|default:'+212 625 07 1498' }}</a>
                     </li>
                     <li class="flex items-center gap-3 min-w-0">
                         <i class="fas fa-envelope text-accent text-sm shrink-0"></i>
-                        <a href="mailto:contact@vrcreationcompany.com" class="text-gray-300 hover:text-accent transition-colors text-sm break-all">contact@vrcreationcompany.com</a>
+                        <a href="mailto:{{ site_settings.email|default:'contact@vrcreationcompany.com' }}" class="text-gray-300 hover:text-accent transition-colors text-sm break-all">{{ site_settings.email|default:'contact@vrcreationcompany.com' }}</a>
                     </li>
                     <li class="flex items-center gap-3">
                         <i class="fab fa-whatsapp text-green-400 text-sm shrink-0"></i>
-                        <a href="https://wa.me/212625071498?text=Bonjour%20VR%20Creation%2C%20je%20suis%20int%C3%A9ress%C3%A9(e)%20par%20vos%20services.%20Pouvez-vous%20me%20donner%20plus%20d%27informations%20%3F" target="_blank" rel="noopener" class="text-gray-300 hover:text-green-400 transition-colors text-sm">WhatsApp Direct</a>
+                        {% trans "Bonjour VR Creation, je suis intéressé(e) par vos services. Pouvez-vous me donner plus d'informations ?" as wa_msg %}<a href="https://wa.me/{{ site_settings.whatsapp_number|default:'212625071498' }}?text={{ wa_msg|urlencode }}" target="_blank" rel="noopener" class="text-gray-300 hover:text-green-400 transition-colors text-sm">WhatsApp Direct</a>
                     </li>
                 </ul>
             </div>

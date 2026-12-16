@@ -1,9 +1,13 @@
+# robots.txt — VR Creation Company
+# Resources needed for rendering (CSS, JS, images, fonts) are never blocked.
 User-agent: *
 Allow: /
 Allow: /static/
 Allow: /media/
 Disallow: /vrcreation_dashboard/
-Disallow: /admin/
-Disallow: /accounts/
+Disallow: /fr/vrcreation_dashboard/
+Disallow: /en/vrcreation_dashboard/
+Disallow: /ar/vrcreation_dashboard/
+Disallow: /i18n/
 
 Sitemap: https://vrcreationcompany.com/sitemap.xml

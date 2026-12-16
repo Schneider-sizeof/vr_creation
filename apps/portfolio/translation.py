@@ -10,7 +10,7 @@ class SectorTranslation(TranslationOptions):
 
 
 class ProjectTranslation(TranslationOptions):
-    fields = ('title', 'slug', 'client', 'description', 'challenge', 'solution', 'result')
+    fields = ('title', 'slug', 'client', 'location', 'description', 'challenge', 'solution', 'result')
 
 
 class ProjectImageTranslation(TranslationOptions):

@@ -20,6 +20,11 @@ class CanonicalDomainMiddleware:
         self.get_response = get_response
 
     def __call__(self, request):
+        # Allows dev/test settings to disable the shield (the Django test runner
+        # forces DEBUG=False, which would otherwise reject the 'testserver' host).
+        if not getattr(settings, 'CANONICAL_DOMAIN_REDIRECT_ENABLED', True):
+            return self.get_response(request)
+
         canonical_domain = getattr(settings, 'CANONICAL_DOMAIN', 'vrcreationcompany.com')
         canonical_protocol = getattr(settings, 'SITE_PROTOCOL', 'https')
 

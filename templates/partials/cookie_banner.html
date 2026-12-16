@@ -3,14 +3,14 @@
     <div class="bg-white/95 backdrop-blur-md text-dark p-6 rounded-2xl shadow-2xl border border-gray-100 flex flex-col gap-4 pointer-events-auto">
     <!-- Header/Intro -->
     <div class="flex items-start gap-4">
-        <div class="w-10 h-10 rounded-full bg-primary-light flex items-center justify-center text-primary text-xl flex-shrink-0 animate-bounce">
+        <div class="w-10 h-10 rounded-full bg-primary-light flex items-center justify-center text-primary text-xl flex-shrink-0">
             <i class="fas fa-cookie-bite"></i>
         </div>
         <div class="flex-grow">
             <h4 class="font-bold text-dark text-lg">{% trans "Gestion des cookies" %}</h4>
             <p class="text-gray-600 text-sm mt-1 leading-relaxed">
                 {% trans "En poursuivant votre navigation sur ce site, vous acceptez l'utilisation de cookies pour améliorer votre expérience utilisateur et réaliser des statistiques de visites." %}
-                <a href="{% url 'core:cookie_policy' %}" class="text-primary hover:underline font-medium">{% trans "En savoir plus" %}</a>
+                <a href="{% url 'core:cookie_policy' %}" class="text-primary hover:underline font-medium">{% trans "Notre politique de cookies" %}</a>
             </p>
         </div>
     </div>
@@ -34,7 +34,7 @@
                 <span class="font-bold text-dark block">{% trans "Cookies de statistiques et d'analyse" %}</span>
                 <span class="text-gray-500">{% trans "Permettent de mesurer l'audience et d'analyser l'utilisation du site pour l'améliorer." %}</span>
             </div>
-            <input type="checkbox" id="cookie-analytics" checked class="w-4 h-4 rounded text-primary focus:ring-primary border-gray-300 mt-0.5">
+            <input type="checkbox" id="cookie-analytics" class="w-4 h-4 rounded text-primary focus:ring-primary border-gray-300 mt-0.5">
         </label>
 
         <!-- Marketing -->
@@ -43,7 +43,7 @@
                 <span class="font-bold text-dark block">{% trans "Cookies de marketing et réseaux sociaux" %}</span>
                 <span class="text-gray-500">{% trans "Permettent de vous proposer des publicités personnalisées et de partager du contenu." %}</span>
             </div>
-            <input type="checkbox" id="cookie-marketing" checked class="w-4 h-4 rounded text-primary focus:ring-primary border-gray-300 mt-0.5">
+            <input type="checkbox" id="cookie-marketing" class="w-4 h-4 rounded text-primary focus:ring-primary border-gray-300 mt-0.5">
         </label>
     </div>
 

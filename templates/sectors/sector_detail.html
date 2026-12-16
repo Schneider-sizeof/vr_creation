@@ -1,0 +1,129 @@
+{% extends "base.html" %}
+{% load i18n static seo_tags media_tags site_tags %}
+
+{% block jsonld_extra %}
+{% if not is_preview %}
+{% jsonld_breadcrumb "Secteurs" "/fr/secteurs/" sector_page.title "" %}
+{% jsonld_faq faqs %}
+{% endif %}
+{% endblock %}
+
+{% block content %}
+{% include "partials/page_hero.html" with title=sector_page.title breadcrumb_label=sector_page.title %}
+
+{% if is_preview %}
+<div class="bg-amber-50 border-b border-amber-200 text-amber-800 text-sm py-3">
+    <div class="container mx-auto px-4"><i class="fas fa-eye mr-2"></i>{% trans "Aperçu réservé à l'équipe : cette page est en brouillon ou non traduite dans cette langue. Elle n'est ni publique ni indexée." %}</div>
+</div>
+{% endif %}
+
+<section class="section bg-white py-16" data-track-zone="sector_intro">
+    <div class="container mx-auto px-4">
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-12">
+            <div class="lg:col-span-2">
+                {% if sector_page.featured_image %}
+                <div class="relative overflow-hidden rounded-2xl shadow-lg mb-8 aspect-[16/9]">
+                    {% responsive_image sector_page.featured_image alt=sector_page.title css="w-full h-full object-cover" sizes="(min-width:1024px) 66vw, 100vw" loading="eager" %}
+                </div>
+                {% endif %}
+                <p class="text-xl font-light text-gray-600 leading-relaxed mb-10 border-l-4 border-primary pl-6 rtl:border-l-0 rtl:border-r-4 rtl:pl-0 rtl:pr-6">{{ sector_page.value_proposition|linebreaksbr }}</p>
+
+                {% if sector_page.challenge_list %}
+                <h2 class="text-2xl md:text-3xl font-extrabold text-dark mb-6 tracking-tight">{% trans "Les difficultés que nous rencontrons le plus souvent" %}</h2>
+                <ul class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-12">
+                    {% for item in sector_page.challenge_list %}
+                    <li class="flex items-start gap-3 p-4 rounded-xl bg-gray-50 border border-gray-100">
+                        <i class="fas fa-exclamation-circle text-accent-dark mt-1 shrink-0"></i>
+                        <span class="text-gray-700 text-sm leading-relaxed">{{ item }}</span>
+                    </li>
+                    {% endfor %}
+                </ul>
+                {% endif %}
+
+                {% if services_list %}
+                <h2 class="text-2xl md:text-3xl font-extrabold text-dark mb-6 tracking-tight">{% trans "Les services adaptés" %}</h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-12">
+                    {% for s in services_list %}
+                    <a href="{{ s.get_absolute_url }}" class="group flex items-start gap-4 p-5 rounded-xl bg-white border border-gray-100 shadow-sm hover:shadow-md hover:border-primary/40 transition-all">
+                        <span class="w-11 h-11 rounded-xl bg-primary/10 text-primary flex items-center justify-center shrink-0 group-hover:bg-primary group-hover:text-white transition-colors"><i class="{{ s.get_font_awesome_icon }}"></i></span>
+                        <span>
+                            <span class="block font-bold text-dark group-hover:text-primary transition-colors">{{ s.title }}</span>
+                            <span class="block text-gray-600 text-sm mt-1 line-clamp-2">{{ s.short_description }}</span>
+                        </span>
+                    </a>
+                    {% endfor %}
+                </div>
+                {% endif %}
+
+                {% if sector_page.benefit_list %}
+                <h2 class="text-2xl md:text-3xl font-extrabold text-dark mb-6 tracking-tight">{% trans "Les bénéfices pour votre activité" %}</h2>
+                <ul class="space-y-3 mb-12">
+                    {% for item in sector_page.benefit_list %}
+                    <li class="flex items-start gap-3"><i class="fas fa-check-circle text-primary mt-1 shrink-0"></i><span class="text-gray-700 leading-relaxed">{{ item }}</span></li>
+                    {% endfor %}
+                </ul>
+                {% endif %}
+
+                {% if sector_page.deliverable_list %}
+                <h2 class="text-2xl md:text-3xl font-extrabold text-dark mb-6 tracking-tight">{% trans "Livrables disponibles" %}</h2>
+                <ul class="grid grid-cols-1 md:grid-cols-2 gap-3 mb-12">
+                    {% for item in sector_page.deliverable_list %}
+                    <li class="flex items-start gap-3 p-3 rounded-lg bg-primary-light/60"><i class="fas fa-file-alt text-primary mt-1 shrink-0"></i><span class="text-gray-700 text-sm">{{ item }}</span></li>
+                    {% endfor %}
+                </ul>
+                {% endif %}
+
+                {% if sector_page.body %}
+                <div class="rich-text-content leading-relaxed text-gray-600 mb-12">{{ sector_page.body|localize_internal_links }}</div>
+                {% endif %}
+
+                {% if related_projects %}
+                <h2 class="text-2xl md:text-3xl font-extrabold text-dark mb-6 tracking-tight">{% trans "Réalisations dans ce secteur" %}</h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-12">
+                    {% for p in related_projects %}
+                    <a href="{{ p.get_absolute_url }}" class="group block rounded-2xl overflow-hidden shadow-sm hover:shadow-lg transition-shadow bg-white border border-gray-100">
+                        <div class="aspect-video overflow-hidden bg-slate-900">
+                            {% responsive_image p.featured_image alt=p.title css="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" sizes="(min-width:768px) 33vw, 100vw" %}
+                        </div>
+                        <div class="p-5"><span class="font-bold text-dark group-hover:text-primary transition-colors">{{ p.title }}</span></div>
+                    </a>
+                    {% endfor %}
+                </div>
+                {% endif %}
+
+                {% if faqs %}
+                <h2 class="text-2xl md:text-3xl font-extrabold text-dark mb-6 tracking-tight">{% trans "Questions fréquentes" %}</h2>
+                <div class="space-y-4">
+                    {% for faq in faqs %}
+                    <details class="group p-5 rounded-xl bg-gray-50 border border-gray-100 cursor-pointer"{% if forloop.first %} open{% endif %}>
+                        <summary class="font-bold text-dark text-base list-none flex items-center justify-between gap-4">
+                            <span>{{ faq.question }}</span>
+                            <i class="fas fa-chevron-down text-primary group-open:rotate-180 transition-transform"></i>
+                        </summary>
+                        <p class="mt-3 text-gray-600 text-sm leading-relaxed">{{ faq.answer|linebreaksbr }}</p>
+                    </details>
+                    {% endfor %}
+                </div>
+                {% endif %}
+            </div>
+
+            <aside class="lg:col-span-1">
+                <div class="sticky top-28 bg-gradient-to-br from-slate-900 to-primary-dark text-white rounded-2xl p-8 shadow-xl" data-track-zone="sector_sidebar">
+                    <span class="w-12 h-12 rounded-xl bg-white/10 flex items-center justify-center text-2xl mb-5"><i class="{{ sector_page.icon|default:'fas fa-building' }}"></i></span>
+                    <h2 class="text-xl font-bold mb-3 text-white">{% trans "Parlons de votre projet" %}</h2>
+                    <p class="text-gray-300 text-sm leading-relaxed mb-6">{% trans "Décrivez-nous votre besoin : nous revenons vers vous avec une proposition adaptée." %}</p>
+                    <a href="{% url 'contact:contact' %}?secteur={{ sector_page.contact_sector|default:'autre' }}&amp;page={{ sector_page.slug_fr|urlencode }}" class="btn btn-primary w-full py-3.5 font-bold mb-3" data-track-quote="sector_page">
+                        <i class="fas fa-paper-plane mr-2"></i>{% trans "Demander un devis" %}
+                    </a>
+                    {% if site_settings.whatsapp_number %}
+                    {% trans "Bonjour VR Creation, je suis intéressé(e) par vos services. Pouvez-vous me donner plus d'informations ?" as wa_msg %}
+                    <a href="https://wa.me/{{ site_settings.whatsapp_number }}?text={{ wa_msg|urlencode }}" target="_blank" rel="noopener" class="btn w-full py-3.5 font-bold bg-[#25D366] text-white hover:opacity-90">
+                        <i class="fab fa-whatsapp mr-2"></i>WhatsApp
+                    </a>
+                    {% endif %}
+                </div>
+            </aside>
+        </div>
+    </div>
+</section>
+{% endblock %}

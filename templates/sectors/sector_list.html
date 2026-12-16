@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% load i18n seo_tags %}
+
+{% block jsonld_extra %}{% jsonld_breadcrumb "Secteurs" "" %}{% endblock %}
+
+{% block content %}
+{% trans "Secteurs d'activité" as page_title %}
+{% trans "Secteurs" as page_breadcrumb %}
+{% include "partials/page_hero.html" with title=page_title breadcrumb_label=page_breadcrumb %}
+
+<section class="section bg-white py-16">
+    <div class="container mx-auto px-4">
+        <p class="max-w-3xl mx-auto text-center text-gray-600 text-lg mb-12">{% trans "Chaque secteur a ses contraintes de vente et de communication. Découvrez comment nous adaptons la 3D, les visites virtuelles et la production visuelle à votre activité." %}</p>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {% for page in sector_pages %}
+            <a href="{{ page.get_absolute_url }}" class="group block p-7 rounded-2xl bg-gray-50 border border-gray-100 hover:bg-white hover:shadow-lg hover:border-primary/40 transition-all">
+                <span class="w-12 h-12 rounded-xl bg-primary/10 text-primary flex items-center justify-center text-xl mb-4 group-hover:bg-primary group-hover:text-white transition-colors"><i class="{{ page.icon|default:'fas fa-building' }}"></i></span>
+                <h2 class="text-lg font-bold text-dark mb-2 group-hover:text-primary transition-colors">{{ page.title }}</h2>
+                <p class="text-gray-600 text-sm line-clamp-3">{{ page.value_proposition }}</p>
+            </a>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+{% endblock %}

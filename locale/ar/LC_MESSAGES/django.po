@@ -2,2029 +2,3602 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: VR Creation 1.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-16 21:55+0100\n"
 "Language: ar\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 
-msgid "1. Responsable du traitement des données"
-msgstr "1. المسؤول عن معالجة البيانات"
-
-msgid "2. Données personnelles collectées"
-msgstr "2. البيانات الشخصية المجمّعة"
-
-msgid "3. Finalité de la collecte"
-msgstr "3. الغرض من جمع البيانات"
-
-msgid "4. Durée de conservation des données"
-msgstr "4. مدة الاحتفاظ بالبيانات"
-
-msgid "5. Sécurité et confidentialité"
-msgstr "5. الأمان والسرية"
-
-msgid "6. Vos droits (Loi marocaine n° 09-08)"
-msgstr "6. حقوقكم (القانون المغربي رقم 09-08)"
-
-msgid "Accepter"
-msgstr "قبول"
-
-msgid "Accompagnement personnalisé"
-msgstr "مرافقة شخصية"
-
-msgid "Accueil"
-msgstr "الرئيسية"
-
-msgid "Actif"
-msgstr "نشط"
-
-msgid "Action Directe"
-msgstr "إجراء مباشر"
-
-msgid "Adresse"
-msgstr "العنوان"
-
-msgid "Adresse IP anonymisée, type de navigateur, pages consultées et durée de navigation (via cookies analytiques avec votre consentement)."
-msgstr "عنوان IP مجهول الهوية، نوع المتصفح، الصفحات التي تمت زيارتها ومدة التصفح (عبر ملفات تعريف الارتباط التحليلية بموافقتكم)."
-
-msgid "Agrandir l'image"
-msgstr "تكبير الصورة"
-
-msgid "Agrandissement du projet 3D"
-msgstr "تكبير المشروع ثلاثي الأبعاد"
-
-msgid "Ajouter"
-msgstr "إضافة"
-
-msgid "Ajouter noindex à cette page"
-msgstr "إضافة noindex لهذه الصفحة"
-
-msgid "Al Hoceima"
-msgstr "الحسيمة"
-
-msgid "Animation & motion design"
-msgstr "الرسوم المتحركة وتصميم الحركة"
-
-msgid "Animation 3D & motion"
-msgstr "الرسوم المتحركة ثلاثية الأبعاد والحركة"
-
-msgid "Annuler et retourner aux articles"
-msgstr "إلغاء والعودة إلى المقالات"
-
-msgid "Aperçu"
-msgstr "معاينة"
-
-msgid "Approfondi (~800 à 1200 mots)"
-msgstr "معمّق (من 800 إلى 1200 كلمة تقريبًا)"
-
-msgid "Architecture"
-msgstr "هندسة معمارية"
-
-msgid "Architecture & Accès Rapides"
-msgstr "الهندسة المعمارية والوصول السريع"
-
-msgid "Architecture, 3D & Digital réunis"
-msgstr "الهندسة المعمارية والتصميم ثلاثي الأبعاد والرقمي في مكان واحد"
-
-msgid "Architecture, produits, corporate, événementiel, drone."
-msgstr "الهندسة المعمارية، المنتجات، المؤسسات، الفعاليات، التصوير بالطائرات المسيّرة."
-
-msgid "Article"
-msgstr "مقال"
-
-msgid "Articles"
-msgstr "مقالات"
-
-msgid "Asilah"
-msgstr "أصيلة"
-
-msgid "Aucun article publié pour le moment."
-msgstr "لا توجد مقالات منشورة حالياً."
-
-msgid "Aucun exemple disponible pour le moment."
-msgstr "لا توجد أمثلة متاحة حاليًا."
-
-msgid "Aucun projet disponible pour le moment."
-msgstr "لا توجد مشاريع متاحة حالياً."
-
-msgid "Aucun service disponible pour le moment."
-msgstr "لا توجد خدمات متاحة حالياً."
-
-msgid "Aucune application n'est requise. Un simple lien web ou QR code permet de visiter depuis n'importe quel smartphone, tablette, ordinateur ou casque VR."
-msgstr "لا حاجة لأي تطبيق. رابط ويب بسيط أو رمز QR يتيح الزيارة من أي هاتف ذكي أو جهاز لوحي أو حاسوب أو نظارة واقع افتراضي."
-
-msgid "Aucune promotion active pour le moment. Revenez bientôt !"
-msgstr "لا توجد عروض ترويجية نشطة حاليًا. عودوا قريبًا!"
-
-msgid "Aucune visite virtuelle 360° disponible pour le moment."
-msgstr "لا توجد جولات افتراضية 360° متاحة حاليًا."
-
-msgid "Aucune étude de cas disponible."
-msgstr "لا توجد دراسات حالة متاحة."
-
-msgid "Auteur"
-msgstr "الكاتب"
-
-msgid "Autre"
-msgstr "أخرى"
-
-msgid "Avant de construire, commencez déjà à le vendre. Présentez-nous votre projet et découvrons ensemble comment le transformer en une expérience commerciale complète."
-msgstr "قبل البناء، ابدأوا ببيعه. قدّموا لنا مشروعكم ولنكتشف معًا كيف نحوّله إلى تجربة تجارية متكاملة."
-
-msgid "Avec VR Creation"
-msgstr "مع VR Creation"
-
-msgid "Basés à Tanger, nous intervenons rapidement sur tout le Nord du Maroc : Tétouan, Asilah, Larache, Chefchaouen, Al Hoceima."
-msgstr "من مقرنا في طنجة، نتدخل بسرعة في جميع أنحاء شمال المغرب: تطوان، أصيلة، العرائش، شفشاون، الحسيمة."
-
-msgid "Behance"
-msgstr "Behance"
-
-msgid "Besoin d'informations ?"
-msgstr "هل تحتاجون إلى معلومات؟"
-
-msgid "Biographie"
-msgstr "السيرة الذاتية"
-
-msgid "Blog"
-msgstr "المدونة"
-
-msgid "Blog & Actualités"
-msgstr "المدوّنة والأخبار"
-
-msgid "Bouton hero 1 — libellé"
-msgstr "زر البطل 1 — النص"
-
-msgid "Bouton hero 1 — lien"
-msgstr "زر البطل 1 — الرابط"
-
-msgid "Bouton hero 2 — libellé"
-msgstr "زر البطل 2 — النص"
-
-msgid "Bouton hero 2 — lien"
-msgstr "زر البطل 2 — الرابط"
-
-msgid "Branding"
-msgstr "هوية العلامة التجارية"
-
-msgid "Branding & communication"
-msgstr "العلامة التجارية والتواصل"
-
-msgid "Branding & communication visuelle"
-msgstr "العلامة التجارية والتواصل البصري"
-
-msgid "Branding cohérent et mémorable"
-msgstr "علامة تجارية متناسقة ولا تُنسى"
-
-msgid "Brouillon"
-msgstr "مسودة"
-
-msgid "Captures 360° d'espaces"
-msgstr "التقاط 360° للمساحات"
-
-msgid "Cas d'usage"
-msgstr "حالات الاستخدام"
-
-msgid "Catégorie"
-msgstr "الفئة"
-
-msgid "Catégories"
-msgstr "الفئات"
-
-msgid "Ce que vous obtenez avec cette offre"
-msgstr "ما تحصلون عليه مع هذا العرض"
-
-msgid "Ce qui fait la différence VR Creation"
-msgstr "ما يميّز VR Creation"
-
-msgid "Ces cookies nous aident à mesurer l'audience de notre site, à analyser la navigation et à identifier d'éventuels dysfonctionnements pour améliorer votre expérience utilisateur."
-msgstr "تساعدنا ملفات تعريف الارتباط هذه في قياس جمهور موقعنا، وتحليل التصفح وتحديد أي أعطال لتحسين تجربة المستخدم الخاصة بك."
-
-msgid "Ces cookies sont essentiels au fonctionnement du site et ne peuvent pas être désactivés dans nos systèmes."
-msgstr "ملفات تعريف الارتباط هذه ضرورية لتشغيل الموقع ولا يمكن إلغاء تفعيلها في أنظمتنا."
-
-msgid "Ces cookies sont liés au partage sur les réseaux sociaux et peuvent être installés pour suivre l'activité sur d'autres sites."
-msgstr "ترتبط ملفات تعريف الارتباط هذه بالمشاركة على الشبكات الاجتماعية ويمكن تثبيتها لتتبع النشاط على مواقع أخرى."
-
-msgid "Changer de langue"
-msgstr "تغيير اللغة"
-
-msgid "Chaque création est pensée comme une signature visuelle sur mesure, au service de votre réussite."
-msgstr "كل إبداع مصمّم كبصمة بصرية فريدة في خدمة نجاحكم."
-
-msgid "Chaque prestation est conçue pour maximiser votre impact commercial et accélérer vos ventes."
-msgstr "كل خدمة مصمّمة لتعظيم تأثيركم التجاري وتسريع مبيعاتكم."
-
-msgid "Chaque projet mérite une expérience sur mesure"
-msgstr "كل مشروع يستحق تجربة مصمّمة خصيصًا"
-
-msgid "Chefchaouen"
-msgstr "شفشاون"
-
-msgid "Chez <strong>VR Creation</strong>, nous accompagnons les promoteurs immobiliers, architectes, hôteliers et chefs d'entreprise à Tanger et dans le Nord du Maroc à chaque phase de leur développement commercial. De la première esquisse architecturale avec nos rendus 3D photoréalistes jusqu'à la commercialisation sur plan via nos visites virtuelles 360° interactives, nous concevons des outils immersifs pensés pour séduire vos prospects et accélérer vos ventes."
-msgstr "في <strong>VR Creation</strong>، نرافق المطورين العقاريين والمهندسين المعماريين وأصحاب الفنادق ومديري الشركات في طنجة وشمال المغرب في كل مرحلة من مراحل نموهم التجاري. بدءاً من المخططات المعمارية الأولى مع الرندرات ثلاثية الأبعاد فائقة الواقعية وحتى البيع على الخارطة عبر جولاتنا الافتراضية 360° التفاعلية، نصمم أدوات غامرة تستهدف جذب عملائكم المحتملين وتسريع مبيعاتكم."
-
-msgid "Chiffre clé"
-msgstr "رقم رئيسي"
-
-msgid "Citation de la Solution"
-msgstr "اقتباس الحل"
-
-msgid "Classe d'icône (ex: fas fa-lightbulb) ou emoji"
-msgstr "فئة الأيقونة (مثال: fas fa-lightbulb) أو رمز تعبيري"
-
-msgid "Classe d'icône CSS (ex: fas fa-store)"
-msgstr "فئة أيقونة CSS (مثال: fas fa-store)"
-
-msgid "Classe d'icône ou emoji"
-msgstr "فئة الأيقونة أو رمز تعبيري"
-
-msgid "Client"
-msgstr "العميل"
-
-msgid "Cliquez et glissez sur les fenêtres pour explorer à 360°"
-msgstr "انقروا واسحبوا على النوافذ للاستكشاف بزاوية 360°"
-
-msgid "Cocher pour afficher ce pack en section vedette sur la page d'accueil et d'autres pages."
-msgstr "حدّدوا لعرض هذا الباقة في قسم مميز على الصفحة الرئيسية والصفحات الأخرى."
-
-msgid "Code de vérification Google Search Console (contenu de la balise meta)"
-msgstr "رمز التحقق من Google Search Console (محتوى علامة meta)"
-
-msgid "Collaborons ensemble"
-msgstr "لنتعاون معًا"
-
-msgid "Combien de temps dure le tournage sur place ?"
-msgstr "كم يستغرق التصوير في الموقع؟"
-
-msgid "Commander un projet similaire"
-msgstr "طلب مشروع مماثل"
-
-msgid "Comment demander un devis ?"
-msgstr "كيف أطلب عرض أسعار؟"
-
-msgid "Comment garantissez-vous la qualité des prospects générés ?"
-msgstr "كيف تضمنون جودة العملاء المحتملين المُولَّدين؟"
-
-msgid "Comment les clients accèdent-ils à la visite virtuelle ?"
-msgstr "كيف يصل العملاء إلى الجولة الافتراضية؟"
-
-msgid "Comment nous travaillons"
-msgstr "كيف نعمل"
-
-msgid "Comment obtenir un devis personnalisé ?"
-msgstr "كيف أحصل على عرض أسعار مخصص؟"
-
-msgid "Comment ça marche"
-msgstr "كيف يعمل"
-
-msgid "Commercialisez avant la construction"
-msgstr "سوّقوا قبل البناء"
-
-msgid "Commission sur vente"
-msgstr "عمولة على البيع"
-
-msgid "Comparatif"
-msgstr "مقارنة"
-
-msgid "Comptez environ 5 à 7 jours pour la création de la page de destination, la configuration des publicités et le paramétrage du suivi."
-msgstr "احسبوا حوالي 5 إلى 7 أيام لإنشاء صفحة الهبوط وإعداد الإعلانات وضبط التتبع."
-
-msgid "Conditions de l'offre"
-msgstr "شروط العرض"
-
-msgid "Confidentialité"
-msgstr "الخصوصية"
-
-msgid "Confiez-nous vos plans 2D et laissez-nous les transformer en une expérience immersive."
-msgstr "سلّمونا مخططاتكم ثنائية الأبعاد ودعونا نحوّلها إلى تجربة غامرة."
-
-msgid "Configuration requise : %(msg)s"
-msgstr "الإعدادات المطلوبة: %(msg)s"
-
-msgid "Conformément à la loi marocaine n° 09-08 relative à la protection des personnes physiques à l'égard du traitement des données à caractère personnel, vous disposez d'un droit d'accès, d'information, de rectification et d'opposition concernant vos données."
-msgstr "وفقاً للقانون المغربي رقم 09-08 المتعلق بحماية الأشخاص الذاتيين تجاه معالجة المعطيات ذات الطابع الشخصي، يحق لكم الولوج، والاستعلام، والتصحيح، والتعرض بخصوص معطياتكم."
-
-msgid "Conformément à la réglementation RGPD, le consentement donné pour le dépôt de cookies a une durée de validité de 13 mois maximum. À l'issue de cette période, votre consentement sera à nouveau demandé."
-msgstr "وفقًا للوائح العامة لحماية البيانات (GDPR)، فإن صلاحية الموافقة الممنوحة لملفات تعريف الارتباط هي 13 شهرًا كحد أقصى. وفي نهاية هذه الفترة، سيتم طلب موافقتك مرة أخرى."
-
-msgid "Consultez nos réalisations récentes pour promoteurs et architectes à Tanger."
-msgstr "اطّلعوا على أحدث إنجازاتنا للمطورين العقاريين والمهندسين المعماريين في طنجة."
-
-msgid "Consultez notre page offres."
-msgstr "اطّلعوا على صفحة العروض."
-
-msgid "Contact"
-msgstr "اتصل بنا"
-
-msgid "Contact & Devis gratuit"
-msgstr "اتصل بنا وعرض أسعار مجاني"
-
-msgid "Contactez nos experts à Tanger pour en savoir plus et obtenir un devis personnalisé."
-msgstr "تواصلوا مع خبرائنا في طنجة لمعرفة المزيد والحصول على عرض أسعار مخصص."
-
-msgid "Contactez notre équipe via le formulaire de devis ou par téléphone. Nous étudions votre projet sous 24h et vous remettons une proposition détaillée."
-msgstr "تواصلوا مع فريقنا عبر نموذج طلب عرض الأسعار أو عبر الهاتف. ندرس مشروعكم خلال 24 ساعة ونقدم لكم عرضًا مفصلًا."
-
-msgid "Contactez notre équipe à Tanger pour un premier échange gratuit et sans engagement."
-msgstr "تواصلوا مع فريقنا في طنجة لاستشارة أولى مجانية وبدون التزام."
-
-msgid "Contactez-nous"
-msgstr "اتصل بنا"
-
-msgid "Contactez-nous par téléphone au +212 625 07 1498, par WhatsApp, ou via notre formulaire de contact en ligne. Le devis est gratuit et personnalisé."
-msgstr "تواصلوا معنا عبر الهاتف على الرقم +212 625 07 1498، أو عبر واتساب، أو من خلال نموذج الاتصال عبر الإنترنت. عرض الأسعار مجاني ومخصص."
-
-msgid "Contactez-nous pour un devis gratuit et personnalisé. Notre équipe à Tanger est à votre écoute."
-msgstr "تواصلوا معنا للحصول على عرض أسعار مجاني ومخصص. فريقنا في طنجة في خدمتكم."
-
+#: apps/blog/admin.py:79 apps/sectors/admin.py:25
+msgid "Maillage interne"
+msgstr "الربط الداخلي"
+
+#: apps/blog/admin.py:82 apps/blog/models.py:73 apps/portfolio/admin.py:41
+#: apps/portfolio/admin.py:78 apps/sectors/admin.py:24
+#: apps/services/admin.py:31
 msgid "Contenu"
 msgstr "المحتوى"
 
-msgid "Convertir"
-msgstr "تحويل"
-
-msgid "Cookies"
-msgstr "ملفات تعريف الارتباط"
-
-msgid "Cookies Nécessaires"
-msgstr "ملفات تعريف الارتباط الضرورية"
-
-msgid "Cookies analytiques (Google Analytics)"
-msgstr "ملفات تعريف الارتباط التحليلية (جوجل أناليتكس)"
-
-msgid "Cookies de marketing et de partage"
-msgstr "ملفات تعريف ارتباط التسويق والمشاركة"
-
-msgid "Cookies de marketing et réseaux sociaux"
-msgstr "ملفات تعريف ارتباط التسويق ووسائل التواصل الاجتماعي"
-
-msgid "Cookies de statistiques et d'analyse"
-msgstr "ملفات تعريف ارتباط الإحصاءات والتحليل"
-
-msgid "Cookies nécessaires"
-msgstr "ملفات تعريف الارتباط الضرورية"
-
-msgid "Coordonnées"
-msgstr "معلومات الاتصال"
-
-msgid "Court (~400 à 600 mots)"
-msgstr "قصير (من 400 إلى 600 كلمة تقريبًا)"
-
-msgid "Coûts de maquette physique élevés"
-msgstr "تكاليف مرتفعة للمجسمات المادية"
-
-msgid "Créé le"
-msgstr "أنشئ في"
-
-msgid "DE L'IDÉE À LA COMMERCIALISATION."
-msgstr "من الفكرة إلى التسويق."
-
-msgid "Dashboard"
-msgstr "لوحة التحكم"
-
-msgid "Date"
-msgstr "التاريخ"
-
-msgid "Date de publication"
-msgstr "تاريخ النشر"
-
-msgid "Date de réalisation"
-msgstr "تاريخ الإنجاز"
-
+#: apps/blog/admin.py:85
 msgid "Dates système"
 msgstr "تواريخ النظام"
 
-msgid "Demander mon devis gratuit"
-msgstr "اطلبوا عرض أسعاري المجاني"
-
-msgid "Demander un devis"
-msgstr "طلب عرض أسعار"
-
-msgid "Demander un devis gratuit"
-msgstr "طلب عرض أسعار مجاني"
-
-msgid "Demander un devis personnalisé"
-msgstr "طلب عرض أسعار مخصص"
-
-msgid "Depuis nos bureaux de Tanger, nous accompagnons les entreprises et institutions de toute la région nord."
-msgstr "من مكاتبنا في طنجة، نرافق الشركات والمؤسسات في جميع أنحاء المنطقة الشمالية."
-
-msgid "Des atouts majeurs pour garantir le succès de vos réalisations."
-msgstr "مزايا رئيسية لضمان نجاح إنجازاتكم."
-
-msgid "Des compétences complètes pour vos projets visuels"
-msgstr "كفاءات شاملة لمشاريعكم البصرية"
-
-msgid "Des formules adaptées à chaque étape de votre projet pour accélérer votre croissance et maximiser votre visibilité."
-msgstr "صيغ ملائمة لكل مرحلة من مشروعكم لتسريع نموكم وتعظيم ظهوركم."
-
-msgid "Des livrables de qualité internationale à des prix adaptés au marché local."
-msgstr "مخرجات بجودة دولية وبأسعار تناسب السوق المحلي."
-
-msgid "Description"
-msgstr "الوصف"
-
-msgid "Description SEO"
-msgstr "وصف SEO"
-
-msgid "Description complète"
-msgstr "الوصف الكامل"
-
-msgid "Description courte"
-msgstr "وصف مختصر"
-
-msgid "Description pour les moteurs de recherche (max 160 caractères). Laisser vide pour utiliser la description courte."
-msgstr "وصف لمحركات البحث (160 حرفًا كحد أقصى). اتركوه فارغًا لاستخدام الوصف المختصر."
-
-msgid "Devis gratuit"
-msgstr "عرض أسعار مجاني"
-
-msgid "Diapositive Hero"
-msgstr "شريحة البانر الرئيسي"
-
-msgid "Diapositives Hero"
-msgstr "شرائح البانر الرئيسي"
-
-msgid "Digitaliser"
-msgstr "رقمنة"
-
-msgid "Directeur de la publication"
-msgstr "مدير النشر"
-
-msgid "Direction de la communication — VR Creation Company SARL-AU."
-msgstr "إدارة التواصل — VR Creation Company SARL-AU."
-
-msgid "Données de navigation & mesure d'audience :"
-msgstr "بيانات التصفح وقياس الجمهور:"
-
-msgid "Durée de conservation"
-msgstr "مدة الاحتفاظ بها"
-
-msgid "Dynamique & Engageant"
-msgstr "ديناميكي وجذاب"
-
-msgid "Découvrez comment nos solutions transforment chaque type de projet en levier de croissance."
-msgstr "اكتشفوا كيف تحوّل حلولنا كل نوع من المشاريع إلى رافعة للنمو."
-
-msgid "Découvrez des packs de services conçus spécifiquement pour répondre à vos objectifs de commercialisation et de valorisation immobilière."
-msgstr "اكتشفوا باقات خدمات مصمّمة خصيصًا لتلبية أهدافكم في التسويق والتثمين العقاري."
-
-msgid "Découvrez les spécifications techniques, tarifs et options de notre prestation de visite virtuelle 3D sur plan (VEFA) et capture d'espaces à Tanger."
-msgstr "اكتشفوا المواصفات التقنية والأسعار وخيارات خدمة الجولة الافتراضية ثلاثية الأبعاد على المخطط (البيع على التصاميم) والتقاط المساحات في طنجة."
-
-msgid "Découvrez nos projets concrets"
-msgstr "اكتشفوا مشاريعنا الفعلية"
-
-msgid "Découvrez notre offre en vidéo"
-msgstr "اكتشفوا عرضنا بالفيديو"
-
-msgid "Découvrir ce service"
-msgstr "اكتشف هذه الخدمة"
-
-msgid "Découvrir l'offre"
-msgstr "اكتشفوا العرض"
-
-msgid "Découvrir le service Visites 3D"
-msgstr "اكتشفوا خدمة الجولات ثلاثية الأبعاد"
-
-msgid "Découvrir nos services"
-msgstr "اكتشفوا خدماتنا"
-
-msgid "Découvrir nos solutions"
-msgstr "اكتشفوا حلولنا"
-
-msgid "Décrivez votre projet..."
-msgstr "صف مشروعك..."
-
-msgid "Défi / Problématique"
-msgstr "التحدي / الإشكالية"
-
-msgid "Délai d'attente dépassé : %(msg)s"
-msgstr "تم تجاوز مهلة الانتظار: %(msg)s"
-
-msgid "Démarrer votre projet"
-msgstr "ابدأوا مشروعكم"
-
-msgid "Démonstrations de Visites 360°"
-msgstr "عروض توضيحية للجولات الافتراضية 360°"
-
-msgid "Démos 360°"
-msgstr "عروض توضيحية 360°"
-
-msgid "Efficacité"
-msgstr "الكفاءة"
-
-msgid "Efficacité / Impact"
-msgstr "الكفاءة / التأثير"
-
-msgid "Elle est idéale pour les espaces déjà construits : showrooms, magasins, restaurants, hôtels, résidences témoins achevées et le suivi technique de chantiers à Tanger et dans le Nord."
-msgstr "إنها مثالية للمساحات المبنية بالفعل: صالات العرض، المتاجر، المطاعم، الفنادق، الشقق النموذجية المكتملة ومتابعة أوراش البناء تقنيًا في طنجة وشمال المغرب."
-
-msgid "Email"
-msgstr "البريد الإلكتروني"
-
-msgid "Email de contact"
-msgstr "بريد الاتصال"
-
-msgid "En poursuivant votre navigation sur ce site, vous acceptez l'utilisation de cookies pour améliorer votre expérience utilisateur et réaliser des statistiques de visites."
-msgstr "بمتابعة تصفح هذا الموقع، فإنك توافق على استخدام ملفات تعريف الارتباط لتحسين تجربة المستخدم وإنشاء إحصائيات الزيارات."
-
-msgid "En règle générale, un pack de rendus intérieurs ou extérieurs est livré sous 5 à 10 jours ouvrés avec un cycle de validation intermédiaire pour les ajustements."
-msgstr "كقاعدة عامة، يتم تسليم باقة التصورات الداخلية أو الخارجية خلال 5 إلى 10 أيام عمل مع دورة مراجعة وسيطة للتعديلات."
-
-msgid "En savoir plus"
-msgstr "اعرف المزيد"
-
-msgid "English"
-msgstr "الإنجليزية"
-
-msgid "Enregistrer mes choix"
-msgstr "حفظ خياراتي"
-
-msgid "Envoyer le message"
-msgstr "إرسال الرسالة"
-
-msgid "Envoyez-nous un message"
-msgstr "أرسل لنا رسالة"
-
-msgid "Envoyé le"
-msgstr "أُرسل في"
-
-msgid "Erreur 404"
-msgstr "خطأ 404"
-
-msgid "Erreur 500"
-msgstr "خطأ 500"
-
-msgid "Erreur IA Gemini : %(msg)s"
-msgstr "خطأ في الذكاء الاصطناعي Gemini: %(msg)s"
-
-msgid "Erreur Serveur (500) | VR Creation"
-msgstr "خطأ في الخادم (500) | VR Creation"
-
-msgid "Estimer mon projet"
-msgstr "تقدير مشروعي"
-
-msgid "Ex: 10%, 15%, ou \"Sur négociation\". Affiché uniquement pour les offres sur commission."
-msgstr "مثال: 10%، 15%، أو \"حسب التفاوض\". يُعرض فقط لعروض العمولة."
-
-msgid "Ex: 150+, 98%, 10 ans"
-msgstr "مثال: +150، 98%، 10 سنوات"
-
-msgid "Ex: G-XXXXXXXXXX. Chargé uniquement après consentement cookies."
-msgstr "مثال: G-XXXXXXXXXX. يتم تحميله فقط بعد الموافقة على ملفات تعريف الارتباط."
-
-msgid "Ex: Les acheteurs veulent se projeter avant d'investir."
-msgstr "مثال: يرغب المشترون في تصوّر المشروع قبل الاستثمار."
-
-msgid "Ex: Les avantages de la modélisation 3D et des rendus photoréalistes pour l'architecture et l'immobilier haut de gamme..."
-msgstr "مثال: مزايا النمذجة ثلاثية الأبعاد والتصورات الواقعية للهندسة المعمارية والعقارات الفاخرة..."
-
-msgid "Exemples de succès stratégiques"
-msgstr "أمثلة على نجاحات استراتيجية"
-
-msgid "Expertise 360°"
-msgstr "خبرة 360°"
-
-msgid "Explorez nos démonstrations de visites 360° interactives"
-msgstr "استكشفوا عروضنا التوضيحية للجولات التفاعلية 360°"
-
-msgid "Expéditeur"
-msgstr "المُرسل"
-
-msgid "Extrait"
-msgstr "مقتطف"
-
-msgid "FAQ — À propos de VR Creation"
-msgstr "الأسئلة الشائعة — حول VR Creation"
-
-msgid "Facebook"
-msgstr "فيسبوك"
-
-msgid "Favicon"
-msgstr "Favicon"
-
-msgid "Fermer"
-msgstr "إغلاق"
-
-msgid "Fiche Technique"
-msgstr "بطاقة تقنية"
-
-msgid "Fiche complète du projet"
-msgstr "بطاقة المشروع الكاملة"
-
-msgid "Fnideq"
-msgstr "الفنيدق"
-
-msgid "Fonctionnalité / Critère"
-msgstr "الميزة / المعيار"
-
-msgid "Formulaire de contact & devis :"
-msgstr "نموذج الاتصال وطلب عرض الأسعار:"
-
-msgid "Formulaire soumis trop rapidement. Veuillez patienter un instant."
-msgstr "تم إرسال النموذج بسرعة كبيرة. يرجى الانتظار لحظة."
-
-msgid "Français"
-msgstr "الفرنسية"
-
-msgid "Galerie VR Creation"
-msgstr "معرض VR Creation"
-
-msgid "Galerie d'Images & Rendu 3D"
-msgstr "معرض الصور والتصورات ثلاثية الأبعاد"
-
-msgid "Galerie de réalisations"
-msgstr "معرض الإنجازات"
-
-msgid "Gestion des cookies"
-msgstr "إدارة ملفات تعريف الارتباط"
-
-msgid "Google / Analytics / SEO"
-msgstr "Google / Analytics / SEO"
-
-msgid "Google Analytics ID"
-msgstr "معرف Google Analytics"
-
-msgid "Google Search Console"
-msgstr "Google Search Console"
-
-msgid "Grande phrase d’accroche"
-msgstr "العبارة الرئيسية الجاذبة"
-
-msgid "Guides & Articles"
-msgstr "أدلة ومقالات"
-
-msgid "Générateur d'articles IA"
-msgstr "مولّد مقالات بالذكاء الاصطناعي"
-
-msgid "Générateur d'articles de blog par IA"
-msgstr "مولّد مقالات المدوّنة بالذكاء الاصطناعي"
-
-msgid "Génération en cours..."
-msgstr "جارٍ التوليد..."
-
-msgid "Générer l'article maintenant"
-msgstr "توليد المقال الآن"
-
-msgid "Générer un article avec l'IA"
-msgstr "توليد مقال بالذكاء الاصطناعي"
-
-msgid "Généré par IA"
-msgstr "تم التوليد بالذكاء الاصطناعي"
-
-msgid "Gérer mes choix"
-msgstr "إدارة خياراتي"
-
-msgid "Hero page d’accueil"
-msgstr "بانر الصفحة الرئيسية"
-
-msgid "Hébergement du site"
-msgstr "استضافة الموقع"
-
-msgid "Hésitation et fuite des prospects"
-msgstr "تردد العملاء المحتملين وفقدانهم"
-
-msgid "IA"
-msgstr "ذكاء اصطناعي"
-
-msgid "ID objet"
-msgstr "معرف الكائن"
-
-msgid "Icône"
-msgstr "أيقونة"
-
-msgid "Icône CSS"
-msgstr "أيقونة CSS"
-
-msgid "Identifiant Commun de l'Entreprise (ICE)"
-msgstr "المعرّف المشترك للمقاولة (ICE)"
-
-msgid "Identifiant Fiscal (IF)"
-msgstr "المعرّف الضريبي (IF)"
-
-msgid "Identifiant de page"
-msgstr "معرف الصفحة"
-
-msgid "Identifiant unique : home, about, services, portfolio, contact, blog, etc."
-msgstr "معرف فريد: home, about, services, portfolio, contact, blog, إلخ."
-
-msgid "Identifier"
-msgstr "تحديد"
-
-msgid "Identité de l'offre"
-msgstr "هوية العرض"
-
-msgid "Identité de marque"
-msgstr "هوية العلامة التجارية"
-
-msgid "Identité du site"
-msgstr "هوية الموقع"
-
-msgid "Il se vend avec une vision. Nous combinons architecture, 3D, immersion, branding et technologie digitale pour permettre aux promoteurs de présenter leurs projets autrement — et surtout, plus tôt."
-msgstr "يُباع برؤية. نجمع بين الهندسة المعمارية والتصميم ثلاثي الأبعاد والانغماس والعلامة التجارية والتكنولوجيا الرقمية لتمكين المطورين من تقديم مشاريعهم بطريقة مختلفة — والأهم، في وقت أبكر."
-
-msgid "Image"
-msgstr "صورة"
-
-msgid "Image / Illustration"
-msgstr "صورة / رسم توضيحي"
-
-msgid "Image 1200x630px recommandée"
-msgstr "صورة 1200x630 بكسل موصى بها"
-
-msgid "Image 360°"
-msgstr "صورة 360°"
-
-msgid "Image OG par défaut"
-msgstr "صورة OG الافتراضية"
-
-msgid "Image Open Graph"
-msgstr "صورة Open Graph"
-
-msgid "Image affichée pendant le chargement de la vidéo hero (1920x600 recommandé)"
-msgstr "الصورة المعروضة أثناء تحميل فيديو البطل (1920x600 موصى به)"
-
-msgid "Image affichée sur la carte. Stockée dans le dossier media/services/"
-msgstr "الصورة المعروضة على البطاقة. مخزّنة في مجلد media/services/"
-
-msgid "Image de fond"
-msgstr "صورة الخلفية"
-
-msgid "Image de fond du hero de la page d'accueil"
-msgstr "صورة خلفية قسم البطل في الصفحة الرئيسية"
-
-msgid "Image du projet"
-msgstr "صورة المشروع"
-
-msgid "Image du service"
-msgstr "صورة الخدمة"
-
-msgid "Image hero accueil"
-msgstr "صورة البانر الرئيسي"
-
-msgid "Image optionnelle affichée sur la carte de cette prestation (400x300px recommandé)"
-msgstr "صورة اختيارية تُعرض على بطاقة هذه الخدمة (400x300 بكسل موصى به)"
-
-msgid "Image page À propos"
-msgstr "صورة صفحة من نحن"
-
-msgid "Image par défaut pour le partage social (1200x630px recommandé)"
-msgstr "صورة افتراضية للمشاركة الاجتماعية (1200x630 بكسل موصى بها)"
-
-msgid "Image poster vidéo hero"
-msgstr "صورة ملصق فيديو البطل"
-
-msgid "Image principale"
-msgstr "الصورة الرئيسية"
-
-msgid "Images du projet"
-msgstr "صور المشروع"
-
-msgid "Images du service"
-msgstr "صور الخدمة"
-
-msgid "Images principales"
-msgstr "الصور الرئيسية"
-
-msgid "Imaginer"
-msgstr "تخيّل"
-
-msgid "Immersion totale"
-msgstr "انغماس كامل"
-
-msgid "Immersion totale pour vos clients, navigable sur tous les appareils."
-msgstr "انغماس كامل لعملائكم، قابل للتصفح على جميع الأجهزة."
-
-msgid "Immobilier"
-msgstr "عقارات"
-
-msgid "Importance du Service"
-msgstr "أهمية الخدمة"
-
-msgid "Importance du service"
-msgstr "أهمية الخدمة"
-
-msgid "Index du site"
-msgstr "فهرس الموقع"
-
-msgid "Indiquez le sujet principal, les axes clés ou les mots-clés que l'article doit aborder."
-msgstr "حدّدوا الموضوع الرئيسي أو المحاور الأساسية أو الكلمات المفتاحية التي يجب أن يتناولها المقال."
-
-msgid "Indiquez votre sujet ou vos mots-clés pour que l'IA rédige un article complet, structuré et optimisé SEO pour VR Creation."
-msgstr "أدخلوا موضوعكم أو كلماتكم المفتاحية ليقوم الذكاء الاصطناعي بكتابة مقال كامل ومنظّم ومحسّن لمحركات البحث لصالح VR Creation."
-
-msgid "Instagram"
-msgstr "إنستغرام"
-
-msgid "Intervenez-vous en dehors de Tanger ?"
-msgstr "هل تتدخلون خارج طنجة؟"
-
-msgid "Intéressé par ce service ?"
-msgstr "مهتمون بهذه الخدمة؟"
-
-msgid "Ksar El Kébir"
-msgstr "القصر الكبير"
-
-msgid "L'IA Gemini rédige le titre, l'extrait et l'article structuré en Markdown. Veuillez patienter 5 à 15 secondes..."
-msgstr "يقوم الذكاء الاصطناعي Gemini بكتابة العنوان والمقتطف والمقال المنظّم بتنسيق Markdown. يرجى الانتظار من 5 إلى 15 ثانية..."
-
-msgid "L'adresse que vous avez saisie n'existe plus ou a été déplacée. Nous vous invitons à poursuivre votre visite via les accès ci-dessous :"
-msgstr "العنوان الذي أدخلتموه لم يعد موجودًا أو تم نقله. ندعوكم لمتابعة زيارتكم عبر الروابط أدناه:"
-
-msgid "L'amélioration continue des fonctionnalités et de l'expérience utilisateur de notre site internet."
-msgstr "التحسين المستمر لوظائف موقعنا الإلكتروني وتجربة المستخدم."
-
-msgid "L'article sera automatiquement enregistré au statut"
-msgstr "سيتم حفظ المقال تلقائيًا بحالة"
-
-msgid "L'ensemble de ce site (textes, rendus 3D, vidéos, photographies, visites virtuelles, logos, éléments graphiques) est la propriété exclusive de VR CREATION COMPANY SARL-AU ou de ses partenaires ayant autorisé son utilisation. Toute reproduction, représentation, modification ou diffusion, intégrale ou partielle, est strictement interdite sans autorisation écrite préalable."
-msgstr "جميع محتويات هذا الموقع (النصوص، التصورات ثلاثية الأبعاد، مقاطع الفيديو، الصور الفوتوغرافية، الجولات الافتراضية، الشعارات، العناصر الرسومية) هي ملكية حصرية لشركة VR CREATION COMPANY SARL-AU أو شركائها الذين أذنوا باستخدامها. يُمنع منعًا باتًا أي نسخ أو تمثيل أو تعديل أو نشر، كليًا أو جزئيًا، دون إذن كتابي مسبق."
-
-msgid "L'établissement et la transmission de devis personnalisés pour vos projets 3D, visites virtuelles ou branding."
-msgstr "إعداد وإرسال عروض أسعار مخصصة لمشاريعكم ثلاثية الأبعاد أو الجولات الافتراضية أو العلامة التجارية."
-
-msgid "La Solution"
-msgstr "الحل"
-
-msgid "La gestion de la relation commerciale, des rendez-vous et du suivi de vos projets."
-msgstr "إدارة العلاقة التجارية والمواعيد ومتابعة مشاريعكم."
-
-msgid "La visite virtuelle 3D est créée avant même le début du chantier à partir des plans architecturaux. Elle permet à vos acheteurs en VEFA d'explorer les futurs appartements, duplex ou villas pièce par pièce et de se projeter immédiatement."
-msgstr "يتم إنشاء الجولة الافتراضية ثلاثية الأبعاد قبل بدء أعمال البناء انطلاقًا من المخططات المعمارية. تتيح لمشتريكم في إطار البيع على التصاميم استكشاف الشقق أو الدوبلكس أو الفلل المستقبلية غرفة بغرفة وتصوّرها فورًا."
-
-msgid "Label du chiffre"
-msgstr "علامة الرقم"
-
-msgid "Langue de l'article"
-msgstr "لغة المقال"
-
-msgid "Larache"
-msgstr "العرائش"
-
-msgid "Le Contenu"
-msgstr "المحتوى"
-
-msgid "Le Défi"
-msgstr "التحدي"
-
-msgid "Le Problème"
-msgstr "المشكلة"
-
-msgid "Le Résultat"
-msgstr "النتيجة"
-
-msgid "Le responsable du traitement des données à caractère personnel collectées sur ce site est <strong>VR CREATION COMPANY SARL-AU</strong>, société enregistrée à Tanger, sise à Ibn Batouta bureaux, Av. Youssef Ibn Tachfine, Tanger 90000, Maroc."
-msgstr "المسؤول عن معالجة البيانات ذات الطابع الشخصي التي يتم جمعها على هذا الموقع هو <strong>VR CREATION COMPANY SARL-AU</strong>، شركة مسجلة في طنجة، ومقرها في مكاتب ابن بطوطة، شارع يوسف بن تاشفين، طنجة 90000، المغرب."
-
-msgid "Le scan 360° nécessite généralement 1 à 2 heures pour un espace de 100 à 250 m², sans perturber votre activité commerciale."
-msgstr "يستغرق المسح 360° عادةً من ساعة إلى ساعتين لمساحة تتراوح بين 100 و250 م²، دون تعطيل نشاطكم التجاري."
-
-msgid "Le site est hébergé sur des serveurs haute performance administrés via cPanel & LiteSpeed Web Server, garantissant sécurité, haute disponibilité et chiffrement SSL."
-msgstr "يُستضاف الموقع على خوادم عالية الأداء تُدار عبر cPanel وLiteSpeed Web Server، مما يضمن الأمان والتوفر العالي وتشفير SSL."
-
-msgid "Les données relatives aux prospects sont conservées pendant une durée maximale de 3 ans à compter du dernier contact émanant du prospect. Les données relatives aux clients sont conservées pendant la durée de la relation contractuelle augmentée des délais légaux de prescription."
-msgstr "تُحفظ بيانات العملاء المحتملين لمدة أقصاها 3 سنوات من تاريخ آخر تواصل صادر عن العميل المحتمل. تُحفظ بيانات العملاء طوال مدة العلاقة التعاقدية مضافًا إليها آجال التقادم القانونية."
-
-msgid "Les délais varient selon le projet : quelques jours pour un shooting photo, 1 à 3 semaines pour un branding complet, 2 à 6 semaines pour la modélisation 3D. Nous nous engageons sur un planning précis dès la validation du devis."
-msgstr "تختلف المواعيد حسب المشروع: بضعة أيام لجلسة تصوير، من أسبوع إلى 3 أسابيع لعلامة تجارية متكاملة، من أسبوعين إلى 6 أسابيع للنمذجة ثلاثية الأبعاد. نلتزم بجدول زمني دقيق منذ المصادقة على عرض الأسعار."
-
-msgid "Les informations recueillies via le formulaire de contact sont destinées exclusivement à VR Creation Company pour répondre à vos demandes de devis et d'informations. Conformément à la loi marocaine n° 09-08 relative à la protection des personnes physiques à l'égard du traitement des données à caractère personnel, vous disposez d'un droit d'accès, de rectification et d'opposition aux données vous concernant en nous contactant par email à"
-msgstr "المعلومات المجمّعة عبر نموذج الاتصال مخصصة حصريًا لشركة VR Creation Company للرد على طلبات عروض الأسعار والمعلومات الخاصة بكم. وفقًا للقانون المغربي رقم 09-08 المتعلق بحماية الأشخاص الذاتيين تجاه معالجة البيانات ذات الطابع الشخصي، لديكم حق الوصول والتصحيح والاعتراض على البيانات المتعلقة بكم عبر مراسلتنا بالبريد الإلكتروني على"
-
-msgid "Les maquettes physiques coûtent cher et prennent de nombreuses semaines à fabriquer."
-msgstr "المجسمات المادية مكلفة وتستغرق أسابيع عديدة لتصنيعها."
-
-msgid "Les piliers de notre engagement"
-msgstr "ركائز التزامنا"
-
-msgid "Les plans 2D ne parlent qu'aux architectes, pas aux acheteurs finaux."
-msgstr "المخططات ثنائية الأبعاد لا يفهمها إلا المهندسون المعماريون، وليس المشترون النهائيون."
-
-msgid "Limite de requêtes : %(msg)s"
-msgstr "حد الطلبات: %(msg)s"
-
-msgid "LinkedIn"
-msgstr "لينكد إن"
-
-msgid "Lire l'étude"
-msgstr "قراءة الدراسة"
-
-msgid "Lire la suite"
-msgstr "اقرأ المزيد"
-
-msgid "Localisation VR Creation — Tanger, Maroc"
-msgstr "موقع VR Creation — طنجة، المغرب"
-
-msgid "Logo"
-msgstr "شعار"
-
-msgid "Logo, charte graphique, supports print et digitaux."
-msgstr "الشعار، الميثاق الرسومي، المطبوعات والدعائم الرقمية."
-
-msgid "Longueur cible"
-msgstr "الطول المستهدف"
-
-msgid "Lu"
-msgstr "مقروء"
-
-msgid "Légal & Sécurité"
-msgstr "قانوني وأمان"
-
-msgid "M'diq"
-msgstr "المضيق"
-
-msgid "Marketing digital"
-msgstr "التسويق الرقمي"
-
-msgid "Marketing digital & leads"
-msgstr "التسويق الرقمي وتوليد العملاء المحتملين"
-
-msgid "Membre de l'équipe"
-msgstr "عضو الفريق"
-
-msgid "Membres de l'équipe"
-msgstr "أعضاء الفريق"
-
-msgid "Mentions Légales"
-msgstr "إشعارات قانونية"
-
-msgid "Mentions légales"
-msgstr "إشعارات قانونية"
-
-msgid "Merci de nous avoir contactés. Nous avons bien reçu votre message et nous vous répondrons dans les plus brefs délais."
-msgstr "شكراً لتواصلكم معنا. لقد تلقينا رسالتكم وسنرد عليكم في أقرب وقت ممكن."
-
-msgid "Message"
-msgstr "الرسالة"
-
-msgid "Message Envoyé !"
-msgstr "تم إرسال الرسالة!"
-
-msgid "Message de contact"
-msgstr "رسالة اتصال"
-
-msgid "Messages de contact"
-msgstr "رسائل الاتصال"
-
-msgid "Mis en avant"
-msgstr "مميز"
-
-msgid "Mise en avant"
-msgstr "تسليط الضوء"
-
-msgid "Mode Cyber-VR"
-msgstr "وضع الواقع الافتراضي السيبراني"
-
-msgid "Mode Immersif VR"
-msgstr "وضع الواقع الافتراضي"
-
-msgid "Modifié le"
-msgstr "عُدل في"
-
-msgid "Modélisation 3D"
-msgstr "النمذجة ثلاثية الأبعاد"
-
-msgid "Modélisation 3D & visites virtuelles à Tanger — VR Creation"
-msgstr "النمذجة ثلاثية الأبعاد والجولات الافتراضية في طنجة — VR Creation"
-
-msgid "Modélisation 3D architecturale"
-msgstr "النمذجة المعمارية ثلاثية الأبعاد"
-
-msgid "Modélisation 3D et visites virtuelles immersives à Tanger"
-msgstr "النمذجة ثلاثية الأبعاد والجولات الافتراضية الغامرة في طنجة"
-
-msgid "Modélisation 3D, photographie, visites virtuelles, branding et communication visuelle — nous transformons vos projets en expériences visuelles qui séduisent et convertissent."
-msgstr "النمذجة ثلاثية الأبعاد، التصوير الفوتوغرافي، الجولات الافتراضية، العلامة التجارية والتواصل البصري — نحوّل مشاريعكم إلى تجارب بصرية تجذب وتحقق النتائج."
-
-msgid "Mots-clés"
-msgstr "الكلمات المفتاحية"
-
-msgid "Mots-clés séparés par des virgules pour cette page (ex: modélisation 3D Tanger, visite virtuelle Maroc)"
-msgstr "كلمات مفتاحية مفصولة بفواصل لهذه الصفحة (مثال: نمذجة ثلاثية الأبعاد طنجة، جولة افتراضية المغرب)"
-
-msgid "Métadonnées"
-msgstr "البيانات الوصفية"
-
-msgid "Navigation"
-msgstr "التنقل"
-
-msgid "Ne pas indexer"
-msgstr "عدم الفهرسة"
-
-msgid "Nom"
-msgstr "اللقب"
-
-msgid "Nom complet"
-msgstr "الاسم الكامل"
-
-msgid "Nom complet, adresse email professionnelle ou personnelle, numéro de téléphone, secteur d'activité, objet de la demande et descriptif du projet."
-msgstr "الاسم الكامل، البريد الإلكتروني المهني أو الشخصي، رقم الهاتف، قطاع النشاط، موضوع الطلب ووصف المشروع."
-
-msgid "Nom de l'auteur"
-msgstr "اسم الكاتب"
-
-msgid "Nom du site"
-msgstr "اسم الموقع"
-
-msgid "Nos Coordonnées"
-msgstr "معلومات الاتصال"
-
-msgid "Nos Forces"
-msgstr "نقاط قوتنا"
-
-msgid "Nos Offres & Promotions"
-msgstr "عروضنا وحزمنا الترويجية"
-
-msgid "Nos Services"
-msgstr "خدماتنا"
-
-msgid "Nos Solutions"
-msgstr "حلولنا"
-
-msgid "Nos bureaux se situent à Ibn Batouta bureaux, Avenue Youssef Ibn Tachfine, Tanger 90000, Maroc. Nous recevons sur rendez-vous."
-msgstr "تقع مكاتبنا في مكاتب ابن بطوطة، شارع يوسف بن تاشفين، طنجة 90000، المغرب. نستقبلكم بموعد مسبق."
-
-msgid "Nos campagnes intègrent des critères de ciblage stricts (revenus, intention d'achat, localisation Maroc & MRE) et des formulaires avec pré-qualification budgétaire avant transmission à votre équipe."
-msgstr "تتضمن حملاتنا معايير استهداف صارمة (الدخل، نية الشراء، الموقع في المغرب والمغاربة المقيمين بالخارج) ونماذج تأهيل مسبق للميزانية قبل إحالتها إلى فريقكم."
-
-msgid "Nos offres exclusives pour accélérer vos projets"
-msgstr "عروضنا الحصرية لتسريع مشاريعكم"
-
-msgid "Nos packs & offres exclusives"
-msgstr "باقاتنا وعروضنا الحصرية"
-
-msgid "Nos valeurs"
-msgstr "قيمنا"
-
-msgid "Notre Blog"
-msgstr "مدونتنا"
-
-msgid "Notre Différence"
-msgstr "ما يميّزنا"
-
-msgid "Notre Engagement"
-msgstr "التزامنا"
-
-msgid "Notre Portfolio"
-msgstr "معرض أعمالنا"
-
-msgid "Notre Processus"
-msgstr "عمليتنا"
-
-msgid "Notre Solution"
-msgstr "حلنا"
-
-msgid "Notre approche"
-msgstr "منهجنا"
-
-msgid "Notre expertise"
-msgstr "خبرتنا"
-
-msgid "Notre mission : allier créativité, technologie et rigueur pour transformer chaque projet en une expérience visuelle mémorable. De la modélisation 3D à la photographie professionnelle, du branding à l'animation, nous offrons une palette complète de services adaptés aux besoins du marché local et régional."
-msgstr "مهمتنا: الجمع بين الإبداع والتكنولوجيا والدقة لتحويل كل مشروع إلى تجربة بصرية لا تُنسى. من النمذجة ثلاثية الأبعاد إلى التصوير الفوتوغرافي الاحترافي، ومن العلامة التجارية إلى الرسوم المتحركة، نقدم مجموعة كاملة من الخدمات الملائمة لاحتياجات السوق المحلي والإقليمي."
-
-msgid "Notre méthode"
-msgstr "منهجيتنا"
-
-msgid "Notre méthode de travail"
-msgstr "منهجية عملنا"
-
-msgid "Notre studio réunit sous un même toit les compétences clés de la production visuelle moderne : modélisation 3D, scans et captures 360° réelles, photographie d'architecture et prises de vues aériennes par drone, identité de marque et génération de prospects qualifiés."
-msgstr "يجمع استوديونا تحت سقف واحد المهارات الأساسية للإنتاج البصري الحديث: النمذجة ثلاثية الأبعاد، والمسح والتصوير الحقيقي 360 درجة، والتصوير الفوتوغرافي المعماري، والتصوير الجوي بالدرون، وتطوير الهوية البصرية، وتوليد العملاء المؤهلين."
-
-msgid "Notre équipe technique a été informée et résout le problème. Veuillez recharger la page dans un instant ou revenir à l'accueil."
-msgstr "تم إبلاغ فريقنا التقني وهو يعمل على حل المشكلة. يرجى إعادة تحميل الصفحة بعد لحظات أو العودة إلى الصفحة الرئيسية."
-
-msgid "Nous Contacter"
-msgstr "اتصل بنا"
-
-msgid "Nous accompagnons les entreprises à chaque étape de leur projet : visualisation, valorisation, expérience immersive et communication digitale. L'objectif : transformer votre vision en un véritable outil de croissance."
-msgstr "نرافق الشركات في كل مرحلة من مشروعها: التصور، التثمين، التجربة الغامرة والتواصل الرقمي. الهدف: تحويل رؤيتكم إلى أداة نمو حقيقية."
-
-msgid "Nous analysons votre projet et mettons en place la stratégie la plus efficace. Vous ne payez rien — nous ne gagnons que si vous vendez."
-msgstr "نحلل مشروعكم وننفذ الاستراتيجية الأكثر فعالية. لا تدفعون شيئًا — نربح فقط عندما تبيعون."
-
-msgid "Nous collectons uniquement les données strictement nécessaires à l'exercice de notre activité professionnelle et au traitement de vos demandes :"
-msgstr "نجمع فقط البيانات الضرورية حصرًا لممارسة نشاطنا المهني ومعالجة طلباتكم:"
-
-msgid "Nous construisons son identité et son univers de marque."
-msgstr "نبني هويته وعالم علامته التجارية."
-
-msgid "Nous contacter"
-msgstr "اتصل بنا"
-
-msgid "Nous couvrons Tanger et le Nord du Maroc"
-msgstr "نغطي طنجة وشمال المغرب"
-
-msgid "Nous créons des contenus 3D et immersifs pour le présenter."
-msgstr "نصنع محتويات ثلاثية الأبعاد وغامرة لتقديمه."
-
-msgid "Nous créons des expériences visuelles adaptées à chaque secteur pour valoriser vos projets et accélérer vos ventes."
-msgstr "نبتكر تجارب بصرية ملائمة لكل قطاع لتثمين مشاريعكم وتسريع مبيعاتكم."
-
-msgid "Nous créons son écosystème digital."
-msgstr "نصنع منظومته الرقمية."
-
-msgid "Nous donnons forme au projet avant sa réalisation."
-msgstr "نجسّد المشروع قبل تنفيذه."
-
-msgid "Nous signaler un problème"
-msgstr "الإبلاغ عن مشكلة"
-
-msgid "Nous sélectionnons le meilleur pour vous"
-msgstr "نختار الأفضل لكم"
-
-msgid "Nous transformons l'intérêt en prospects commerciaux."
-msgstr "نحوّل الاهتمام إلى عملاء محتملين."
-
-msgid "Nous trouver"
-msgstr "موقعنا"
-
-msgid "Numéro WhatsApp au format international (ex: +33612345678)"
-msgstr "رقم واتساب بالصيغة الدولية (مثال: +33612345678)"
-
-msgid "Offre Exclusive"
-msgstr "عرض حصري"
-
-msgid "Offre sur commission — Zéro investissement"
-msgstr "عرض بالعمولة — بدون استثمار"
-
-msgid "Offres Promotionnelles"
-msgstr "عروض ترويجية"
-
-msgid "Offres Stratégiques"
-msgstr "عروض استراتيجية"
-
-msgid "Optimisation SEO"
-msgstr "تحسين محركات البحث (SEO)"
-
-msgid "Ordre"
-msgstr "الترتيب"
-
-msgid "Oui, nos devis incluent toujours un cycle de retouches pour affiner les textures, éclairages, mobilier et végétations selon vos exigences."
-msgstr "نعم، تتضمن عروض أسعارنا دائمًا دورة تعديلات لتحسين الخامات والإضاءة والأثاث والنباتات وفق متطلباتكم."
-
-msgid "Oui, nous couvrons l'ensemble du Nord du Maroc : Tétouan, Asilah, Larache, Chefchaouen, Al Hoceima et les villes environnantes. Pour la modélisation 3D, le branding et l'animation, nous travaillons également à distance pour tout le Maroc."
-msgstr "نعم، نغطي جميع أنحاء شمال المغرب: تطوان، أصيلة، العرائش، شفشاون، الحسيمة والمدن المجاورة. بالنسبة للنمذجة ثلاثية الأبعاد والعلامة التجارية والرسوم المتحركة، نعمل أيضًا عن بُعد في جميع أنحاء المغرب."
-
-msgid "Oui, nous intervenons dans tout le Nord du Maroc (Tétouan, Chefchaouen, Asilah, Larache, Al Hoceima) et à distance pour les projets de modélisation 3D."
-msgstr "نعم، نتدخل في جميع أنحاء شمال المغرب (تطوان، شفشاون، أصيلة، العرائش، الحسيمة) وعن بُعد لمشاريع النمذجة ثلاثية الأبعاد."
-
-msgid "Oui, nous travaillons aussi bien avec les entreprises (promoteurs, commerces, restaurants, agences) qu'avec les particuliers (projets de villa, événements privés)."
-msgstr "نعم، نتعامل مع الشركات (المطورين العقاريين، المتاجر، المطاعم، الوكالات) وكذلك مع الأفراد (مشاريع الفلل، المناسبات الخاصة)."
-
-msgid "Oui, nous vous fournissons le code d'intégration iframe prêt à l'emploi et compatible avec tous les gestionnaires de contenu (WordPress, Django, etc.)."
-msgstr "نعم، نوفر لكم كود التضمين iframe جاهزًا للاستخدام ومتوافقًا مع جميع أنظمة إدارة المحتوى (WordPress، Django، إلخ)."
-
-msgid "Oups ! Cette page est introuvable."
-msgstr "عذرًا! هذه الصفحة غير موجودة."
-
-msgid "Outils professionnels en 3D, photo, vidéo et design pour des résultats optimaux."
-msgstr "أدوات احترافية في التصميم ثلاثي الأبعاد والتصوير والفيديو والتصميم لنتائج مثالية."
-
-msgid "Où se trouvent vos bureaux ?"
-msgstr "أين تقع مكاتبكم؟"
-
-msgid "Pack"
-msgstr "باقة"
-
-msgid "Pack Spécial Promoteurs Débutants"
-msgstr "باقة خاصة للمطورين العقاريين المبتدئين"
-
-msgid "Packs & Offres"
-msgstr "الباقات والعروض"
-
-msgid "Page introuvable (404) | VR Creation"
-msgstr "الصفحة غير موجودة (404) | VR Creation"
-
-msgid "Pages Principales"
-msgstr "الصفحات الرئيسية"
-
-msgid "Paramètres du Pack"
-msgstr "إعدادات الباقة"
-
-msgid "Paramètres du site"
-msgstr "إعدادات الموقع"
-
-msgid "Partager :"
-msgstr "مشاركة:"
-
-msgid "Permettent de mesurer l'audience et d'analyser l'utilisation du site pour l'améliorer."
-msgstr "تتيح قياس الجمهور وتحليل استخدام الموقع لتحسينه."
-
-msgid "Permettent de vous proposer des publicités personnalisées et de partager du contenu."
-msgstr "تتيح تقديم إعلانات مخصصة ومشاركة المحتوى."
-
-msgid "Personnalisable"
-msgstr "قابل للتخصيص"
-
-msgid "Personnalisation"
-msgstr "تخصيص"
-
-msgid "Personnaliser"
-msgstr "تخصيص"
-
-msgid "Personnaliser mes choix"
-msgstr "تخصيص خياراتي"
-
-msgid "Personnalisez votre pack"
-msgstr "خصّصوا باقتكم"
-
-msgid "Persuasif & Commercial"
-msgstr "إقناعي وتجاري"
-
-msgid "Peut-on commander des modifications après la première version ?"
-msgstr "هل يمكن طلب تعديلات بعد النسخة الأولى؟"
-
-msgid "Peut-on intégrer la visite sur notre site web ?"
-msgstr "هل يمكن دمج الجولة في موقعنا الإلكتروني؟"
-
-msgid "Photo"
-msgstr "صورة"
-
-msgid "Photographie & drone"
-msgstr "التصوير الفوتوغرافي والطائرات المسيّرة"
-
-msgid "Photographie professionnelle"
-msgstr "التصوير الفوتوغرافي الاحترافي"
-
-msgid "Pied de page"
-msgstr "تذييل الصفحة"
-
-msgid "Plan du Site"
-msgstr "خريطة الموقع"
-
-msgid "Plan du site"
-msgstr "خريطة الموقع"
-
-msgid "Plans 2D abstraits"
-msgstr "مخططات ثنائية الأبعاد مجردة"
-
-msgid "Point de comparaison"
-msgstr "نقطة مقارنة"
-
-msgid "Point fort"
-msgstr "نقطة قوة"
-
-msgid "Points de comparaison"
-msgstr "نقاط المقارنة"
-
-msgid "Points forts"
-msgstr "نقاط القوة"
-
-msgid "Politique de Confidentialité"
-msgstr "سياسة الخصوصية"
-
-msgid "Politique de Cookies"
-msgstr "سياسة ملفات تعريف الارتباط"
-
-msgid "Politique de confidentialité"
-msgstr "سياسة الخصوصية"
-
-msgid "Politique de confidentialité (Loi 09-08)"
-msgstr "سياسة الخصوصية (القانون 09-08)"
-
-msgid "Portfolio"
-msgstr "الأعمال"
-
-msgid "Portfolio & Réalisations"
-msgstr "معرض الأعمال والإنجازات"
-
-msgid "Portfolio Immersif"
-msgstr "معرض أعمال غامر"
-
-msgid "Pour exercer ces droits, vous pouvez nous adresser une demande accompagnée d'une preuve d'identité par email à :"
-msgstr "لممارسة هذه الحقوق، يمكنكم إرسال طلب مرفق بإثبات هوية عبر البريد الإلكتروني إلى:"
-
-msgid "Pour modéliser votre projet avec précision, nous avons besoin des plans architecturaux 2D (fichiers DWG ou PDF vectoriels), des façades, coupes et idéalement du plan de masse avec les intentions de matériaux."
-msgstr "لنمذجة مشروعكم بدقة، نحتاج إلى المخططات المعمارية ثنائية الأبعاد (ملفات DWG أو PDF متجهية)، والواجهات، والمقاطع، ومن الأفضل مخطط الموقع مع توجهات المواد."
-
-msgid "Pour quels espaces recommandez-vous la capture 360° réelle ?"
-msgstr "لأي مساحات توصون بالتقاط 360° الحقيقي؟"
-
-msgid "Pourquoi Nous Choisir"
-msgstr "لماذا تختاروننا"
-
-msgid "Pourquoi choisir notre solution"
-msgstr "لماذا تختارون حلنا"
-
-msgid "Pourquoi nous choisir ?"
-msgstr "لماذا تختاروننا؟"
-
-msgid "Prestation"
-msgstr "خدمة"
-
-msgid "Prestation incluse"
-msgstr "خدمة مشمولة"
-
-msgid "Prestations incluses"
-msgstr "الخدمات المشمولة"
-
-msgid "Problème / Contexte"
-msgstr "المشكلة / السياق"
-
-msgid "Processus"
-msgstr "المراحل"
-
-msgid "Professionnel & Expert"
-msgstr "احترافي ومتخصص"
-
-msgid "Projet"
-msgstr "مشروع"
-
-msgid "Projet Similaire en vue ?"
-msgstr "لديكم مشروع مماثل؟"
-
-msgid "Projet lié"
-msgstr "مشروع مرتبط"
-
-msgid "Projets"
-msgstr "مشاريع"
-
-msgid "Projets Connexes"
-msgstr "مشاريع ذات صلة"
-
-msgid "Projets Récents"
-msgstr "المشاريع الحديثة"
-
-msgid "Promotion"
-msgstr "عرض ترويجي"
-
-msgid "Promotions"
-msgstr "العروض الترويجية"
-
-msgid "Propriété intellectuelle"
-msgstr "الملكية الفكرية"
-
-msgid "Protection des données personnelles (Loi 09-08)"
-msgstr "حماية البيانات الشخصية (القانون 09-08)"
-
-msgid "Précédent"
-msgstr "السابق"
-
-msgid "Préférences de cookies"
-msgstr "تفضيلات ملفات تعريف الارتباط"
-
-msgid "Présentation"
-msgstr "تقديم"
-
-msgid "Présentation du service"
-msgstr "تقديم الخدمة"
-
-msgid "Prêt à donner vie à votre projet ?"
-msgstr "مستعدون لإحياء مشروعكم؟"
-
+#: apps/blog/admin.py:91 apps/sectors/admin.py:29
+msgid "Langues prêtes"
+msgstr "اللغات الجاهزة"
+
+#: apps/blog/admin.py:102 apps/blog/models.py:49 apps/blog/models.py:81
+#: apps/sectors/models.py:28
 msgid "Publié"
 msgstr "منشور"
 
-msgid "Pédagogique & Informatif"
-msgstr "تعليمي وإعلامي"
-
-msgid "Qu'est-ce qu'un cookie ?"
-msgstr "ما هو ملف تعريف الارتباط؟"
-
-msgid "Qualité premium, tarifs compétitifs"
-msgstr "جودة عالية وأسعار تنافسية"
-
-msgid "Quel est le délai pour lancer une première campagne ?"
-msgstr "ما هي المدة اللازمة لإطلاق أول حملة؟"
-
-msgid "Quelle est la spécificité d'une visite virtuelle 3D sur plan ?"
-msgstr "ما الذي يميّز الجولة الافتراضية ثلاثية الأبعاد على المخطط؟"
-
-msgid "Quels cookies utilisons-nous ?"
-msgstr "ما هي ملفات تعريف الارتباط التي نستخدمها؟"
-
-msgid "Quels documents sont nécessaires pour démarrer un projet 3D ?"
-msgstr "ما هي الوثائق اللازمة لبدء مشروع ثلاثي الأبعاد؟"
-
-msgid "Quels sont les délais de livraison des rendus 3D à Tanger ?"
-msgstr "ما هي مواعيد تسليم التصورات ثلاثية الأبعاد في طنجة؟"
-
-msgid "Quels sont vos délais de livraison ?"
-msgstr "ما هي مواعيد التسليم لديكم؟"
-
-msgid "Questions fréquentes"
-msgstr "الأسئلة الشائعة"
-
-msgid "Questions fréquentes sur ce service"
-msgstr "الأسئلة الشائعة حول هذه الخدمة"
-
-msgid "Qui sommes-nous ?"
-msgstr "من نحن؟"
-
-msgid "Refuser"
-msgstr "رفض"
-
-msgid "Registre du Commerce (RC)"
-msgstr "السجل التجاري (RC)"
-
-msgid "Rendus photoréalistes, maquettes interactives, perspectives architecturales."
-msgstr "تصورات واقعية، مجسمات تفاعلية، منظورات معمارية."
-
-msgid "Requis pour le bon fonctionnement et la sécurité du site."
-msgstr "مطلوبة للتشغيل السليم للموقع وأمانه."
-
-msgid "Retail / Commerce"
-msgstr "تجارة التجزئة"
-
-msgid "Retour"
-msgstr "عودة"
-
-msgid "Retour aux articles"
-msgstr "العودة إلى المقالات"
-
-msgid "Retour en haut"
-msgstr "العودة للأعلى"
-
-msgid "Retour à l'accueil"
-msgstr "العودة للرئيسية"
-
-msgid "Retrouvez l'ensemble des pages, services et ressources du site VR Creation Company à Tanger."
-msgstr "تصفحوا جميع صفحات وخدمات وموارد موقع VR Creation Company في طنجة."
-
-msgid "Réalisations"
-msgstr "الأعمال"
-
-msgid "Réalisations (Portfolio)"
-msgstr "الإنجازات (معرض الأعمال)"
-
-msgid "Réalisations 360°"
-msgstr "إنجازات 360°"
-
-msgid "Rédaction par IA en cours..."
-msgstr "جارٍ الكتابة بالذكاء الاصطناعي..."
-
-msgid "Réseaux sociaux"
-msgstr "شبكات التواصل الاجتماعي"
-
-msgid "Résultat"
-msgstr "النتيجة"
-
-msgid "Résultat obtenu"
-msgstr "النتيجة المحققة"
-
-msgid "Résumé affiché dans la grille des promotions"
-msgstr "الملخص المعروض في شبكة العروض الترويجية"
-
-msgid "Résumé affiché dans les cartes (max 300 caractères)"
-msgstr "ملخص يظهر في البطاقات (حد أقصى 300 حرف)"
-
-msgid "Résumé de l'article (max 500 caractères)"
-msgstr "ملخص المقال (500 حرف كحد أقصى)"
-
-msgid "Rôle"
-msgstr "الدور"
-
-msgid "SEO — Métadonnées objet"
-msgstr "SEO — بيانات وصفية للكائن"
-
-msgid "SEO — Métadonnées objets"
-msgstr "SEO — بيانات وصفية للكائنات"
-
-msgid "SEO — Page statique"
-msgstr "SEO — صفحة ثابتة"
-
-msgid "SEO — Pages statiques"
-msgstr "SEO — صفحات ثابتة"
-
-msgid "Sans VR Creation"
-msgstr "بدون VR Creation"
-
-msgid "Sans visuel fort, vos prospects hésitent, comparent et partent chez la concurrence qui a déjà de belles images."
-msgstr "بدون صور قوية، يتردد عملاؤكم المحتملون ويقارنون ويذهبون إلى المنافسين الذين لديهم صور جذابة بالفعل."
-
-msgid "Secteur"
-msgstr "القطاع"
-
-msgid "Secteur d'activité"
-msgstr "قطاع النشاط"
-
-msgid "Secteurs"
-msgstr "القطاعات"
-
-msgid "Section Accroche / Hero"
-msgstr "قسم العبارة الترويجية / البطل"
-
-msgid "Section Appel à l'action (CTA)"
-msgstr "قسم الدعوة إلى الإجراء (CTA)"
-
-msgid "Section Problème"
-msgstr "قسم المشكلة"
-
-msgid "Section Solution"
-msgstr "قسم الحل"
-
-msgid "Service"
-msgstr "خدمة"
-
-msgid "Service Professionnel"
-msgstr "خدمة احترافية"
-
-msgid "Service client"
-msgstr "خدمة العملاء"
-
-msgid "Services"
-msgstr "الخدمات"
-
-msgid "Services & Solutions"
-msgstr "الخدمات والحلول"
-
-msgid "Services inclus"
-msgstr "الخدمات المشمولة"
-
-msgid "Services inclus dans ce pack. Pour les packs personnalisables, ces services sont pré-cochés."
-msgstr "الخدمات المشمولة في هذه الباقة. بالنسبة للباقات القابلة للتخصيص، تكون هذه الخدمات محددة مسبقًا."
-
-msgid "Services inclus dans le pack"
-msgstr "الخدمات المشمولة في الباقة"
-
-msgid "Services sélectionnés"
-msgstr "الخدمات المختارة"
-
-msgid "Si coché, le client peut personnaliser les services inclus. Décocher pour les offres sur commission où VR Creation décide de la stratégie."
-msgstr "إذا تم التحديد، يمكن للعميل تخصيص الخدمات المشمولة. أزيلوا التحديد لعروض العمولة حيث تقرر VR Creation الاستراتيجية."
-
-msgid "Simule un espace virtuel 3D (ambiance néon et particules cosmiques)."
-msgstr "يحاكي مساحة ثلاثية الأبعاد تفاعلية (تصميم نيون وجزيئات كونية)."
-
-msgid "Simule un espace virtuel 3D en transformant le site avec un design néon et des particules cosmiques flottantes !"
-msgstr "يحاكي مساحة ثلاثية الأبعاد تفاعلية عن طريق تحويل الموقع بتصميم نيون وجزيئات كونية عائمة!"
-
-msgid "Site Web"
-msgstr "الموقع الإلكتروني"
-
-msgid "Site web officiel"
-msgstr "الموقع الإلكتروني الرسمي"
-
-msgid "Siège social"
-msgstr "المقر الاجتماعي"
-
-msgid "Slogan"
-msgstr "شعار"
-
-msgid "Slug"
-msgstr "Slug"
-
-msgid "Société à Responsabilité Limitée d'Associé Unique au capital social enregistré à Tanger."
-msgstr "شركة ذات مسؤولية محدودة ذات الشريك الوحيد برأسمال اجتماعي مسجل في طنجة."
-
-msgid "Solution apportée"
-msgstr "الحل المقدم"
-
-msgid "Solutions 3D & Digitales"
-msgstr "حلول ثلاثية الأبعاد ورقمية"
-
-msgid "Solutions Sur Mesure"
-msgstr "حلول مصمّمة خصيصًا"
-
-msgid "Solutions visuelles & technologiques pour valoriser vos projets à Tanger"
-msgstr "حلول بصرية وتكنولوجية لتثمين مشاريعكم في طنجة"
-
-msgid "Sous-titre / Explication courte"
-msgstr "العنوان الفرعي / شرح مختصر"
-
-msgid "Sous-titre hero accueil"
-msgstr "العنوان الفرعي لقسم البطل في الصفحة الرئيسية"
-
-msgid "Spam detected."
-msgstr "تم اكتشاف رسائل غير مرغوب فيها."
-
-msgid "Standard (~600 à 800 mots)"
-msgstr "قياسي (من 600 إلى 800 كلمة تقريبًا)"
-
+#: apps/blog/admin.py:107 apps/blog/models.py:48 apps/sectors/models.py:28
+#: templates/admin/blog/article/generate_ai.html:173
+msgid "Brouillon"
+msgstr "مسودة"
+
+#: apps/blog/admin.py:109 apps/blog/models.py:79 apps/contact/admin.py:33
+#: apps/sectors/models.py:32
 msgid "Statut"
 msgstr "الحالة"
 
-msgid "Storytelling & Inspirant"
-msgstr "سردي وملهم"
-
-msgid "Stratégie de contenu, lead generation, présence digitale."
-msgstr "استراتيجية المحتوى، توليد العملاء المحتملين، الحضور الرقمي."
-
-msgid "Studio de création 3D et audiovisuel VR Creation à Tanger"
-msgstr "استوديو الإبداع ثلاثي الأبعاد والسمعي البصري VR Creation في طنجة"
-
-msgid "Succès stratégique"
-msgstr "نجاح استراتيجي"
-
-msgid "Succès stratégiques"
-msgstr "نجاحات استراتيجية"
-
-msgid "Suivant"
-msgstr "التالي"
-
-msgid "Suivez-nous"
-msgstr "تابعنا"
-
-msgid "Sujet"
-msgstr "الموضوع"
-
-msgid "Sujet de votre message"
-msgstr "موضوع رسالتك"
-
-msgid "Sujet principal / Mots-clés"
-msgstr "الموضوع الرئيسي / الكلمات المفتاحية"
-
-msgid "Sur commission"
-msgstr "بالعمولة"
-
-msgid "Synergie unique"
-msgstr "تآزر فريد"
-
-msgid "Sécurité & Contrôle éditorial :"
-msgstr "الأمان والرقابة التحريرية:"
-
-msgid "Sélectionnez ou désélectionnez les services selon vos besoins. Les services inclus dans le pack sont pré-cochés."
-msgstr "حدّدوا أو ألغوا تحديد الخدمات حسب احتياجاتكم. الخدمات المشمولة في الباقة محددة مسبقًا."
-
-msgid "Sélectionné"
-msgstr "محدد"
-
-msgid "Tanger"
-msgstr "طنجة"
-
-msgid "Tanger [Enregistrement en cours / N° RC]"
-msgstr "طنجة [قيد التسجيل / رقم السجل التجاري]"
-
-msgid "Tarif"
-msgstr "السعر"
-
-msgid "Tarif / Condition de l'offre"
-msgstr "السعر / شروط العرض"
-
-msgid "Taux de commission"
-msgstr "نسبة العمولة"
-
-msgid "Taxe Professionnelle / Patente"
-msgstr "الضريبة المهنية / البتانتا"
-
-msgid "Technique & Spécialisé 3D/VR"
-msgstr "تقني ومتخصص في ثلاثي الأبعاد/الواقع الافتراضي"
-
-msgid "Technologies de pointe"
-msgstr "تقنيات متطورة"
-
-msgid "Temps de lecture (min)"
-msgstr "وقت القراءة (دقيقة)"
-
-msgid "Testez directement ci-dessous l'expérience immersive proposée à vos futurs acquéreurs. Faites pivoter la vue à 360°, zoomez sur les détails architecturaux et découvrez le niveau de finition de nos modélisations 3D et captures d'espaces réels à Tanger."
-msgstr "جربوا مباشرة أدناه التجربة الغامرة المقدمة لمشتريكم المستقبليين. قوموا بتدوير المنظر بزاوية 360 درجة، وقربوا التفاصيل المعمارية واكتشفوا مستوى الدقة والتشطيب في نماذجنا ثلاثية الأبعاد والتصوير الواقعي للمساحات في طنجة."
-
-msgid "Texte CTA"
-msgstr "نص الدعوة إلى الإجراء"
-
-msgid "Texte Solution"
-msgstr "نص الحل"
-
-msgid "Texte affiché sous le titre du hero"
-msgstr "النص المعروض أسفل عنوان البطل"
-
-msgid "Texte alternatif"
-msgstr "نص بديل"
-
-msgid "Texte copyright"
-msgstr "نص حقوق النشر"
-
-msgid "Texte du Badge"
-msgstr "نص الشارة"
-
-msgid "Texte du pied de page"
-msgstr "نص التذييل"
-
-msgid "Texte introduction Problème"
-msgstr "نص مقدمة المشكلة"
-
-msgid "TikTok"
-msgstr "تيك توك"
-
-msgid "Titre"
-msgstr "عنوان"
-
-msgid "Titre CTA"
-msgstr "عنوان الدعوة إلى الإجراء"
-
-msgid "Titre Problème"
-msgstr "عنوان المشكلة"
-
-msgid "Titre SEO"
-msgstr "عنوان SEO"
-
-msgid "Titre Solution"
-msgstr "عنوان الحل"
-
-msgid "Titre de la prestation"
-msgstr "عنوان الخدمة"
-
-msgid "Titre de l’étape"
-msgstr "عنوان المرحلة"
-
-msgid "Titre hero accueil"
-msgstr "عنوان البطل في الصفحة الرئيسية"
-
-msgid "Titre pour les moteurs de recherche (max 70 caractères). Laisser vide pour utiliser le titre du service."
-msgstr "عنوان لمحركات البحث (70 حرفًا كحد أقصى). اتركوه فارغًا لاستخدام عنوان الخدمة."
-
-msgid "Titre principal affiché sur le hero de la page d'accueil"
-msgstr "العنوان الرئيسي المعروض على قسم البطل في الصفحة الرئيسية"
-
-msgid "Ton de rédaction"
-msgstr "أسلوب الكتابة"
-
-msgid "Toujours actif"
-msgstr "نشط دائماً"
-
-msgid "Tourisme"
-msgstr "سياحة"
-
-msgid "Tous droits réservés."
-msgstr "جميع الحقوق محفوظة."
-
-msgid "Tous nos services"
-msgstr "جميع خدماتنا"
-
-msgid "Travaillez-vous avec les particuliers ?"
-msgstr "هل تتعاملون مع الأفراد؟"
-
-msgid "Twitter / X"
-msgstr "تويتر / X"
-
-msgid "Type de contenu"
-msgstr "نوع المحتوى"
-
-msgid "Téléphone"
-msgstr "الهاتف"
-
-msgid "Tétouan"
-msgstr "تطوان"
-
-msgid "UN PROJET NE SE VEND PAS UNIQUEMENT AVEC DES MOTS."
-msgstr "المشروع لا يُباع بالكلمات فقط."
-
-msgid "UN PROJET. UNE VISION. UN SEUL PARTENAIRE."
-msgstr "مشروع واحد. رؤية واحدة. شريك واحد."
-
-msgid "URL Google Maps (embed)"
-msgstr "رابط خرائط جوجل (مضمن)"
-
-msgid "URL canonique"
-msgstr "الرابط الأساسي"
-
-msgid "URL iframe Google Maps pour la page contact"
-msgstr "رابط iframe خرائط جوجل لصفحة الاتصال"
-
-msgid "URL iframe de la visite virtuelle 360° (Pannellum, Matterport, etc.)"
-msgstr "رابط iframe للجولة الافتراضية 360°"
-
-msgid "URL ou ancre (ex: #services, /contact/)"
-msgstr "رابط أو مرساة (مثال: #services, /contact/)"
-
-msgid "URL ou ancre (ex: /contact/)"
-msgstr "رابط أو مرساة (مثال: /contact/)"
-
-msgid "URL visite virtuelle"
-msgstr "رابط الجولة الافتراضية"
-
-msgid "Un accompagnement structuré en 5 étapes pour transformer votre projet en succès."
-msgstr "مرافقة منظمة في 5 مراحل لتحويل مشروعكم إلى نجاح."
-
-msgid "Un cookie est un petit fichier texte déposé sur votre terminal (ordinateur, tablette ou smartphone) lors de la visite d'un site internet. Il permet de conserver des données utilisateur afin de faciliter la navigation et de permettre certaines fonctionnalités."
-msgstr "ملف تعريف الارتباط (الكوكيز) هو ملف نصي صغير يتم حفظه على جهازك (كمبيوتر، جهاز لوحي أو هاتف ذكي) عند زيارة موقع ويب. وهو يسمح بحفظ بيانات المستخدم لتسهيل التصفح وتفعيل ميزات معينة."
-
-msgid "Un interlocuteur dédié du premier rendez-vous à la livraison finale."
-msgstr "مُحاور مخصص من أول اجتماع حتى التسليم النهائي."
-
-msgid "Un processus éprouvé pour garantir des résultats exceptionnels à chaque projet, du premier échange à la livraison finale."
-msgstr "عملية مجرّبة لضمان نتائج استثنائية في كل مشروع، من أول تواصل حتى التسليم النهائي."
-
+#: apps/blog/admin.py:119
+msgid "IA"
+msgstr "ذكاء اصطناعي"
+
+#: apps/blog/admin.py:128 apps/core/admin.py:111 apps/core/admin.py:130
+#: apps/portfolio/admin.py:63 apps/portfolio/admin.py:93
+#: apps/services/admin.py:50
+msgid "Aperçu"
+msgstr "معاينة"
+
+#: apps/blog/admin.py:244
+#, python-format
+msgid ""
+"✨ L'article IA <strong>« %(title)s »</strong> a été généré avec succès en "
+"mode <strong>Brouillon</strong>. Vous pouvez maintenant le relire et "
+"l'éditer."
+msgstr ""
+"✨ تم توليد مقال الذكاء الاصطناعي <strong>« %(title)s »</strong> بنجاح في وضع"
+" <strong>المسودة</strong>. يمكنكم الآن مراجعته وتعديله."
+
+#: apps/blog/admin.py:254
+#, python-format
+msgid "Configuration requise : %(msg)s"
+msgstr "الإعدادات المطلوبة: %(msg)s"
+
+#: apps/blog/admin.py:259
+#, python-format
+msgid "Délai d'attente dépassé : %(msg)s"
+msgstr "تم تجاوز مهلة الانتظار: %(msg)s"
+
+#: apps/blog/admin.py:264
+#, python-format
+msgid "Limite de requêtes : %(msg)s"
+msgstr "حد الطلبات: %(msg)s"
+
+#: apps/blog/admin.py:269
+#, python-format
+msgid "Erreur IA Gemini : %(msg)s"
+msgstr "خطأ في الذكاء الاصطناعي Gemini: %(msg)s"
+
+#: apps/blog/admin.py:275
+#, python-format
 msgid "Une erreur inattendue est survenue : %(msg)s"
 msgstr "حدث خطأ غير متوقع: %(msg)s"
 
-msgid "Une erreur inattendue s'est produite."
-msgstr "حدث خطأ غير متوقع."
-
-msgid "VOUS AVEZ UN PROJET EN PRÉPARATION ?"
-msgstr "هل لديكم مشروع قيد التحضير؟"
-
-msgid "VR CREATION COMPANY"
-msgstr "VR CREATION COMPANY"
-
-msgid "VR Creation Company — Production visuelle haut de gamme à Tanger"
-msgstr "VR Creation Company — إنتاج بصري راقٍ في طنجة"
-
-msgid "VR Creation met en œuvre toutes les mesures techniques et organisationnelles appropriées (chiffrement SSL/TLS HTTPS, restriction d'accès aux serveurs, pare-feu applicatif) afin de garantir la sécurité et la confidentialité de vos données personnelles et d'empêcher leur altération, perte ou divulgation non autorisée."
-msgstr "تطبّق VR Creation جميع التدابير التقنية والتنظيمية المناسبة (تشفير SSL/TLS HTTPS، تقييد الوصول إلى الخوادم، جدار حماية تطبيقي) لضمان أمان وسرية بياناتكم الشخصية ومنع تغييرها أو فقدانها أو إفشائها بشكل غير مصرح به."
-
-msgid "VR Creation — Agence de production visuelle à Tanger"
-msgstr "VR Creation — وكالة إنتاج بصري في طنجة"
-
-msgid "VR Creation — Modélisation 3D et visites virtuelles à Tanger"
-msgstr "VR Creation — النمذجة ثلاثية الأبعاد والجولات الافتراضية في طنجة"
-
-msgid "Valeur"
-msgstr "قيمة"
-
-msgid "Valeurs"
-msgstr "القيم"
-
-msgid "Vedette"
-msgstr "مميز"
-
-msgid "Vente anticipée"
-msgstr "البيع المسبق"
-
-msgid "Veuillez corriger les erreurs ci-dessous."
-msgstr "يرجى تصحيح الأخطاء أدناه."
-
-msgid "Vidéo / 3D hero (toutes les pages)"
-msgstr "فيديو / ثلاثي الأبعاد للبطل (جميع الصفحات)"
-
-msgid "Vidéo MP4 expliquant le pack (max 50 Mo). Affichée sur la page du pack si présente."
-msgstr "فيديو MP4 يشرح الباقة (50 ميغابايت كحد أقصى). يُعرض على صفحة الباقة إن وُجد."
-
-msgid "Vidéo de fond (MP4, WebM) ou fichier 3D affichée derrière les titres de toutes les pages. Recommandé : MP4, max 15 Mo, 1920x1080."
-msgstr "فيديو خلفية (MP4، WebM) أو ملف ثلاثي الأبعاد يُعرض خلف عناوين جميع الصفحات. موصى به: MP4، 15 ميغابايت كحد أقصى، 1920x1080."
-
-msgid "Vidéo explicative du pack"
-msgstr "فيديو توضيحي للباقة"
-
-msgid "Vidéos 3D, survols architecturaux, teasers percutants."
-msgstr "فيديوهات ثلاثية الأبعاد، تحليقات معمارية، إعلانات تشويقية مؤثرة."
-
-msgid "Visite Virtuelle Immersive 360°"
-msgstr "جولة افتراضية غامرة 360°"
-
-msgid "Visite virtuelle"
-msgstr "جولة افتراضية"
-
-msgid "Visites 360° et réalité virtuelle"
-msgstr "جولات 360° والواقع الافتراضي"
-
-msgid "Visites 3D"
-msgstr "جولات ثلاثية الأبعاد"
-
-msgid "Visites virtuelles 360°"
-msgstr "جولات افتراضية 360°"
-
-msgid "Visualiser"
-msgstr "تصوّر"
-
-msgid "Voir le projet"
-msgstr "عرض المشروع"
-
-msgid "Voir le projet détaillé"
-msgstr "عرض المشروع بالتفصيل"
-
-msgid "Voir les détails de l'offre"
-msgstr "عرض تفاصيل العرض"
-
-msgid "Voir les réalisations"
-msgstr "عرض الإنجازات"
-
-msgid "Voir toutes les promotions et packs"
-msgstr "عرض جميع العروض الترويجية والباقات"
-
-msgid "Vos données sont traitées pour les finalités suivantes :"
-msgstr "تتم معالجة بياناتكم للأغراض التالية:"
-
-msgid "Votre navigateur ne supporte pas la lecture vidéo."
-msgstr "متصفحكم لا يدعم تشغيل الفيديو."
-
-msgid "Votre nom complet"
-msgstr "اسمك الكامل"
-
-msgid "Votre numéro de téléphone"
-msgstr "رقم هاتفك"
-
-msgid "Votre sélection"
-msgstr "اختياركم"
-
-msgid "Vous avez un projet immobilier en préparation ? Vendez sur plan avant de poser la première pierre grâce à notre pack visuel 3D et visite virtuelle tout-en-un — conçu sans budget d'agence."
-msgstr "هل لديكم مشروع عقاري قيد التحضير؟ بيعوا على المخطط قبل وضع الحجر الأول بفضل باقتنا المتكاملة للتصور ثلاثي الأبعاد والجولة الافتراضية — مصمّمة بدون ميزانية وكالة."
-
-msgid "Vous ne payez que si vous vendez"
-msgstr "لا تدفعون إلا عند البيع"
-
-msgid "Vous pourrez le relire, ajuster le texte, ajouter une image et le publier manuellement."
-msgstr "يمكنكم مراجعته وتعديل النص وإضافة صورة ونشره يدويًا."
-
-msgid "Vous pouvez à tout moment modifier vos préférences de cookies, accepter ou refuser le chargement des scripts analytiques ou marketing."
-msgstr "يمكنك تعديل تفضيلات ملفات تعريف الارتباط الخاصة بك في أي وقت، وقبول أو رفض تحميل نصوص التحليل أو التسويق."
-
-msgid "Vous souhaitez intégrer une visite virtuelle à votre programme immobilier ?"
-msgstr "هل ترغبون في دمج جولة افتراضية في برنامجكم العقاري؟"
-
-msgid "WhatsApp"
-msgstr "واتساب"
-
-msgid "YouTube"
-msgstr "يوتيوب"
-
-msgid "Zone d'intervention"
-msgstr "منطقة التدخل"
-
-msgid "Zone d'intervention : Tanger, Tétouan, Asilah, Chefchaouen — Nord du Maroc"
-msgstr "منطقة التدخل: طنجة، تطوان، أصيلة، شفشاون — شمال المغرب"
-
-msgid "a-propos/"
-msgstr "a-propos/"
-
-msgid "blog/"
-msgstr "blog/"
-
-msgid "confidentialite/"
-msgstr "confidentialite/"
-
-msgid "contact/"
-msgstr "contact/"
-
-msgid "contact/merci/"
-msgstr "contact/merci/"
-
-msgid "cookies/"
-msgstr "cookies/"
-
-msgid "est une agence de production visuelle basée à Tanger, au cœur du Nord du Maroc. Nous accompagnons les entreprises, promoteurs, commerces et institutions dans la création de contenus visuels qui valorisent leur image et accélèrent leur croissance."
-msgstr "هي وكالة إنتاج بصري مقرها في طنجة، في قلب شمال المغرب. نرافق الشركات والمطورين العقاريين والمتاجر والمؤسسات في إنشاء محتويات بصرية تعزز صورتها وتسرّع نموها."
-
-msgid "etudes-de-cas/"
-msgstr "etudes-de-cas/"
-
-msgid "mentions-legales/"
-msgstr "mentions-legales/"
-
-msgid "non publié"
-msgstr "غير منشور"
-
-msgid "plan-du-site/"
-msgstr "plan-du-site/"
-
-msgid "promotions/"
-msgstr "promotions/"
-
-msgid "realisations/"
-msgstr "realisations/"
-
-msgid "service(s) sélectionné(s)"
-msgstr "خدمة (خدمات) مختارة"
-
-msgid "services/"
-msgstr "services/"
-
-msgid "visites-virtuelles/"
-msgstr "visites-virtuelles/"
-
-msgid "votre@email.com"
-msgstr "بريدك@مثال.com"
-
-msgid "À propos"
-msgstr "من نحن"
-
-msgid "À propos de l'agence"
-msgstr "حول الوكالة"
-
-msgid "À propos du projet"
-msgstr "عن المشروع"
-
-msgid "Éditeur du site"
-msgstr "محرر الموقع"
-
-msgid "Équipe locale et réactive"
-msgstr "فريق محلي وسريع الاستجابة"
-
-msgid "Étape de l’offre"
-msgstr "مرحلة العرض"
-
-msgid "Étape du processus"
-msgstr "خطوة العملية"
-
-msgid "Étapes de l’offre"
-msgstr "مراحل العرض"
-
-msgid "Étapes du processus"
-msgstr "خطوات العملية"
-
-msgid "Étude de cas"
-msgstr "دراسة حالة"
-
-msgid "Études de Cas"
-msgstr "دراسات الحالة"
-
-msgid "Études de cas"
-msgstr "دراسات الحالة"
-
-msgid "Études de cas & ROI"
-msgstr "دراسات حالة والعائد على الاستثمار"
-
-msgid "Événementiel"
-msgstr "فعاليات"
-
+#: apps/blog/admin.py:283 templates/admin/blog/article/generate_ai.html:154
+msgid "Générateur d'articles IA"
+msgstr "مولّد مقالات بالذكاء الاصطناعي"
+
+#: apps/blog/forms.py:13
+msgid "Professionnel & Expert"
+msgstr "احترافي ومتخصص"
+
+#: apps/blog/forms.py:14
+msgid "Dynamique & Engageant"
+msgstr "ديناميكي وجذاب"
+
+#: apps/blog/forms.py:15
+msgid "Pédagogique & Informatif"
+msgstr "تعليمي وإعلامي"
+
+#: apps/blog/forms.py:16
+msgid "Technique & Spécialisé 3D/VR"
+msgstr "تقني ومتخصص في ثلاثي الأبعاد/الواقع الافتراضي"
+
+#: apps/blog/forms.py:17
+msgid "Persuasif & Commercial"
+msgstr "إقناعي وتجاري"
+
+#: apps/blog/forms.py:18
+msgid "Storytelling & Inspirant"
+msgstr "سردي وملهم"
+
+#: apps/blog/forms.py:22
+msgid "Court (~400 à 600 mots)"
+msgstr "قصير (من 400 إلى 600 كلمة تقريبًا)"
+
+#: apps/blog/forms.py:23
+msgid "Standard (~600 à 800 mots)"
+msgstr "قياسي (من 600 إلى 800 كلمة تقريبًا)"
+
+#: apps/blog/forms.py:24
+msgid "Approfondi (~800 à 1200 mots)"
+msgstr "معمّق (من 800 إلى 1200 كلمة تقريبًا)"
+
+#: apps/blog/forms.py:28
+msgid "Français"
+msgstr "الفرنسية"
+
+#: apps/blog/forms.py:29
+msgid "English"
+msgstr "الإنجليزية"
+
+#: apps/blog/forms.py:30
 msgid "العربية"
 msgstr "العربية"
 
+#: apps/blog/forms.py:34
+msgid "Sujet principal / Mots-clés"
+msgstr "الموضوع الرئيسي / الكلمات المفتاحية"
+
+#: apps/blog/forms.py:38
+msgid ""
+"Ex: Les avantages de la modélisation 3D et des rendus photoréalistes pour "
+"l'architecture et l'immobilier haut de gamme..."
+msgstr ""
+"مثال: مزايا النمذجة ثلاثية الأبعاد والتصورات الواقعية للهندسة المعمارية "
+"والعقارات الفاخرة..."
+
+#: apps/blog/forms.py:41
+msgid ""
+"Indiquez le sujet principal, les axes clés ou les mots-clés que l'article "
+"doit aborder."
+msgstr ""
+"حدّدوا الموضوع الرئيسي أو المحاور الأساسية أو الكلمات المفتاحية التي يجب أن "
+"يتناولها المقال."
+
+#: apps/blog/forms.py:47 apps/blog/models.py:16 apps/blog/models.py:56
+msgid "Catégorie"
+msgstr "الفئة"
+
+#: apps/blog/forms.py:48
 msgid "— Aucune catégorie (Général) —"
 msgstr "— بدون تصنيف (عام) —"
 
-msgid "✨ L'article IA <strong>« %(title)s »</strong> a été généré avec succès en mode <strong>Brouillon</strong>. Vous pouvez maintenant le relire et l'éditer."
-msgstr "✨ تم توليد مقال الذكاء الاصطناعي <strong>« %(title)s »</strong> بنجاح في وضع <strong>المسودة</strong>. يمكنكم الآن مراجعته وتعديله."
+#: apps/blog/forms.py:53
+msgid "Ton de rédaction"
+msgstr "أسلوب الكتابة"
+
+#: apps/blog/forms.py:60
+msgid "Longueur cible"
+msgstr "الطول المستهدف"
+
+#: apps/blog/forms.py:67
+msgid "Langue de l'article"
+msgstr "لغة المقال"
+
+#: apps/blog/forms.py:74
+msgid "Nom de l'auteur"
+msgstr "اسم الكاتب"
+
+#: apps/blog/models.py:11 apps/blog/models.py:27 apps/core/models.py:189
+#: apps/portfolio/models.py:11
+msgid "Nom"
+msgstr "اللقب"
+
+#: apps/blog/models.py:12 apps/blog/models.py:28 apps/blog/models.py:53
+#: apps/core/models.py:400 apps/portfolio/models.py:12
+#: apps/portfolio/models.py:28 apps/portfolio/models.py:111
+#: apps/sectors/models.py:31 apps/services/models.py:12
+msgid "Slug"
+msgstr "Slug"
+
+#: apps/blog/models.py:13 apps/core/models.py:209 apps/core/models.py:228
+#: apps/core/models.py:293 apps/core/models.py:488 apps/core/models.py:532
+#: apps/portfolio/models.py:34
+msgid "Description"
+msgstr "الوصف"
+
+#: apps/blog/models.py:17 templates/blog/article_list.html:12
+msgid "Catégories"
+msgstr "الفئات"
+
+#: apps/blog/models.py:29
+msgid "Fonction"
+msgstr "الوظيفة"
+
+#: apps/blog/models.py:30 apps/core/models.py:191
+msgid "Biographie"
+msgstr "السيرة الذاتية"
+
+#: apps/blog/models.py:31 apps/core/admin.py:74 apps/core/models.py:193
+msgid "Photo"
+msgstr "صورة"
+
+#: apps/blog/models.py:32
+msgid "Profil public (LinkedIn, site…)"
+msgstr "الملف العام (لينكدإن، موقع…)"
+
+#: apps/blog/models.py:33 apps/core/models.py:321 apps/core/models.py:348
+#: apps/core/models.py:424 apps/services/models.py:34
+msgid "Actif"
+msgstr "نشط"
+
+#: apps/blog/models.py:36 apps/blog/models.py:58
+msgid "Auteur"
+msgstr "الكاتب"
+
+#: apps/blog/models.py:37
+msgid "Auteurs"
+msgstr "الكتّاب"
+
+#: apps/blog/models.py:52 apps/core/models.py:208 apps/core/models.py:227
+#: apps/core/models.py:292 apps/core/models.py:318 apps/core/models.py:334
+#: apps/core/models.py:399 apps/portfolio/models.py:27
+#: apps/portfolio/models.py:110 apps/services/models.py:11
+msgid "Titre"
+msgstr "عنوان"
+
+#: apps/blog/models.py:61
+msgid "Fiche auteur"
+msgstr "بطاقة الكاتب"
+
+#: apps/blog/models.py:62
+msgid ""
+"Optionnel : remplace le champ texte « Auteur » et affiche la biographie."
+msgstr "اختياري: يعوض حقل «الكاتب» ويعرض السيرة."
+
+#: apps/blog/models.py:66
+msgid "Services liés"
+msgstr "الخدمات المرتبطة"
+
+#: apps/blog/models.py:67
+msgid "Affichés en fin d'article (maillage interne vers les pages services)."
+msgstr "تُعرض في نهاية المقال (روابط داخلية نحو صفحات الخدمات)."
+
+#: apps/blog/models.py:70
+msgid "Extrait"
+msgstr "مقتطف"
+
+#: apps/blog/models.py:71
+msgid "Résumé de l'article (max 500 caractères)"
+msgstr "ملخص المقال (500 حرف كحد أقصى)"
+
+#: apps/blog/models.py:75 apps/core/models.py:404 apps/portfolio/models.py:39
+#: apps/portfolio/models.py:125 apps/sectors/models.py:60
+#: apps/services/models.py:23
+msgid "Image principale"
+msgstr "الصورة الرئيسية"
+
+#: apps/blog/models.py:77
+msgid "Date de publication"
+msgstr "تاريخ النشر"
+
+#: apps/blog/models.py:82
+msgid "Généré par IA"
+msgstr "تم التوليد بالذكاء الاصطناعي"
+
+#: apps/blog/models.py:84
+msgid "Temps de lecture (min)"
+msgstr "وقت القراءة (دقيقة)"
+
+#: apps/blog/models.py:85
+msgid "Calculé automatiquement à l'enregistrement (≈ 200 mots/min)."
+msgstr "يُحسب تلقائياً عند الحفظ (≈ 200 كلمة/دقيقة)."
+
+#: apps/blog/models.py:87
+msgid "Nombre de mots"
+msgstr "عدد الكلمات"
+
+#: apps/blog/models.py:88 apps/core/models.py:448 apps/portfolio/models.py:63
+#: apps/portfolio/models.py:128 apps/sectors/models.py:65
+#: apps/services/models.py:35
+msgid "Créé le"
+msgstr "أنشئ في"
+
+#: apps/blog/models.py:89 apps/core/models.py:449 apps/portfolio/models.py:64
+#: apps/portfolio/models.py:129 apps/sectors/models.py:66
+#: apps/services/models.py:36
+msgid "Modifié le"
+msgstr "عُدل في"
+
+#: apps/blog/models.py:92
+msgid "Article"
+msgstr "مقال"
+
+#: apps/blog/models.py:93 templates/admin/blog/article/generate_ai.html:153
+msgid "Articles"
+msgstr "مقالات"
+
+#: apps/blog/urls.py:12 apps/blog/urls.py:13
+msgid "blog/"
+msgstr "blog/"
+
+#: apps/contact/admin.py:21
+msgid "Expéditeur"
+msgstr "المُرسل"
+
+#: apps/contact/admin.py:24 apps/contact/models.py:28
+#: templates/contact/contact.html:133
+msgid "Message"
+msgstr "الرسالة"
+
+#: apps/contact/admin.py:27
+msgid "Origine du lead"
+msgstr "مصدر الطلب"
+
+#: apps/contact/admin.py:38
+msgid "Canal"
+msgstr "القناة"
+
+#: apps/contact/forms.py:44 templates/contact/contact.html:99
+msgid "Votre nom complet"
+msgstr "اسمك الكامل"
+
+#: apps/contact/forms.py:49 templates/contact/contact.html:104
+msgid "votre@email.com"
+msgstr "بريدك@مثال.com"
+
+#: apps/contact/forms.py:54 templates/contact/contact.html:112
+msgid "Votre numéro de téléphone"
+msgstr "رقم هاتفك"
+
+#: apps/contact/forms.py:59 templates/contact/contact.html:128
+msgid "Sujet de votre message"
+msgstr "موضوع رسالتك"
+
+#: apps/contact/forms.py:68 templates/contact/contact.html:134
+msgid "Décrivez votre projet..."
+msgstr "صف مشروعك..."
+
+#: apps/contact/forms.py:91
+msgid "Spam detected."
+msgstr "تم اكتشاف رسائل غير مرغوب فيها."
+
+#: apps/contact/forms.py:102
+msgid "Formulaire soumis trop rapidement. Veuillez patienter un instant."
+msgstr "تم إرسال النموذج بسرعة كبيرة. يرجى الانتظار لحظة."
+
+#: apps/contact/models.py:12 apps/sectors/models.py:16
+msgid "Immobilier"
+msgstr "عقارات"
+
+#: apps/contact/models.py:13 apps/sectors/models.py:17
+msgid "Retail / Commerce"
+msgstr "تجارة التجزئة"
+
+#: apps/contact/models.py:14 apps/sectors/models.py:18
+msgid "Architecture"
+msgstr "هندسة معمارية"
+
+#: apps/contact/models.py:15 apps/sectors/models.py:19
+msgid "Tourisme"
+msgstr "سياحة"
+
+#: apps/contact/models.py:16 apps/sectors/models.py:20
+msgid "Événementiel"
+msgstr "فعاليات"
+
+#: apps/contact/models.py:17 apps/sectors/models.py:21
+msgid "Autre"
+msgstr "أخرى"
+
+#: apps/contact/models.py:20 templates/contact/contact.html:98
+msgid "Nom complet"
+msgstr "الاسم الكامل"
+
+#: apps/contact/models.py:21 templates/contact/contact.html:49
+#: templates/contact/contact.html:103 templates/core/legal_notices.html:21
+#: templates/core/promotion_detail.html:433
+msgid "Email"
+msgstr "البريد الإلكتروني"
+
+#: apps/contact/models.py:22 apps/core/models.py:47
+#: templates/contact/contact.html:37 templates/contact/contact.html:111
+#: templates/core/legal_notices.html:20
+#: templates/core/promotion_detail.html:419
+msgid "Téléphone"
+msgstr "الهاتف"
+
+#: apps/contact/models.py:23 templates/contact/contact.html:127
+msgid "Sujet"
+msgstr "الموضوع"
+
+#: apps/contact/models.py:25
+msgid "Secteur d'activité"
+msgstr "قطاع النشاط"
+
+#: apps/contact/models.py:29
+msgid "Envoyé le"
+msgstr "أُرسل في"
+
+#: apps/contact/models.py:30
+msgid "Lu"
+msgstr "مقروء"
+
+#: apps/contact/models.py:35
+msgid "Service demandé"
+msgstr "الخدمة المطلوبة"
+
+#: apps/contact/models.py:36
+msgid "Page secteur d'origine"
+msgstr "صفحة القطاع المصدر"
+
+#: apps/contact/models.py:37
+msgid "Langue"
+msgstr "اللغة"
+
+#: apps/contact/models.py:38
+msgid "Page d'origine (CTA)"
+msgstr "الصفحة المصدر (زر الدعوة)"
+
+#: apps/contact/models.py:39
+msgid "Page d'entrée de la visite"
+msgstr "صفحة دخول الزيارة"
+
+#: apps/contact/models.py:40
+msgid "Référent externe"
+msgstr "المُحيل الخارجي"
+
+#: apps/contact/models.py:61
+msgid "Direct / inconnu"
+msgstr "مباشر / غير معروف"
+
+#: apps/contact/models.py:64
+msgid "Recherche organique"
+msgstr "بحث طبيعي"
+
+#: apps/contact/models.py:67 apps/core/admin.py:35
+#: templates/core/promotion_detail.html:290
+msgid "Réseaux sociaux"
+msgstr "شبكات التواصل الاجتماعي"
+
+#: apps/contact/models.py:68
+msgid "Site référent"
+msgstr "موقع مُحيل"
+
+#: apps/contact/models.py:71
+msgid "Message de contact"
+msgstr "رسالة اتصال"
+
+#: apps/contact/models.py:72
+msgid "Messages de contact"
+msgstr "رسائل الاتصال"
+
+#: apps/contact/urls.py:12
+msgid "contact/"
+msgstr "contact/"
+
+#: apps/contact/urls.py:13
+msgid "contact/merci/"
+msgstr "contact/merci/"
+
+#: apps/contact/views.py:71
+msgid ""
+"Vous avez envoyé trop de messages. Veuillez réessayer dans quelques minutes."
+msgstr ""
+"لقد أرسلت عدداً كبيراً من الرسائل. يرجى المحاولة مجدداً بعد بضع دقائق."
+
+#: apps/core/admin.py:20
+msgid "Identité du site"
+msgstr "هوية الموقع"
+
+#: apps/core/admin.py:23 templates/partials/footer.html:71
+msgid "Coordonnées"
+msgstr "معلومات الاتصال"
+
+#: apps/core/admin.py:26
+msgid "Hero page d’accueil"
+msgstr "بانر الصفحة الرئيسية"
+
+#: apps/core/admin.py:32
+msgid "Images principales"
+msgstr "الصور الرئيسية"
+
+#: apps/core/admin.py:40
+msgid "Google / Analytics / SEO"
+msgstr "Google / Analytics / SEO"
+
+#: apps/core/admin.py:44
+msgid "Pied de page"
+msgstr "تذييل الصفحة"
+
+#: apps/core/admin.py:163
+msgid "Identité de l'offre"
+msgstr "هوية العرض"
+
+#: apps/core/admin.py:166
+msgid "Section Accroche / Hero"
+msgstr "قسم العبارة الترويجية / البطل"
+
+#: apps/core/admin.py:169
+msgid "Section Problème"
+msgstr "قسم المشكلة"
+
+#: apps/core/admin.py:172
+msgid "Section Solution"
+msgstr "قسم الحل"
+
+#: apps/core/admin.py:175
+msgid "Section Appel à l'action (CTA)"
+msgstr "قسم الدعوة إلى الإجراء (CTA)"
+
+#: apps/core/admin.py:178
+msgid "Services inclus dans le pack"
+msgstr "الخدمات المشمولة في الباقة"
+
+#: apps/core/admin.py:182
+msgid "Paramètres du Pack"
+msgstr "إعدادات الباقة"
+
+#: apps/core/models.py:32
+msgid "Nom du site"
+msgstr "اسم الموقع"
+
+#: apps/core/models.py:35
+msgid "Slogan"
+msgstr "شعار"
+
+#: apps/core/models.py:38
+msgid "Logo"
+msgstr "شعار"
+
+#: apps/core/models.py:41
+msgid "Favicon"
+msgstr "Favicon"
+
+#: apps/core/models.py:44
+msgid "Email de contact"
+msgstr "بريد الاتصال"
+
+#: apps/core/models.py:50 templates/contact/contact.html:25
+#: templates/core/promotion_detail.html:412
+msgid "Adresse"
+msgstr "العنوان"
+
+#: apps/core/models.py:53
+msgid "Google Analytics ID"
+msgstr "معرف Google Analytics"
+
+#: apps/core/models.py:54
+msgid "Ex: G-XXXXXXXXXX. Chargé uniquement après consentement cookies."
+msgstr ""
+"مثال: G-XXXXXXXXXX. يتم تحميله فقط بعد الموافقة على ملفات تعريف الارتباط."
+
+#: apps/core/models.py:57
+msgid "Google Search Console"
+msgstr "Google Search Console"
+
+#: apps/core/models.py:58
+msgid "Code de vérification Google Search Console (contenu de la balise meta)"
+msgstr "رمز التحقق من Google Search Console (محتوى علامة meta)"
+
+#: apps/core/models.py:61
+msgid "URL Google Maps (embed)"
+msgstr "رابط خرائط جوجل (مضمن)"
+
+#: apps/core/models.py:62
+msgid "URL iframe Google Maps pour la page contact"
+msgstr "رابط iframe خرائط جوجل لصفحة الاتصال"
+
+#: apps/core/models.py:65
+msgid "Image hero accueil"
+msgstr "صورة البانر الرئيسي"
+
+#: apps/core/models.py:66
+msgid "Image de fond du hero de la page d'accueil"
+msgstr "صورة خلفية قسم البطل في الصفحة الرئيسية"
+
+#: apps/core/models.py:69
+msgid "Vidéo / 3D hero (toutes les pages)"
+msgstr "فيديو / ثلاثي الأبعاد للبطل (جميع الصفحات)"
+
+#: apps/core/models.py:71
+msgid ""
+"Vidéo de fond (MP4, WebM) ou fichier 3D affichée derrière les titres de "
+"toutes les pages. Recommandé : MP4, max 15 Mo, 1920x1080."
+msgstr ""
+"فيديو خلفية (MP4، WebM) أو ملف ثلاثي الأبعاد يُعرض خلف عناوين جميع الصفحات. "
+"موصى به: MP4، 15 ميغابايت كحد أقصى، 1920x1080."
+
+#: apps/core/models.py:74
+msgid "Image poster vidéo hero"
+msgstr "صورة ملصق فيديو البطل"
+
+#: apps/core/models.py:76
+msgid ""
+"Image affichée pendant le chargement de la vidéo hero (1920x600 recommandé)"
+msgstr "الصورة المعروضة أثناء تحميل فيديو البطل (1920x600 موصى به)"
+
+#: apps/core/models.py:79
+msgid "Titre hero accueil"
+msgstr "عنوان البطل في الصفحة الرئيسية"
+
+#: apps/core/models.py:80
+msgid "Titre principal affiché sur le hero de la page d'accueil"
+msgstr "العنوان الرئيسي المعروض على قسم البطل في الصفحة الرئيسية"
+
+#: apps/core/models.py:83
+msgid "Sous-titre hero accueil"
+msgstr "العنوان الفرعي لقسم البطل في الصفحة الرئيسية"
+
+#: apps/core/models.py:84
+msgid "Texte affiché sous le titre du hero"
+msgstr "النص المعروض أسفل عنوان البطل"
+
+#: apps/core/models.py:87
+msgid "Bouton hero 1 — libellé"
+msgstr "زر البطل 1 — النص"
+
+#: apps/core/models.py:90
+msgid "Bouton hero 1 — lien"
+msgstr "زر البطل 1 — الرابط"
+
+#: apps/core/models.py:92
+msgid "URL ou ancre (ex: #services, /contact/)"
+msgstr "رابط أو مرساة (مثال: #services, /contact/)"
+
+#: apps/core/models.py:95
+msgid "Bouton hero 2 — libellé"
+msgstr "زر البطل 2 — النص"
+
+#: apps/core/models.py:98
+msgid "Bouton hero 2 — lien"
+msgstr "زر البطل 2 — الرابط"
+
+#: apps/core/models.py:100
+msgid "URL ou ancre (ex: /contact/)"
+msgstr "رابط أو مرساة (مثال: /contact/)"
+
+#: apps/core/models.py:103
+msgid "Image page À propos"
+msgstr "صورة صفحة من نحن"
+
+#: apps/core/models.py:106
+msgid "Image OG par défaut"
+msgstr "صورة OG الافتراضية"
+
+#: apps/core/models.py:107
+msgid "Image par défaut pour le partage social (1200x630px recommandé)"
+msgstr "صورة افتراضية للمشاركة الاجتماعية (1200x630 بكسل موصى بها)"
+
+#: apps/core/models.py:110
+msgid "Texte du pied de page"
+msgstr "نص التذييل"
+
+#: apps/core/models.py:114
+msgid "Texte copyright"
+msgstr "نص حقوق النشر"
+
+#: apps/core/models.py:119
+msgid "Facebook"
+msgstr "فيسبوك"
+
+#: apps/core/models.py:120
+msgid "Instagram"
+msgstr "إنستغرام"
+
+#: apps/core/models.py:121
+msgid "LinkedIn"
+msgstr "لينكد إن"
+
+#: apps/core/models.py:122
+msgid "YouTube"
+msgstr "يوتيوب"
+
+#: apps/core/models.py:123
+msgid "Twitter / X"
+msgstr "تويتر / X"
+
+#: apps/core/models.py:124
+msgid "TikTok"
+msgstr "تيك توك"
+
+#: apps/core/models.py:125
+msgid "Behance"
+msgstr "Behance"
+
+#: apps/core/models.py:127 templates/core/promotion_detail.html:426
+#: templates/core/promotion_detail.html:427
+msgid "WhatsApp"
+msgstr "واتساب"
+
+#: apps/core/models.py:128
+msgid "Numéro WhatsApp au format international (ex: +33612345678)"
+msgstr "رقم واتساب بالصيغة الدولية (مثال: +33612345678)"
+
+#: apps/core/models.py:133
+msgid "Adresse — rue"
+msgstr "العنوان — الشارع"
+
+#: apps/core/models.py:135
+msgid "Utilisé dans les données structurées (schema.org PostalAddress)."
+msgstr "يُستخدم في البيانات المنظمة (schema.org PostalAddress)."
+
+#: apps/core/models.py:137
+msgid "Code postal"
+msgstr "الرمز البريدي"
+
+#: apps/core/models.py:138
+msgid "Ville"
+msgstr "المدينة"
+
+#: apps/core/models.py:140
+msgid "Région"
+msgstr "الجهة"
+
+#: apps/core/models.py:143
+msgid "Pays (code ISO)"
+msgstr "البلد (رمز ISO)"
+
+#: apps/core/models.py:146
+msgid "Latitude"
+msgstr "خط العرض"
+
+#: apps/core/models.py:147
+msgid ""
+"Coordonnées GPS du bureau (à vérifier avec la fiche Google Business "
+"Profile)."
+msgstr "إحداثيات المكتب (يجب التحقق منها مع بطاقة Google Business Profile)."
+
+#: apps/core/models.py:149
+msgid "Longitude"
+msgstr "خط الطول"
+
+#: apps/core/models.py:151
+msgid "Fiche Google Business Profile"
+msgstr "بطاقة Google Business Profile"
+
+#: apps/core/models.py:155 templates/core/about.html:178
+msgid "Zone d'intervention"
+msgstr "منطقة التدخل"
+
+#: apps/core/models.py:157
+msgid "Villes séparées par des virgules (données structurées areaServed)."
+msgstr "مدن مفصولة بفواصل (البيانات المنظمة areaServed)."
+
+#: apps/core/models.py:161 apps/core/models.py:162
+msgid "Paramètres du site"
+msgstr "إعدادات الموقع"
+
+#: apps/core/models.py:190
+msgid "Rôle"
+msgstr "الدور"
+
+#: apps/core/models.py:195 apps/core/models.py:214 apps/core/models.py:240
+#: apps/core/models.py:295 apps/core/models.py:320 apps/core/models.py:347
+#: apps/core/models.py:447 apps/core/models.py:494 apps/core/models.py:514
+#: apps/core/models.py:533 apps/portfolio/models.py:14
+#: apps/portfolio/models.py:97 apps/sectors/models.py:36
+#: apps/sectors/models.py:125 apps/services/models.py:33
+#: apps/services/models.py:111
+msgid "Ordre"
+msgstr "الترتيب"
+
+#: apps/core/models.py:198
+msgid "Membre de l'équipe"
+msgstr "عضو الفريق"
+
+#: apps/core/models.py:199
+msgid "Membres de l'équipe"
+msgstr "أعضاء الفريق"
+
+#: apps/core/models.py:211 apps/core/models.py:229 apps/core/models.py:294
+#: apps/core/models.py:489
+msgid "Icône CSS"
+msgstr "أيقونة CSS"
+
+#: apps/core/models.py:212
+msgid "Classe d'icône (ex: fas fa-lightbulb) ou emoji"
+msgstr "فئة الأيقونة (مثال: fas fa-lightbulb) أو رمز تعبيري"
+
+#: apps/core/models.py:217
+msgid "Valeur"
+msgstr "قيمة"
+
+#: apps/core/models.py:218
+msgid "Valeurs"
+msgstr "القيم"
+
+#: apps/core/models.py:231
+msgid "Chiffre clé"
+msgstr "رقم رئيسي"
+
+#: apps/core/models.py:232
+msgid "Ex: 150+, 98%, 10 ans"
+msgstr "مثال: +150، 98%، 10 سنوات"
+
+#: apps/core/models.py:235
+msgid "Label du chiffre"
+msgstr "علامة الرقم"
+
+#: apps/core/models.py:238
+msgid "Image de fond"
+msgstr "صورة الخلفية"
+
+#: apps/core/models.py:243
+msgid "Point fort"
+msgstr "نقطة قوة"
+
+#: apps/core/models.py:244
+msgid "Points forts"
+msgstr "نقاط القوة"
+
+#: apps/core/models.py:298
+msgid "Étape du processus"
+msgstr "خطوة العملية"
+
+#: apps/core/models.py:299
+msgid "Étapes du processus"
+msgstr "خطوات العملية"
+
+#: apps/core/models.py:319 apps/core/models.py:340 apps/portfolio/models.py:94
+#: apps/services/models.py:109
+msgid "Image"
+msgstr "صورة"
+
+#: apps/core/models.py:324
+msgid "Diapositive Hero"
+msgstr "شريحة البانر الرئيسي"
+
+#: apps/core/models.py:325
+msgid "Diapositives Hero"
+msgstr "شرائح البانر الرئيسي"
+
+#: apps/core/models.py:336 apps/portfolio/models.py:121
+#: templates/core/home.html:259
+msgid "Importance du service"
+msgstr "أهمية الخدمة"
+
+#: apps/core/models.py:337
+msgid "Ex: Les acheteurs veulent se projeter avant d'investir."
+msgstr "مثال: يرغب المشترون في تصوّر المشروع قبل الاستثمار."
+
+#: apps/core/models.py:341
+msgid "Image affichée sur la carte. Stockée dans le dossier media/services/"
+msgstr "الصورة المعروضة على البطاقة. مخزّنة في مجلد media/services/"
+
+#: apps/core/models.py:344 apps/portfolio/models.py:13
+#: apps/sectors/models.py:34 apps/services/models.py:19
+msgid "Icône"
+msgstr "أيقونة"
+
+#: apps/core/models.py:345
+msgid "Classe d'icône CSS (ex: fas fa-store)"
+msgstr "فئة أيقونة CSS (مثال: fas fa-store)"
+
+#: apps/core/models.py:351
+msgid "Succès stratégique"
+msgstr "نجاح استراتيجي"
+
+#: apps/core/models.py:352
+msgid "Succès stratégiques"
+msgstr "نجاحات استراتيجية"
+
+#: apps/core/models.py:401
+msgid "Texte du Badge"
+msgstr "نص الشارة"
+
+#: apps/core/models.py:402
+msgid "Grande phrase d’accroche"
+msgstr "العبارة الرئيسية الجاذبة"
+
+#: apps/core/models.py:403
+msgid "Sous-titre / Explication courte"
+msgstr "العنوان الفرعي / شرح مختصر"
+
+#: apps/core/models.py:406 apps/services/models.py:14
+msgid "Description courte"
+msgstr "وصف مختصر"
+
+#: apps/core/models.py:407
+msgid "Résumé affiché dans la grille des promotions"
+msgstr "الملخص المعروض في شبكة العروض الترويجية"
+
+#: apps/core/models.py:411
+msgid "Titre Problème"
+msgstr "عنوان المشكلة"
+
+#: apps/core/models.py:412
+msgid "Texte introduction Problème"
+msgstr "نص مقدمة المشكلة"
+
+#: apps/core/models.py:415
+msgid "Titre Solution"
+msgstr "عنوان الحل"
+
+#: apps/core/models.py:416
+msgid "Texte Solution"
+msgstr "نص الحل"
+
+#: apps/core/models.py:417
+msgid "Citation de la Solution"
+msgstr "اقتباس الحل"
+
+#: apps/core/models.py:420
+msgid "Titre CTA"
+msgstr "عنوان الدعوة إلى الإجراء"
+
+#: apps/core/models.py:421
+msgid "Texte CTA"
+msgstr "نص الدعوة إلى الإجراء"
+
+#: apps/core/models.py:422
+msgid "Tarif / Condition de l'offre"
+msgstr "السعر / شروط العرض"
+
+#: apps/core/models.py:426
+msgid "Mise en avant"
+msgstr "تسليط الضوء"
+
+#: apps/core/models.py:427
+msgid ""
+"Cocher pour afficher ce pack en section vedette sur la page d'accueil et "
+"d'autres pages."
+msgstr ""
+"حدّدوا لعرض هذا الباقة في قسم مميز على الصفحة الرئيسية والصفحات الأخرى."
+
+#: apps/core/models.py:430 templates/core/home.html:433
+#: templates/core/promotions_list.html:51
+msgid "Personnalisable"
+msgstr "قابل للتخصيص"
+
+#: apps/core/models.py:431
+msgid ""
+"Si coché, le client peut personnaliser les services inclus. Décocher pour "
+"les offres sur commission où VR Creation décide de la stratégie."
+msgstr ""
+"إذا تم التحديد، يمكن للعميل تخصيص الخدمات المشمولة. أزيلوا التحديد لعروض "
+"العمولة حيث تقرر VR Creation الاستراتيجية."
+
+#: apps/core/models.py:436
+msgid "Services inclus"
+msgstr "الخدمات المشمولة"
+
+#: apps/core/models.py:437
+msgid ""
+"Services inclus dans ce pack. Pour les packs personnalisables, ces services "
+"sont pré-cochés."
+msgstr ""
+"الخدمات المشمولة في هذه الباقة. بالنسبة للباقات القابلة للتخصيص، تكون هذه "
+"الخدمات محددة مسبقًا."
+
+#: apps/core/models.py:440
+msgid "Taux de commission"
+msgstr "نسبة العمولة"
+
+#: apps/core/models.py:441
+msgid ""
+"Ex: 10%, 15%, ou \"Sur négociation\". Affiché uniquement pour les offres sur"
+" commission."
+msgstr "مثال: 10%، 15%، أو \"حسب التفاوض\". يُعرض فقط لعروض العمولة."
+
+#: apps/core/models.py:444
+msgid "Vidéo explicative du pack"
+msgstr "فيديو توضيحي للباقة"
+
+#: apps/core/models.py:445
+msgid ""
+"Vidéo MP4 expliquant le pack (max 50 Mo). Affichée sur la page du pack si "
+"présente."
+msgstr ""
+"فيديو MP4 يشرح الباقة (50 ميغابايت كحد أقصى). يُعرض على صفحة الباقة إن وُجد."
+
+#: apps/core/models.py:452 apps/core/models.py:485 apps/core/models.py:509
+#: apps/core/models.py:529
+msgid "Promotion"
+msgstr "عرض ترويجي"
+
+#: apps/core/models.py:453 templates/core/promotions_list.html:6
+#: templates/partials/footer.html:49 templates/partials/header.html:21
+#: templates/partials/header.html:91
+msgid "Promotions"
+msgstr "العروض الترويجية"
+
+#: apps/core/models.py:487
+msgid "Titre de la prestation"
+msgstr "عنوان الخدمة"
+
+#: apps/core/models.py:491
+msgid "Image / Illustration"
+msgstr "صورة / رسم توضيحي"
+
+#: apps/core/models.py:492
+msgid ""
+"Image optionnelle affichée sur la carte de cette prestation (400x300px "
+"recommandé)"
+msgstr "صورة اختيارية تُعرض على بطاقة هذه الخدمة (400x300 بكسل موصى به)"
+
+#: apps/core/models.py:497
+msgid "Prestation incluse"
+msgstr "خدمة مشمولة"
+
+#: apps/core/models.py:498
+msgid "Prestations incluses"
+msgstr "الخدمات المشمولة"
+
+#: apps/core/models.py:511
+msgid "Fonctionnalité / Critère"
+msgstr "الميزة / المعيار"
+
+#: apps/core/models.py:512 templates/core/promotion_detail.html:335
+msgid "Sans VR Creation"
+msgstr "بدون VR Creation"
+
+#: apps/core/models.py:513 templates/core/promotion_detail.html:336
+msgid "Avec VR Creation"
+msgstr "مع VR Creation"
+
+#: apps/core/models.py:517
+msgid "Point de comparaison"
+msgstr "نقطة مقارنة"
+
+#: apps/core/models.py:518
+msgid "Points de comparaison"
+msgstr "نقاط المقارنة"
+
+#: apps/core/models.py:531
+msgid "Titre de l’étape"
+msgstr "عنوان المرحلة"
+
+#: apps/core/models.py:536
+msgid "Étape de l’offre"
+msgstr "مرحلة العرض"
+
+#: apps/core/models.py:537
+msgid "Étapes de l’offre"
+msgstr "مراحل العرض"
+
+#: apps/core/urls.py:13
+msgid "a-propos/"
+msgstr "a-propos/"
+
+#: apps/core/urls.py:14
+msgid "mentions-legales/"
+msgstr "mentions-legales/"
+
+#: apps/core/urls.py:15
+msgid "confidentialite/"
+msgstr "confidentialite/"
+
+#: apps/core/urls.py:16
+msgid "cookies/"
+msgstr "cookies/"
+
+#: apps/core/urls.py:17
+msgid "plan-du-site/"
+msgstr "plan-du-site/"
+
+#: apps/core/urls.py:18 apps/core/urls.py:19
+msgid "promotions/"
+msgstr "promotions/"
+
+#: apps/portfolio/admin.py:44 apps/portfolio/models.py:132
+msgid "Étude de cas"
+msgstr "دراسة حالة"
+
+#: apps/portfolio/admin.py:47 apps/portfolio/models.py:41
+msgid "Visite virtuelle"
+msgstr "جولة افتراضية"
+
+#: apps/portfolio/models.py:17 apps/portfolio/models.py:31
+#: apps/portfolio/models.py:114 templates/contact/contact.html:116
+#: templates/portfolio/project_detail.html:155
+msgid "Secteur"
+msgstr "القطاع"
+
+#: apps/portfolio/models.py:18 templates/partials/footer.html:48
+#: templates/sectors/sector_list.html:8
+msgid "Secteurs"
+msgstr "القطاعات"
+
+#: apps/portfolio/models.py:33 templates/portfolio/project_detail.html:143
+msgid "Client"
+msgstr "العميل"
+
+#: apps/portfolio/models.py:35
+msgid "Défi / Problématique"
+msgstr "التحدي / الإشكالية"
+
+#: apps/portfolio/models.py:36
+msgid "Solution apportée"
+msgstr "الحل المقدم"
+
+#: apps/portfolio/models.py:37
+msgid "Résultat obtenu"
+msgstr "النتيجة المحققة"
+
+#: apps/portfolio/models.py:43
+msgid "URL visite virtuelle"
+msgstr "رابط الجولة الافتراضية"
+
+#: apps/portfolio/models.py:44
+msgid "URL iframe de la visite virtuelle 360° (Pannellum, Matterport, etc.)"
+msgstr "رابط iframe للجولة الافتراضية 360°"
+
+#: apps/portfolio/models.py:46 templates/portfolio/project_detail.html:203
+msgid "Date de réalisation"
+msgstr "تاريخ الإنجاز"
+
+#: apps/portfolio/models.py:48
+msgid "Localisation (ville)"
+msgstr "الموقع (المدينة)"
+
+#: apps/portfolio/models.py:49
+msgid "Ex. : Tanger. Laisser vide si non communicable."
+msgstr "مثال: طنجة. اتركه فارغاً إذا كان سرياً."
+
+#: apps/portfolio/models.py:52 templates/portfolio/project_detail.html:179
+msgid "Services réalisés"
+msgstr "الخدمات المنجزة"
+
+#: apps/portfolio/models.py:54
+msgid "Outils / logiciels"
+msgstr "الأدوات / البرامج"
+
+#: apps/portfolio/models.py:55
+msgid "Séparés par des virgules. Ex. : 3ds Max, Corona, Unreal Engine"
+msgstr "مفصولة بفواصل. مثال: 3ds Max, Corona, Unreal Engine"
+
+#: apps/portfolio/models.py:57
+msgid "Résultats vérifiés"
+msgstr "نتائج موثقة"
+
+#: apps/portfolio/models.py:58
+msgid ""
+"Cocher uniquement si les résultats chiffrés du champ « Résultat » sont "
+"documentés (source client, rapport…). Usage interne : sert au contrôle "
+"éditorial."
+msgstr ""
+"حدّد فقط إذا كانت الأرقام في حقل «النتيجة» موثقة (مصدر العميل، تقرير…). "
+"استعمال داخلي للمراقبة التحريرية."
+
+#: apps/portfolio/models.py:61
+msgid "Source des résultats (interne)"
+msgstr "مصدر النتائج (داخلي)"
+
+#: apps/portfolio/models.py:62
+msgid "Mis en avant"
+msgstr "مميز"
+
+#: apps/portfolio/models.py:67 apps/portfolio/models.py:92
+msgid "Projet"
+msgstr "مشروع"
+
+#: apps/portfolio/models.py:68
+msgid "Projets"
+msgstr "مشاريع"
+
+#: apps/portfolio/models.py:95 apps/services/models.py:110
+msgid "Texte alternatif"
+msgstr "نص بديل"
+
+#: apps/portfolio/models.py:96
+msgid "Image 360°"
+msgstr "صورة 360°"
+
+#: apps/portfolio/models.py:100
+msgid "Image du projet"
+msgstr "صورة المشروع"
+
+#: apps/portfolio/models.py:101
+msgid "Images du projet"
+msgstr "صور المشروع"
+
+#: apps/portfolio/models.py:118
+msgid "Projet lié"
+msgstr "مشروع مرتبط"
+
+#: apps/portfolio/models.py:120
+msgid "Problème / Contexte"
+msgstr "المشكلة / السياق"
+
+#: apps/portfolio/models.py:122 templates/portfolio/casestudy_detail.html:60
+msgid "Résultat"
+msgstr "النتيجة"
+
+#: apps/portfolio/models.py:123
+msgid "Efficacité / Impact"
+msgstr "الكفاءة / التأثير"
+
+#: apps/portfolio/models.py:127
+msgid "Date"
+msgstr "التاريخ"
+
+#: apps/portfolio/models.py:133 templates/partials/footer.html:45
+#: templates/partials/header.html:18 templates/partials/header.html:88
+#: templates/portfolio/casestudy_list.html:6
+msgid "Études de cas"
+msgstr "دراسات الحالة"
+
+#: apps/portfolio/urls.py:12 apps/portfolio/urls.py:13
+msgid "realisations/"
+msgstr "realisations/"
+
+#: apps/portfolio/urls.py:14 apps/portfolio/urls.py:15
+msgid "etudes-de-cas/"
+msgstr "etudes-de-cas/"
+
+#: apps/portfolio/urls.py:16
+msgid "visites-virtuelles/"
+msgstr "visites-virtuelles/"
+
+#: apps/sectors/admin.py:26 apps/services/admin.py:34
+msgid "Optimisation SEO"
+msgstr "تحسين محركات البحث (SEO)"
+
+#: apps/sectors/models.py:30
+msgid "Titre (H1)"
+msgstr "العنوان (H1)"
+
+#: apps/sectors/models.py:33
+msgid "Seules les pages publiées sont visibles et présentes dans le sitemap."
+msgstr "الصفحات المنشورة فقط تظهر وتُدرج في خريطة الموقع."
+
+#: apps/sectors/models.py:35
+msgid "Classe Font Awesome, ex : fas fa-hotel"
+msgstr "فئة Font Awesome، مثال: fas fa-hotel"
+
+#: apps/sectors/models.py:39
+msgid "Proposition de valeur"
+msgstr "القيمة المقترحة"
+
+#: apps/sectors/models.py:40
+msgid "Paragraphe d'introduction spécifique au secteur."
+msgstr "فقرة تمهيدية خاصة بالقطاع."
+
+#: apps/sectors/models.py:43
+msgid "Problèmes rencontrés par les clients"
+msgstr "المشاكل التي يواجهها العملاء"
+
+#: apps/sectors/models.py:44 apps/sectors/models.py:46
+#: apps/sectors/models.py:47
+msgid "Un élément par ligne."
+msgstr "عنصر واحد في كل سطر."
+
+#: apps/sectors/models.py:46
+msgid "Bénéfices commerciaux"
+msgstr "الفوائد التجارية"
+
+#: apps/sectors/models.py:47 templates/sectors/sector_detail.html:68
+msgid "Livrables disponibles"
+msgstr "المخرجات المتاحة"
+
+#: apps/sectors/models.py:48
+msgid "Contenu complémentaire (HTML)"
+msgstr "محتوى إضافي (HTML)"
+
+#: apps/sectors/models.py:51
+msgid "Services adaptés"
+msgstr "الخدمات المناسبة"
+
+#: apps/sectors/models.py:53
+msgid "Réalisations liées"
+msgstr "المشاريع المرتبطة"
+
+#: apps/sectors/models.py:54
+msgid "Uniquement des réalisations réelles et pertinentes."
+msgstr "فقط المشاريع الحقيقية وذات الصلة."
+
+#: apps/sectors/models.py:56
+msgid "Secteur du portfolio"
+msgstr "قطاع المعرض"
+
+#: apps/sectors/models.py:57
+msgid "Ajoute automatiquement les réalisations de ce secteur."
+msgstr "يضيف تلقائياً مشاريع هذا القطاع."
+
+#: apps/sectors/models.py:58
+msgid "Secteur pré-rempli dans le formulaire"
+msgstr "القطاع المعبأ مسبقاً في الاستمارة"
+
+#: apps/sectors/models.py:62 apps/seo/models.py:16 apps/seo/models.py:48
+#: apps/services/models.py:26
+msgid "Titre SEO"
+msgstr "عنوان SEO"
+
+#: apps/sectors/models.py:63 apps/seo/models.py:17 apps/seo/models.py:49
+#: apps/services/models.py:30
+msgid "Description SEO"
+msgstr "وصف SEO"
+
+#: apps/sectors/models.py:69
+msgid "Page secteur"
+msgstr "صفحة قطاع"
+
+#: apps/sectors/models.py:70
+msgid "Pages secteurs"
+msgstr "صفحات القطاعات"
+
+#: apps/sectors/models.py:122
+msgid "Page"
+msgstr "الصفحة"
+
+#: apps/sectors/models.py:123
+msgid "Question"
+msgstr "السؤال"
+
+#: apps/sectors/models.py:124
+msgid "Réponse"
+msgstr "الجواب"
+
+#: apps/sectors/models.py:128
+msgid "Question fréquente"
+msgstr "سؤال شائع"
+
+#: apps/sectors/models.py:129 templates/core/about.html:202
+#: templates/sectors/sector_detail.html:95
+msgid "Questions fréquentes"
+msgstr "الأسئلة الشائعة"
+
+#: apps/sectors/urls.py:9 apps/sectors/urls.py:10
+msgid "secteurs/"
+msgstr "secteurs/"
+
+#: apps/seo/admin.py:21
+msgid "Métadonnées"
+msgstr "البيانات الوصفية"
+
+#: apps/seo/admin.py:26 apps/seo/models.py:28
+msgid "Mots-clés"
+msgstr "الكلمات المفتاحية"
+
+#: apps/seo/models.py:13
+msgid "Identifiant de page"
+msgstr "معرف الصفحة"
+
+#: apps/seo/models.py:14
+msgid ""
+"Identifiant unique : home, about, services, portfolio, contact, blog, etc."
+msgstr "معرف فريد: home, about, services, portfolio, contact, blog, إلخ."
+
+#: apps/seo/models.py:19 apps/seo/models.py:51
+msgid "Image Open Graph"
+msgstr "صورة Open Graph"
+
+#: apps/seo/models.py:20
+msgid "Image 1200x630px recommandée"
+msgstr "صورة 1200x630 بكسل موصى بها"
+
+#: apps/seo/models.py:22 apps/seo/models.py:53
+msgid "URL canonique"
+msgstr "الرابط الأساسي"
+
+#: apps/seo/models.py:24 apps/seo/models.py:54
+msgid "Ne pas indexer"
+msgstr "عدم الفهرسة"
+
+#: apps/seo/models.py:25
+msgid "Ajouter noindex à cette page"
+msgstr "إضافة noindex لهذه الصفحة"
+
+#: apps/seo/models.py:29
+msgid ""
+"Mots-clés séparés par des virgules pour cette page (ex: modélisation 3D "
+"Tanger, visite virtuelle Maroc)"
+msgstr ""
+"كلمات مفتاحية مفصولة بفواصل لهذه الصفحة (مثال: نمذجة ثلاثية الأبعاد طنجة، "
+"جولة افتراضية المغرب)"
+
+#: apps/seo/models.py:33
+msgid "SEO — Page statique"
+msgstr "SEO — صفحة ثابتة"
+
+#: apps/seo/models.py:34
+msgid "SEO — Pages statiques"
+msgstr "SEO — صفحات ثابتة"
+
+#: apps/seo/models.py:43
+msgid "Type de contenu"
+msgstr "نوع المحتوى"
+
+#: apps/seo/models.py:45
+msgid "ID objet"
+msgstr "معرف الكائن"
+
+#: apps/seo/models.py:57
+msgid "SEO — Métadonnées objet"
+msgstr "SEO — بيانات وصفية للكائن"
+
+#: apps/seo/models.py:58
+msgid "SEO — Métadonnées objets"
+msgstr "SEO — بيانات وصفية للكائنات"
+
+#: apps/seo/templatetags/seo_tags.py:312
+#: templates/admin/blog/article/generate_ai.html:151
+#: templates/core/html_sitemap.html:31 templates/partials/footer.html:41
+#: templates/partials/header.html:14 templates/partials/header.html:84
+#: templates/partials/page_hero.html:26
+msgid "Accueil"
+msgstr "الرئيسية"
+
+#: apps/services/faq.py:9
+msgid "Quels documents sont nécessaires pour démarrer un projet 3D ?"
+msgstr "ما هي الوثائق اللازمة لبدء مشروع ثلاثي الأبعاد؟"
+
+#: apps/services/faq.py:10
+msgid ""
+"Pour modéliser votre projet avec précision, nous avons besoin des plans "
+"architecturaux 2D (fichiers DWG ou PDF vectoriels), des façades, coupes et "
+"idéalement du plan de masse avec les intentions de matériaux."
+msgstr ""
+"لنمذجة مشروعكم بدقة، نحتاج إلى المخططات المعمارية ثنائية الأبعاد (ملفات DWG "
+"أو PDF متجهية)، والواجهات، والمقاطع، ومن الأفضل مخطط الموقع مع توجهات "
+"المواد."
+
+#: apps/services/faq.py:11
+msgid "Quels sont les délais de livraison des rendus 3D à Tanger ?"
+msgstr "ما هي مواعيد تسليم التصورات ثلاثية الأبعاد في طنجة؟"
+
+#: apps/services/faq.py:12
+msgid ""
+"En règle générale, un pack de rendus intérieurs ou extérieurs est livré sous"
+" 5 à 10 jours ouvrés avec un cycle de validation intermédiaire pour les "
+"ajustements."
+msgstr ""
+"كقاعدة عامة، يتم تسليم باقة التصورات الداخلية أو الخارجية خلال 5 إلى 10 أيام"
+" عمل مع دورة مراجعة وسيطة للتعديلات."
+
+#: apps/services/faq.py:13
+msgid "Peut-on commander des modifications après la première version ?"
+msgstr "هل يمكن طلب تعديلات بعد النسخة الأولى؟"
+
+#: apps/services/faq.py:14
+msgid ""
+"Oui, nos devis incluent toujours un cycle de retouches pour affiner les "
+"textures, éclairages, mobilier et végétations selon vos exigences."
+msgstr ""
+"نعم، تتضمن عروض أسعارنا دائمًا دورة تعديلات لتحسين الخامات والإضاءة والأثاث "
+"والنباتات وفق متطلباتكم."
+
+#: apps/services/faq.py:17
+msgid "Quelle est la spécificité d'une visite virtuelle 3D sur plan ?"
+msgstr "ما الذي يميّز الجولة الافتراضية ثلاثية الأبعاد على المخطط؟"
+
+#: apps/services/faq.py:18
+msgid ""
+"La visite virtuelle 3D est créée avant même le début du chantier à partir "
+"des plans architecturaux. Elle permet à vos acheteurs en VEFA d'explorer les"
+" futurs appartements, duplex ou villas pièce par pièce et de se projeter "
+"immédiatement."
+msgstr ""
+"يتم إنشاء الجولة الافتراضية ثلاثية الأبعاد قبل بدء أعمال البناء انطلاقًا من "
+"المخططات المعمارية. تتيح لمشتريكم في إطار البيع على التصاميم استكشاف الشقق "
+"أو الدوبلكس أو الفلل المستقبلية غرفة بغرفة وتصوّرها فورًا."
+
+#: apps/services/faq.py:19
+msgid "Comment les clients accèdent-ils à la visite virtuelle ?"
+msgstr "كيف يصل العملاء إلى الجولة الافتراضية؟"
+
+#: apps/services/faq.py:20
+msgid ""
+"Aucune application n'est requise. Un simple lien web ou QR code permet de "
+"visiter depuis n'importe quel smartphone, tablette, ordinateur ou casque VR."
+msgstr ""
+"لا حاجة لأي تطبيق. رابط ويب بسيط أو رمز QR يتيح الزيارة من أي هاتف ذكي أو "
+"جهاز لوحي أو حاسوب أو نظارة واقع افتراضي."
+
+#: apps/services/faq.py:21
+msgid "Peut-on intégrer la visite sur notre site web ?"
+msgstr "هل يمكن دمج الجولة في موقعنا الإلكتروني؟"
+
+#: apps/services/faq.py:22
+msgid ""
+"Oui, nous vous fournissons le code d'intégration iframe prêt à l'emploi et "
+"compatible avec tous les gestionnaires de contenu (WordPress, Django, etc.)."
+msgstr ""
+"نعم، نوفر لكم كود التضمين iframe جاهزًا للاستخدام ومتوافقًا مع جميع أنظمة "
+"إدارة المحتوى (WordPress، Django، إلخ)."
+
+#: apps/services/faq.py:25
+msgid "Pour quels espaces recommandez-vous la capture 360° réelle ?"
+msgstr "لأي مساحات توصون بالتقاط 360° الحقيقي؟"
+
+#: apps/services/faq.py:26
+msgid ""
+"Elle est idéale pour les espaces déjà construits : showrooms, magasins, "
+"restaurants, hôtels, résidences témoins achevées et le suivi technique de "
+"chantiers à Tanger et dans le Nord."
+msgstr ""
+"إنها مثالية للمساحات المبنية بالفعل: صالات العرض، المتاجر، المطاعم، الفنادق،"
+" الشقق النموذجية المكتملة ومتابعة أوراش البناء تقنيًا في طنجة وشمال المغرب."
+
+#: apps/services/faq.py:27
+msgid "Combien de temps dure le tournage sur place ?"
+msgstr "كم يستغرق التصوير في الموقع؟"
+
+#: apps/services/faq.py:28
+msgid ""
+"Le scan 360° nécessite généralement 1 à 2 heures pour un espace de 100 à 250"
+" m², sans perturber votre activité commerciale."
+msgstr ""
+"يستغرق المسح 360° عادةً من ساعة إلى ساعتين لمساحة تتراوح بين 100 و250 م²، "
+"دون تعطيل نشاطكم التجاري."
+
+#: apps/services/faq.py:31
+msgid "Comment garantissez-vous la qualité des prospects générés ?"
+msgstr "كيف تضمنون جودة العملاء المحتملين المُولَّدين؟"
+
+#: apps/services/faq.py:32
+msgid ""
+"Nos campagnes intègrent des critères de ciblage stricts (revenus, intention "
+"d'achat, localisation Maroc & MRE) et des formulaires avec pré-qualification"
+" budgétaire avant transmission à votre équipe."
+msgstr ""
+"تتضمن حملاتنا معايير استهداف صارمة (الدخل، نية الشراء، الموقع في المغرب "
+"والمغاربة المقيمين بالخارج) ونماذج تأهيل مسبق للميزانية قبل إحالتها إلى "
+"فريقكم."
+
+#: apps/services/faq.py:33
+msgid "Quel est le délai pour lancer une première campagne ?"
+msgstr "ما هي المدة اللازمة لإطلاق أول حملة؟"
+
+#: apps/services/faq.py:34
+msgid ""
+"Comptez environ 5 à 7 jours pour la création de la page de destination, la "
+"configuration des publicités et le paramétrage du suivi."
+msgstr ""
+"احسبوا حوالي 5 إلى 7 أيام لإنشاء صفحة الهبوط وإعداد الإعلانات وضبط التتبع."
+
+#: apps/services/faq.py:37
+msgid "Comment obtenir un devis personnalisé ?"
+msgstr "كيف أحصل على عرض أسعار مخصص؟"
+
+#: apps/services/faq.py:38
+msgid ""
+"Contactez notre équipe via le formulaire de devis ou par téléphone. Nous "
+"étudions votre projet sous 24h et vous remettons une proposition détaillée."
+msgstr ""
+"تواصلوا مع فريقنا عبر نموذج طلب عرض الأسعار أو عبر الهاتف. ندرس مشروعكم خلال"
+" 24 ساعة ونقدم لكم عرضًا مفصلًا."
+
+#: apps/services/faq.py:39 templates/core/about.html:215
+msgid "Intervenez-vous en dehors de Tanger ?"
+msgstr "هل تتدخلون خارج طنجة؟"
+
+#: apps/services/faq.py:40
+msgid ""
+"Oui, nous intervenons dans tout le Nord du Maroc (Tétouan, Chefchaouen, "
+"Asilah, Larache, Al Hoceima) et à distance pour les projets de modélisation "
+"3D."
+msgstr ""
+"نعم، نتدخل في جميع أنحاء شمال المغرب (تطوان، شفشاون، أصيلة، العرائش، "
+"الحسيمة) وعن بُعد لمشاريع النمذجة ثلاثية الأبعاد."
+
+#: apps/services/models.py:15
+msgid "Résumé affiché dans les cartes (max 300 caractères)"
+msgstr "ملخص يظهر في البطاقات (حد أقصى 300 حرف)"
+
+#: apps/services/models.py:17
+msgid "Description complète"
+msgstr "الوصف الكامل"
+
+#: apps/services/models.py:20
+msgid "Classe d'icône ou emoji"
+msgstr "فئة الأيقونة أو رمز تعبيري"
+
+#: apps/services/models.py:27
+msgid ""
+"Titre pour les moteurs de recherche (max 70 caractères). Laisser vide pour "
+"utiliser le titre du service."
+msgstr ""
+"عنوان لمحركات البحث (70 حرفًا كحد أقصى). اتركوه فارغًا لاستخدام عنوان "
+"الخدمة."
+
+#: apps/services/models.py:31
+msgid ""
+"Description pour les moteurs de recherche (max 160 caractères). Laisser vide"
+" pour utiliser la description courte."
+msgstr ""
+"وصف لمحركات البحث (160 حرفًا كحد أقصى). اتركوه فارغًا لاستخدام الوصف "
+"المختصر."
+
+#: apps/services/models.py:39 apps/services/models.py:107
+msgid "Service"
+msgstr "خدمة"
+
+#: apps/services/models.py:40 templates/partials/footer.html:43
+#: templates/partials/header.html:16 templates/partials/header.html:86
+#: templates/services/service_list.html:10
+msgid "Services"
+msgstr "الخدمات"
+
+#: apps/services/models.py:114
+msgid "Image du service"
+msgstr "صورة الخدمة"
+
+#: apps/services/models.py:115
+msgid "Images du service"
+msgstr "صور الخدمة"
+
+#: apps/services/urls.py:12 apps/services/urls.py:13 apps/services/urls.py:14
+#: apps/services/urls.py:15
+msgid "services/"
+msgstr "services/"
+
+#: templates/admin/blog/article/change_list.html:7
+msgid "Générer un article avec l'IA"
+msgstr "توليد مقال بالذكاء الاصطناعي"
+
+#: templates/admin/blog/article/generate_ai.html:165
+msgid "Générateur d'articles de blog par IA"
+msgstr "مولّد مقالات المدوّنة بالذكاء الاصطناعي"
+
+#: templates/admin/blog/article/generate_ai.html:168
+msgid ""
+"Indiquez votre sujet ou vos mots-clés pour que l'IA rédige un article "
+"complet, structuré et optimisé SEO pour VR Creation."
+msgstr ""
+"أدخلوا موضوعكم أو كلماتكم المفتاحية ليقوم الذكاء الاصطناعي بكتابة مقال كامل "
+"ومنظّم ومحسّن لمحركات البحث لصالح VR Creation."
+
+#: templates/admin/blog/article/generate_ai.html:172
+msgid "Sécurité & Contrôle éditorial :"
+msgstr "الأمان والرقابة التحريرية:"
+
+#: templates/admin/blog/article/generate_ai.html:173
+msgid "L'article sera automatiquement enregistré au statut"
+msgstr "سيتم حفظ المقال تلقائيًا بحالة"
+
+#: templates/admin/blog/article/generate_ai.html:173
+msgid "non publié"
+msgstr "غير منشور"
+
+#: templates/admin/blog/article/generate_ai.html:173
+msgid ""
+"Vous pourrez le relire, ajuster le texte, ajouter une image et le publier "
+"manuellement."
+msgstr "يمكنكم مراجعته وتعديل النص وإضافة صورة ونشره يدويًا."
+
+#: templates/admin/blog/article/generate_ai.html:178
+msgid "Veuillez corriger les erreurs ci-dessous."
+msgstr "يرجى تصحيح الأخطاء أدناه."
+
+#: templates/admin/blog/article/generate_ai.html:243
+msgid "Génération en cours..."
+msgstr "جارٍ التوليد..."
+
+#: templates/admin/blog/article/generate_ai.html:245
+msgid ""
+"L'IA Gemini rédige le titre, l'extrait et l'article structuré en Markdown. "
+"Veuillez patienter 5 à 15 secondes..."
+msgstr ""
+"يقوم الذكاء الاصطناعي Gemini بكتابة العنوان والمقتطف والمقال المنظّم بتنسيق "
+"Markdown. يرجى الانتظار من 5 إلى 15 ثانية..."
+
+#: templates/admin/blog/article/generate_ai.html:252
+msgid "Générer l'article maintenant"
+msgstr "توليد المقال الآن"
+
+#: templates/admin/blog/article/generate_ai.html:255
+msgid "Annuler et retourner aux articles"
+msgstr "إلغاء والعودة إلى المقالات"
+
+#: templates/admin/blog/article/generate_ai.html:274
+msgid "Rédaction par IA en cours..."
+msgstr "جارٍ الكتابة بالذكاء الاصطناعي..."
+
+#: templates/base.html:113 templates/contact/contact.html:70
+#: templates/partials/footer.html:91 templates/sectors/sector_detail.html:119
+msgid ""
+"Bonjour VR Creation, je suis intéressé(e) par vos services. Pouvez-vous me "
+"donner plus d'informations ?"
+msgstr ""
+"مرحباً VR Creation، أنا مهتم(ة) بخدماتكم. هل يمكنكم تزويدي بمزيد من "
+"المعلومات؟"
+
+#: templates/base.html:121
+msgid "Retour en haut"
+msgstr "العودة للأعلى"
+
+#: templates/blog/article_detail.html:21
+msgid "Mis à jour le"
+msgstr "تم التحديث في"
+
+#: templates/blog/article_detail.html:23
+msgid "min de lecture"
+msgstr "دقيقة قراءة"
+
+#: templates/blog/article_detail.html:31
+msgid "À propos de l’auteur"
+msgstr "عن الكاتب"
+
+#: templates/blog/article_detail.html:40
+msgid "Voir le profil"
+msgstr "عرض الملف"
+
+#: templates/blog/article_detail.html:47
+msgid "Nos services liés à ce sujet"
+msgstr "خدماتنا المرتبطة بهذا الموضوع"
+
+#: templates/blog/article_detail.html:60
+msgid "Un projet en tête ?"
+msgstr "هل لديك مشروع؟"
+
+#: templates/blog/article_detail.html:61
+#: templates/sectors/sector_detail.html:114
+msgid ""
+"Décrivez-nous votre besoin : nous revenons vers vous avec une proposition "
+"adaptée."
+msgstr "صف لنا حاجتك: سنعود إليك بعرض مناسب."
+
+#: templates/blog/article_detail.html:62
+#: templates/sectors/sector_detail.html:116
+#: templates/services/service_detail.html:122
+msgid "Demander un devis"
+msgstr "طلب عرض أسعار"
+
+#: templates/blog/article_detail.html:67
+msgid "Retour aux articles"
+msgstr "العودة إلى المقالات"
+
+#: templates/blog/article_detail.html:71
+msgid "Partager :"
+msgstr "مشاركة:"
+
+#: templates/blog/article_detail.html:83
+msgid "À lire aussi"
+msgstr "اقرأ أيضاً"
+
+#: templates/blog/article_list.html:5
+msgid "Blog : 3D, visites virtuelles et immobilier"
+msgstr "المدونة: الأبعاد الثلاثية والجولات الافتراضية والعقار"
+
+#: templates/blog/article_list.html:6 templates/partials/footer.html:47
+#: templates/partials/header.html:19 templates/partials/header.html:89
+msgid "Blog"
+msgstr "المدونة"
+
+#: templates/blog/article_list.html:13
+msgid "Tous"
+msgstr "الكل"
+
+#: templates/blog/article_list.html:43
+msgid "Lire la suite"
+msgstr "اقرأ المزيد"
+
+#: templates/blog/article_list.html:49 templates/core/html_sitemap.html:118
+msgid "Aucun article publié pour le moment."
+msgstr "لا توجد مقالات منشورة حالياً."
+
+#: templates/contact/confirmation.html:10
+msgid "Message Envoyé !"
+msgstr "تم إرسال الرسالة!"
+
+#: templates/contact/confirmation.html:11
+msgid ""
+"Merci de nous avoir contactés. Nous avons bien reçu votre message et nous "
+"vous répondrons dans les plus brefs délais."
+msgstr "شكراً لتواصلكم معنا. لقد تلقينا رسالتكم وسنرد عليكم في أقرب وقت ممكن."
+
+#: templates/contact/confirmation.html:12 templates/core/404.html:23
+#: templates/core/500.html:23 templates/core/promotions_list.html:80
+msgid "Retour à l'accueil"
+msgstr "العودة للرئيسية"
+
+#: templates/contact/contact.html:5
+msgid "Contactez-nous"
+msgstr "اتصل بنا"
+
+#: templates/contact/contact.html:6 templates/partials/footer.html:50
+#: templates/partials/header.html:23 templates/partials/header.html:93
+msgid "Contact"
+msgstr "اتصل بنا"
+
+#: templates/contact/contact.html:16
+msgid "Nos Coordonnées"
+msgstr "معلومات الاتصال"
+
+#: templates/contact/contact.html:58
+msgid "Suivez-nous"
+msgstr "تابعنا"
+
+#: templates/contact/contact.html:81
+msgid "Envoyez-nous un message"
+msgstr "أرسل لنا رسالة"
+
+#: templates/contact/contact.html:141
+msgid "Envoyer le message"
+msgstr "إرسال الرسالة"
+
+#: templates/contact/contact.html:150
+msgid "Nous trouver"
+msgstr "موقعنا"
+
+#: templates/contact/contact.html:152 templates/core/about.html:270
+msgid "Localisation VR Creation — Tanger, Maroc"
+msgstr "موقع VR Creation — طنجة، المغرب"
+
+#: templates/core/404.html:6
+msgid "Page introuvable (404) | VR Creation"
+msgstr "الصفحة غير موجودة (404) | VR Creation"
+
+#: templates/core/404.html:13
+msgid "Erreur 404"
+msgstr "خطأ 404"
+
+#: templates/core/404.html:16
+msgid "Oups ! Cette page est introuvable."
+msgstr "عذرًا! هذه الصفحة غير موجودة."
+
+#: templates/core/404.html:18
+msgid ""
+"L'adresse que vous avez saisie n'existe plus ou a été déplacée. Nous vous "
+"invitons à poursuivre votre visite via les accès ci-dessous :"
+msgstr ""
+"العنوان الذي أدخلتموه لم يعد موجودًا أو تم نقله. ندعوكم لمتابعة زيارتكم عبر "
+"الروابط أدناه:"
+
+#: templates/core/404.html:26
+msgid "Découvrir nos services"
+msgstr "اكتشفوا خدماتنا"
+
+#: templates/core/404.html:29 templates/core/home.html:70
+msgid "Nous contacter"
+msgstr "اتصل بنا"
+
+#: templates/core/500.html:6
+msgid "Erreur Serveur (500) | VR Creation"
+msgstr "خطأ في الخادم (500) | VR Creation"
+
+#: templates/core/500.html:13
+msgid "Erreur 500"
+msgstr "خطأ 500"
+
+#: templates/core/500.html:16
+msgid "Une erreur inattendue s'est produite."
+msgstr "حدث خطأ غير متوقع."
+
+#: templates/core/500.html:18
+msgid ""
+"Notre équipe technique a été informée et résout le problème. Veuillez "
+"recharger la page dans un instant ou revenir à l'accueil."
+msgstr ""
+"تم إبلاغ فريقنا التقني وهو يعمل على حل المشكلة. يرجى إعادة تحميل الصفحة بعد "
+"لحظات أو العودة إلى الصفحة الرئيسية."
+
+#: templates/core/500.html:26
+msgid "Nous signaler un problème"
+msgstr "الإبلاغ عن مشكلة"
+
+#: templates/core/about.html:9
+msgid "VR Creation — Agence de production visuelle à Tanger"
+msgstr "VR Creation — وكالة إنتاج بصري في طنجة"
+
+#: templates/core/about.html:10 templates/partials/footer.html:7
+#: templates/partials/footer.html:42 templates/partials/header.html:15
+#: templates/partials/header.html:85
+msgid "À propos"
+msgstr "من نحن"
+
+#: templates/core/about.html:17
+msgid "Qui sommes-nous ?"
+msgstr "من نحن؟"
+
+#: templates/core/about.html:18
+msgid "VR Creation Company — Production visuelle haut de gamme à Tanger"
+msgstr "VR Creation Company — إنتاج بصري راقٍ في طنجة"
+
+#: templates/core/about.html:21
+msgid "VR CREATION COMPANY"
+msgstr "VR CREATION COMPANY"
+
+#: templates/core/about.html:21
+msgid ""
+"est une agence de production visuelle basée à Tanger, au cœur du Nord du "
+"Maroc. Nous accompagnons les entreprises, promoteurs, commerces et "
+"institutions dans la création de contenus visuels qui valorisent leur image "
+"et accélèrent leur croissance."
+msgstr ""
+"هي وكالة إنتاج بصري مقرها في طنجة، في قلب شمال المغرب. نرافق الشركات "
+"والمطورين العقاريين والمتاجر والمؤسسات في إنشاء محتويات بصرية تعزز صورتها "
+"وتسرّع نموها."
+
+#: templates/core/about.html:31
+msgid ""
+"Notre mission : allier créativité, technologie et rigueur pour transformer "
+"chaque projet en une expérience visuelle mémorable. De la modélisation 3D à "
+"la photographie professionnelle, du branding à l'animation, nous offrons une"
+" palette complète de services adaptés aux besoins du marché local et "
+"régional."
+msgstr ""
+"مهمتنا: الجمع بين الإبداع والتكنولوجيا والدقة لتحويل كل مشروع إلى تجربة "
+"بصرية لا تُنسى. من النمذجة ثلاثية الأبعاد إلى التصوير الفوتوغرافي الاحترافي،"
+" ومن العلامة التجارية إلى الرسوم المتحركة، نقدم مجموعة كاملة من الخدمات "
+"الملائمة لاحتياجات السوق المحلي والإقليمي."
+
+#: templates/core/about.html:39
+msgid ""
+"Chaque création est pensée comme une signature visuelle sur mesure, au "
+"service de votre réussite."
+msgstr "كل إبداع مصمّم كبصمة بصرية فريدة في خدمة نجاحكم."
+
+#: templates/core/about.html:45
+msgid "Studio de création 3D et audiovisuel VR Creation à Tanger"
+msgstr "استوديو الإبداع ثلاثي الأبعاد والسمعي البصري VR Creation في طنجة"
+
+#: templates/core/about.html:59
+msgid "Nos valeurs"
+msgstr "قيمنا"
+
+#: templates/core/about.html:60
+msgid "Les piliers de notre engagement"
+msgstr "ركائز التزامنا"
+
+#: templates/core/about.html:81
+msgid "Notre expertise"
+msgstr "خبرتنا"
+
+#: templates/core/about.html:82
+msgid "Des compétences complètes pour vos projets visuels"
+msgstr "كفاءات شاملة لمشاريعكم البصرية"
+
+#: templates/core/about.html:88
+msgid "Modélisation 3D"
+msgstr "النمذجة ثلاثية الأبعاد"
+
+#: templates/core/about.html:89
+msgid ""
+"Rendus photoréalistes, maquettes interactives, perspectives architecturales."
+msgstr "تصورات واقعية، مجسمات تفاعلية، منظورات معمارية."
+
+#: templates/core/about.html:95
+msgid "Photographie professionnelle"
+msgstr "التصوير الفوتوغرافي الاحترافي"
+
+#: templates/core/about.html:96
+msgid "Architecture, produits, corporate, événementiel, drone."
+msgstr ""
+"الهندسة المعمارية، المنتجات، المؤسسات، الفعاليات، التصوير بالطائرات "
+"المسيّرة."
+
+#: templates/core/about.html:102 templates/core/html_sitemap.html:35
+#: templates/partials/footer.html:60
+msgid "Visites virtuelles 360°"
+msgstr "جولات افتراضية 360°"
+
+#: templates/core/about.html:103
+msgid "Immersion totale pour vos clients, navigable sur tous les appareils."
+msgstr "انغماس كامل لعملائكم، قابل للتصفح على جميع الأجهزة."
+
+#: templates/core/about.html:109
+msgid "Branding & communication visuelle"
+msgstr "العلامة التجارية والتواصل البصري"
+
+#: templates/core/about.html:110
+msgid "Logo, charte graphique, supports print et digitaux."
+msgstr "الشعار، الميثاق الرسومي، المطبوعات والدعائم الرقمية."
+
+#: templates/core/about.html:116
+msgid "Animation & motion design"
+msgstr "الرسوم المتحركة وتصميم الحركة"
+
+#: templates/core/about.html:117
+msgid "Vidéos 3D, survols architecturaux, teasers percutants."
+msgstr "فيديوهات ثلاثية الأبعاد، تحليقات معمارية، إعلانات تشويقية مؤثرة."
+
+#: templates/core/about.html:123
+msgid "Marketing digital"
+msgstr "التسويق الرقمي"
+
+#: templates/core/about.html:124
+msgid "Stratégie de contenu, lead generation, présence digitale."
+msgstr "استراتيجية المحتوى، توليد العملاء المحتملين، الحضور الرقمي."
+
+#: templates/core/about.html:135
+msgid "Pourquoi nous choisir ?"
+msgstr "لماذا تختاروننا؟"
+
+#: templates/core/about.html:136
+msgid "Ce qui fait la différence VR Creation"
+msgstr "ما يميّز VR Creation"
+
+#: templates/core/about.html:142
+msgid "Équipe locale et réactive"
+msgstr "فريق محلي وسريع الاستجابة"
+
+#: templates/core/about.html:143
+msgid ""
+"Basés à Tanger, nous intervenons rapidement sur tout le Nord du Maroc : "
+"Tétouan, Asilah, Larache, Chefchaouen, Al Hoceima."
+msgstr ""
+"من مقرنا في طنجة، نتدخل بسرعة في جميع أنحاء شمال المغرب: تطوان، أصيلة، "
+"العرائش، شفشاون، الحسيمة."
+
+#: templates/core/about.html:149
+msgid "Qualité premium, tarifs compétitifs"
+msgstr "جودة عالية وأسعار تنافسية"
+
+#: templates/core/about.html:150
+msgid ""
+"Des livrables de qualité internationale à des prix adaptés au marché local."
+msgstr "مخرجات بجودة دولية وبأسعار تناسب السوق المحلي."
+
+#: templates/core/about.html:156
+msgid "Accompagnement personnalisé"
+msgstr "مرافقة شخصية"
+
+#: templates/core/about.html:157
+msgid "Un interlocuteur dédié du premier rendez-vous à la livraison finale."
+msgstr "مُحاور مخصص من أول اجتماع حتى التسليم النهائي."
+
+#: templates/core/about.html:163
+msgid "Technologies de pointe"
+msgstr "تقنيات متطورة"
+
+#: templates/core/about.html:164
+msgid ""
+"Outils professionnels en 3D, photo, vidéo et design pour des résultats "
+"optimaux."
+msgstr ""
+"أدوات احترافية في التصميم ثلاثي الأبعاد والتصوير والفيديو والتصميم لنتائج "
+"مثالية."
+
+#: templates/core/about.html:179
+msgid "Nous couvrons Tanger et le Nord du Maroc"
+msgstr "نغطي طنجة وشمال المغرب"
+
+#: templates/core/about.html:180
+msgid ""
+"Depuis nos bureaux de Tanger, nous accompagnons les entreprises et "
+"institutions de toute la région nord."
+msgstr ""
+"من مكاتبنا في طنجة، نرافق الشركات والمؤسسات في جميع أنحاء المنطقة الشمالية."
+
+#: templates/core/about.html:183
+msgid "Tanger"
+msgstr "طنجة"
+
+#: templates/core/about.html:184
+msgid "Tétouan"
+msgstr "تطوان"
+
+#: templates/core/about.html:185
+msgid "Asilah"
+msgstr "أصيلة"
+
+#: templates/core/about.html:186
+msgid "Larache"
+msgstr "العرائش"
+
+#: templates/core/about.html:187
+msgid "Chefchaouen"
+msgstr "شفشاون"
+
+#: templates/core/about.html:188
+msgid "Al Hoceima"
+msgstr "الحسيمة"
+
+#: templates/core/about.html:189
+msgid "Fnideq"
+msgstr "الفنيدق"
+
+#: templates/core/about.html:190
+msgid "M'diq"
+msgstr "المضيق"
+
+#: templates/core/about.html:191
+msgid "Ksar El Kébir"
+msgstr "القصر الكبير"
+
+#: templates/core/about.html:203
+msgid "FAQ — À propos de VR Creation"
+msgstr "الأسئلة الشائعة — حول VR Creation"
+
+#: templates/core/about.html:208
+msgid "Où se trouvent vos bureaux ?"
+msgstr "أين تقع مكاتبكم؟"
+
+#: templates/core/about.html:211
+msgid ""
+"Nos bureaux se situent à Ibn Batouta bureaux, Avenue Youssef Ibn Tachfine, "
+"Tanger 90000, Maroc. Nous recevons sur rendez-vous."
+msgstr ""
+"تقع مكاتبنا في مكاتب ابن بطوطة، شارع يوسف بن تاشفين، طنجة 90000، المغرب. "
+"نستقبلكم بموعد مسبق."
+
+#: templates/core/about.html:218
+msgid ""
+"Oui, nous couvrons l'ensemble du Nord du Maroc : Tétouan, Asilah, Larache, "
+"Chefchaouen, Al Hoceima et les villes environnantes. Pour la modélisation "
+"3D, le branding et l'animation, nous travaillons également à distance pour "
+"tout le Maroc."
+msgstr ""
+"نعم، نغطي جميع أنحاء شمال المغرب: تطوان، أصيلة، العرائش، شفشاون، الحسيمة "
+"والمدن المجاورة. بالنسبة للنمذجة ثلاثية الأبعاد والعلامة التجارية والرسوم "
+"المتحركة، نعمل أيضًا عن بُعد في جميع أنحاء المغرب."
+
+#: templates/core/about.html:222
+msgid "Comment demander un devis ?"
+msgstr "كيف أطلب عرض أسعار؟"
+
+#: templates/core/about.html:225
+msgid ""
+"Contactez-nous par téléphone au +212 625 07 1498, par WhatsApp, ou via notre"
+" formulaire de contact en ligne. Le devis est gratuit et personnalisé."
+msgstr ""
+"تواصلوا معنا عبر الهاتف على الرقم +212 625 07 1498، أو عبر واتساب، أو من "
+"خلال نموذج الاتصال عبر الإنترنت. عرض الأسعار مجاني ومخصص."
+
+#: templates/core/about.html:229
+msgid "Quels sont vos délais de livraison ?"
+msgstr "ما هي مواعيد التسليم لديكم؟"
+
+#: templates/core/about.html:232
+msgid ""
+"Les délais varient selon le projet : quelques jours pour un shooting photo, "
+"1 à 3 semaines pour un branding complet, 2 à 6 semaines pour la modélisation"
+" 3D. Nous nous engageons sur un planning précis dès la validation du devis."
+msgstr ""
+"تختلف المواعيد حسب المشروع: بضعة أيام لجلسة تصوير، من أسبوع إلى 3 أسابيع "
+"لعلامة تجارية متكاملة، من أسبوعين إلى 6 أسابيع للنمذجة ثلاثية الأبعاد. نلتزم"
+" بجدول زمني دقيق منذ المصادقة على عرض الأسعار."
+
+#: templates/core/about.html:236
+msgid "Travaillez-vous avec les particuliers ?"
+msgstr "هل تتعاملون مع الأفراد؟"
+
+#: templates/core/about.html:239
+msgid ""
+"Oui, nous travaillons aussi bien avec les entreprises (promoteurs, "
+"commerces, restaurants, agences) qu'avec les particuliers (projets de villa,"
+" événements privés)."
+msgstr ""
+"نعم، نتعامل مع الشركات (المطورين العقاريين، المتاجر، المطاعم، الوكالات) "
+"وكذلك مع الأفراد (مشاريع الفلل، المناسبات الخاصة)."
+
+#: templates/core/about.html:249
+msgid "Prêt à donner vie à votre projet ?"
+msgstr "مستعدون لإحياء مشروعكم؟"
+
+#: templates/core/about.html:250
+msgid ""
+"Contactez notre équipe à Tanger pour un premier échange gratuit et sans "
+"engagement."
+msgstr "تواصلوا مع فريقنا في طنجة لاستشارة أولى مجانية وبدون التزام."
+
+#: templates/core/about.html:253
+msgid "Demander un devis gratuit"
+msgstr "طلب عرض أسعار مجاني"
+
+#: templates/core/cookie_policy.html:5
+msgid "Politique de Cookies"
+msgstr "سياسة ملفات تعريف الارتباط"
+
+#: templates/core/cookie_policy.html:6 templates/partials/footer.html:105
+msgid "Cookies"
+msgstr "ملفات تعريف الارتباط"
+
+#: templates/core/cookie_policy.html:14
+msgid "Préférences de cookies"
+msgstr "تفضيلات ملفات تعريف الارتباط"
+
+#: templates/core/cookie_policy.html:16
+msgid ""
+"Vous pouvez à tout moment modifier vos préférences de cookies, accepter ou "
+"refuser le chargement des scripts analytiques ou marketing."
+msgstr ""
+"يمكنك تعديل تفضيلات ملفات تعريف الارتباط الخاصة بك في أي وقت، وقبول أو رفض "
+"تحميل نصوص التحليل أو التسويق."
+
+#: templates/core/cookie_policy.html:20
+msgid "Gérer mes choix"
+msgstr "إدارة خياراتي"
+
+#: templates/core/cookie_policy.html:25
+msgid "Qu'est-ce qu'un cookie ?"
+msgstr "ما هو ملف تعريف الارتباط؟"
+
+#: templates/core/cookie_policy.html:27
+msgid ""
+"Un cookie est un petit fichier texte déposé sur votre terminal (ordinateur, "
+"tablette ou smartphone) lors de la visite d'un site internet. Il permet de "
+"conserver des données utilisateur afin de faciliter la navigation et de "
+"permettre certaines fonctionnalités."
+msgstr ""
+"ملف تعريف الارتباط (الكوكيز) هو ملف نصي صغير يتم حفظه على جهازك (كمبيوتر، "
+"جهاز لوحي أو هاتف ذكي) عند زيارة موقع ويب. وهو يسمح بحفظ بيانات المستخدم "
+"لتسهيل التصفح وتفعيل ميزات معينة."
+
+#: templates/core/cookie_policy.html:30
+msgid "Quels cookies utilisons-nous ?"
+msgstr "ما هي ملفات تعريف الارتباط التي نستخدمها؟"
+
+#: templates/core/cookie_policy.html:33
+msgid "Cookies nécessaires"
+msgstr "ملفات تعريف الارتباط الضرورية"
+
+#: templates/core/cookie_policy.html:34
+msgid ""
+"Ces cookies sont essentiels au fonctionnement du site et ne peuvent pas être"
+" désactivés dans nos systèmes."
+msgstr ""
+"ملفات تعريف الارتباط هذه ضرورية لتشغيل الموقع ولا يمكن إلغاء تفعيلها في "
+"أنظمتنا."
+
+#: templates/core/cookie_policy.html:37
+msgid "Cookies analytiques (Google Analytics)"
+msgstr "ملفات تعريف الارتباط التحليلية (جوجل أناليتكس)"
+
+#: templates/core/cookie_policy.html:38
+msgid ""
+"Ces cookies nous aident à mesurer l'audience de notre site, à analyser la "
+"navigation et à identifier d'éventuels dysfonctionnements pour améliorer "
+"votre expérience utilisateur."
+msgstr ""
+"تساعدنا ملفات تعريف الارتباط هذه في قياس جمهور موقعنا، وتحليل التصفح وتحديد "
+"أي أعطال لتحسين تجربة المستخدم الخاصة بك."
+
+#: templates/core/cookie_policy.html:41
+msgid "Cookies de marketing et de partage"
+msgstr "ملفات تعريف ارتباط التسويق والمشاركة"
+
+#: templates/core/cookie_policy.html:42
+msgid ""
+"Ces cookies sont liés au partage sur les réseaux sociaux et peuvent être "
+"installés pour suivre l'activité sur d'autres sites."
+msgstr ""
+"ترتبط ملفات تعريف الارتباط هذه بالمشاركة على الشبكات الاجتماعية ويمكن "
+"تثبيتها لتتبع النشاط على مواقع أخرى."
+
+#: templates/core/cookie_policy.html:46
+msgid "Durée de conservation"
+msgstr "مدة الاحتفاظ بها"
+
+#: templates/core/cookie_policy.html:48
+msgid ""
+"Conformément à la réglementation RGPD, le consentement donné pour le dépôt "
+"de cookies a une durée de validité de 13 mois maximum. À l'issue de cette "
+"période, votre consentement sera à nouveau demandé."
+msgstr ""
+"وفقًا للوائح العامة لحماية البيانات (GDPR)، فإن صلاحية الموافقة الممنوحة "
+"لملفات تعريف الارتباط هي 13 شهرًا كحد أقصى. وفي نهاية هذه الفترة، سيتم طلب "
+"موافقتك مرة أخرى."
+
+#: templates/core/home.html:13
+msgid "VR Creation — Modélisation 3D et visites virtuelles à Tanger"
+msgstr "VR Creation — النمذجة ثلاثية الأبعاد والجولات الافتراضية في طنجة"
+
+#: templates/core/home.html:60
+msgid "Modélisation 3D & visites virtuelles à Tanger — VR Creation"
+msgstr "النمذجة ثلاثية الأبعاد والجولات الافتراضية في طنجة — VR Creation"
+
+#: templates/core/home.html:63
+msgid ""
+"Modélisation 3D, photographie, visites virtuelles, branding et communication"
+" visuelle — nous transformons vos projets en expériences visuelles qui "
+"séduisent et convertissent."
+msgstr ""
+"النمذجة ثلاثية الأبعاد، التصوير الفوتوغرافي، الجولات الافتراضية، العلامة "
+"التجارية والتواصل البصري — نحوّل مشاريعكم إلى تجارب بصرية تجذب وتحقق "
+"النتائج."
+
+#: templates/core/home.html:67
+msgid "Découvrir nos solutions"
+msgstr "اكتشفوا حلولنا"
+
+#: templates/core/home.html:89
+msgid "Notre Engagement"
+msgstr "التزامنا"
+
+#: templates/core/home.html:91
+msgid "UN PROJET. UNE VISION. UN SEUL PARTENAIRE."
+msgstr "مشروع واحد. رؤية واحدة. شريك واحد."
+
+#: templates/core/home.html:97
+msgid ""
+"Nous accompagnons les entreprises à chaque étape de leur projet : "
+"visualisation, valorisation, expérience immersive et communication digitale."
+" L'objectif : transformer votre vision en un véritable outil de croissance."
+msgstr ""
+"نرافق الشركات في كل مرحلة من مشروعها: التصور، التثمين، التجربة الغامرة "
+"والتواصل الرقمي. الهدف: تحويل رؤيتكم إلى أداة نمو حقيقية."
+
+#: templates/core/home.html:112 templates/services/service_detail.html:138
+msgid "Nos Solutions"
+msgstr "حلولنا"
+
+#: templates/core/home.html:115
+msgid "Chaque projet mérite une expérience sur mesure"
+msgstr "كل مشروع يستحق تجربة مصمّمة خصيصًا"
+
+#: templates/core/home.html:119
+msgid ""
+"Nous créons des expériences visuelles adaptées à chaque secteur pour "
+"valoriser vos projets et accélérer vos ventes."
+msgstr "نبتكر تجارب بصرية ملائمة لكل قطاع لتثمين مشاريعكم وتسريع مبيعاتكم."
+
+#: templates/core/home.html:142 templates/services/service_list.html:65
+msgid "Découvrir ce service"
+msgstr "اكتشف هذه الخدمة"
+
+#: templates/core/home.html:147 templates/services/service_list.html:71
+msgid "Aucun service disponible pour le moment."
+msgstr "لا توجد خدمات متاحة حالياً."
+
+#: templates/core/home.html:165
+msgid "Nos Forces"
+msgstr "نقاط قوتنا"
+
+#: templates/core/home.html:168
+msgid "Pourquoi Nous Choisir"
+msgstr "لماذا تختاروننا"
+
+#: templates/core/home.html:172
+msgid "Des atouts majeurs pour garantir le succès de vos réalisations."
+msgstr "مزايا رئيسية لضمان نجاح إنجازاتكم."
+
+#: templates/core/home.html:235
+msgid "Cas d'usage"
+msgstr "حالات الاستخدام"
+
+#: templates/core/home.html:238
+msgid "Exemples de succès stratégiques"
+msgstr "أمثلة على نجاحات استراتيجية"
+
+#: templates/core/home.html:242
+msgid ""
+"Découvrez comment nos solutions transforment chaque type de projet en levier"
+" de croissance."
+msgstr "اكتشفوا كيف تحوّل حلولنا كل نوع من المشاريع إلى رافعة للنمو."
+
+#: templates/core/home.html:266
+msgid "Aucun exemple disponible pour le moment."
+msgstr "لا توجد أمثلة متاحة حاليًا."
+
+#: templates/core/home.html:280
+msgid "Notre Processus"
+msgstr "عمليتنا"
+
+#: templates/core/home.html:281
+msgid "DE L'IDÉE À LA COMMERCIALISATION."
+msgstr "من الفكرة إلى التسويق."
+
+#: templates/core/home.html:282
+msgid ""
+"Un accompagnement structuré en 5 étapes pour transformer votre projet en "
+"succès."
+msgstr "مرافقة منظمة في 5 مراحل لتحويل مشروعكم إلى نجاح."
+
+#: templates/core/home.html:297
+msgid "Imaginer"
+msgstr "تخيّل"
+
+#: templates/core/home.html:298
+msgid "Nous donnons forme au projet avant sa réalisation."
+msgstr "نجسّد المشروع قبل تنفيذه."
+
+#: templates/core/home.html:306
+msgid "Visualiser"
+msgstr "تصوّر"
+
+#: templates/core/home.html:307
+msgid "Nous créons des contenus 3D et immersifs pour le présenter."
+msgstr "نصنع محتويات ثلاثية الأبعاد وغامرة لتقديمه."
+
+#: templates/core/home.html:315
+msgid "Identifier"
+msgstr "تحديد"
+
+#: templates/core/home.html:316
+msgid "Nous construisons son identité et son univers de marque."
+msgstr "نبني هويته وعالم علامته التجارية."
+
+#: templates/core/home.html:324
+msgid "Digitaliser"
+msgstr "رقمنة"
+
+#: templates/core/home.html:325
+msgid "Nous créons son écosystème digital."
+msgstr "نصنع منظومته الرقمية."
+
+#: templates/core/home.html:333
+msgid "Convertir"
+msgstr "تحويل"
+
+#: templates/core/home.html:334
+msgid "Nous transformons l'intérêt en prospects commerciaux."
+msgstr "نحوّل الاهتمام إلى عملاء محتملين."
+
+#: templates/core/home.html:351
+msgid "Notre Différence"
+msgstr "ما يميّزنا"
+
+#: templates/core/home.html:353
+msgid "UN PROJET NE SE VEND PAS UNIQUEMENT AVEC DES MOTS."
+msgstr "المشروع لا يُباع بالكلمات فقط."
+
+#: templates/core/home.html:360
+msgid ""
+"Il se vend avec une vision. Nous combinons architecture, 3D, immersion, "
+"branding et technologie digitale pour permettre aux promoteurs de présenter "
+"leurs projets autrement — et surtout, plus tôt."
+msgstr ""
+"يُباع برؤية. نجمع بين الهندسة المعمارية والتصميم ثلاثي الأبعاد والانغماس "
+"والعلامة التجارية والتكنولوجيا الرقمية لتمكين المطورين من تقديم مشاريعهم "
+"بطريقة مختلفة — والأهم، في وقت أبكر."
+
+#: templates/core/home.html:367
+msgid "Synergie unique"
+msgstr "تآزر فريد"
+
+#: templates/core/home.html:368
+msgid "Architecture, 3D & Digital réunis"
+msgstr "الهندسة المعمارية والتصميم ثلاثي الأبعاد والرقمي في مكان واحد"
+
+#: templates/core/home.html:374
+msgid "Vente anticipée"
+msgstr "البيع المسبق"
+
+#: templates/core/home.html:375
+msgid "Commercialisez avant la construction"
+msgstr "سوّقوا قبل البناء"
+
+#: templates/core/home.html:381
+msgid "Immersion totale"
+msgstr "انغماس كامل"
+
+#: templates/core/home.html:382
+msgid "Visites 360° et réalité virtuelle"
+msgstr "جولات 360° والواقع الافتراضي"
+
+#: templates/core/home.html:388
+msgid "Identité de marque"
+msgstr "هوية العلامة التجارية"
+
+#: templates/core/home.html:389
+msgid "Branding cohérent et mémorable"
+msgstr "علامة تجارية متناسقة ولا تُنسى"
+
+#: templates/core/home.html:408
+msgid "Offres Stratégiques"
+msgstr "عروض استراتيجية"
+
+#: templates/core/home.html:411
+msgid "Nos packs & offres exclusives"
+msgstr "باقاتنا وعروضنا الحصرية"
+
+#: templates/core/home.html:415
+msgid ""
+"Des formules adaptées à chaque étape de votre projet pour accélérer votre "
+"croissance et maximiser votre visibilité."
+msgstr "صيغ ملائمة لكل مرحلة من مشروعكم لتسريع نموكم وتعظيم ظهوركم."
+
+#: templates/core/home.html:429 templates/core/promotions_list.html:47
+msgid "Sur commission"
+msgstr "بالعمولة"
+
+#: templates/core/home.html:459 templates/core/home.html:500
+#: templates/core/promotions_list.html:65
+msgid "Tarif"
+msgstr "السعر"
+
+#: templates/core/home.html:463 templates/core/promotions_list.html:69
+#: templates/partials/featured_pack_banner.html:32
+#: templates/partials/promotion_banner.html:21
+msgid "Découvrir l'offre"
+msgstr "اكتشفوا العرض"
+
+#: templates/core/home.html:472
+msgid "Voir toutes les promotions et packs"
+msgstr "عرض جميع العروض الترويجية والباقات"
+
+#: templates/core/home.html:504
+msgid "Voir les détails de l'offre"
+msgstr "عرض تفاصيل العرض"
+
+#: templates/core/home.html:529
+msgid "Collaborons ensemble"
+msgstr "لنتعاون معًا"
+
+#: templates/core/home.html:531
+msgid "VOUS AVEZ UN PROJET EN PRÉPARATION ?"
+msgstr "هل لديكم مشروع قيد التحضير؟"
+
+#: templates/core/home.html:534
+msgid ""
+"Avant de construire, commencez déjà à le vendre. Présentez-nous votre projet"
+" et découvrons ensemble comment le transformer en une expérience commerciale"
+" complète."
+msgstr ""
+"قبل البناء، ابدأوا ببيعه. قدّموا لنا مشروعكم ولنكتشف معًا كيف نحوّله إلى "
+"تجربة تجارية متكاملة."
+
+#: templates/core/home.html:537
+msgid "Démarrer votre projet"
+msgstr "ابدأوا مشروعكم"
+
+#: templates/core/html_sitemap.html:9
+msgid "Plan du Site"
+msgstr "خريطة الموقع"
+
+#: templates/core/html_sitemap.html:10 templates/partials/footer.html:51
+#: templates/partials/footer.html:106
+msgid "Plan du site"
+msgstr "خريطة الموقع"
+
+#: templates/core/html_sitemap.html:16
+msgid "Index du site"
+msgstr "فهرس الموقع"
+
+#: templates/core/html_sitemap.html:17
+msgid "Architecture & Accès Rapides"
+msgstr "الهندسة المعمارية والوصول السريع"
+
+#: templates/core/html_sitemap.html:18
+msgid ""
+"Retrouvez l'ensemble des pages, services et ressources du site VR Creation "
+"Company à Tanger."
+msgstr "تصفحوا جميع صفحات وخدمات وموارد موقع VR Creation Company في طنجة."
+
+#: templates/core/html_sitemap.html:28
+msgid "Pages Principales"
+msgstr "الصفحات الرئيسية"
+
+#: templates/core/html_sitemap.html:32
+msgid "À propos de l'agence"
+msgstr "حول الوكالة"
+
+#: templates/core/html_sitemap.html:33
+msgid "Tous nos services"
+msgstr "جميع خدماتنا"
+
+#: templates/core/html_sitemap.html:34
+msgid "Réalisations (Portfolio)"
+msgstr "الإنجازات (معرض الأعمال)"
+
+#: templates/core/html_sitemap.html:36
+msgid "Études de cas & ROI"
+msgstr "دراسات حالة والعائد على الاستثمار"
+
+#: templates/core/html_sitemap.html:37
+msgid "Packs & Offres"
+msgstr "الباقات والعروض"
+
+#: templates/core/html_sitemap.html:38
+msgid "Blog & Actualités"
+msgstr "المدوّنة والأخبار"
+
+#: templates/core/html_sitemap.html:39
+msgid "Contact & Devis gratuit"
+msgstr "اتصل بنا وعرض أسعار مجاني"
+
+#: templates/core/html_sitemap.html:49
+msgid "Services & Solutions"
+msgstr "الخدمات والحلول"
+
+#: templates/core/html_sitemap.html:68
+msgid "Offres Promotionnelles"
+msgstr "عروض ترويجية"
+
+#: templates/core/html_sitemap.html:78
+msgid "Consultez notre page offres."
+msgstr "اطّلعوا على صفحة العروض."
+
+#: templates/core/html_sitemap.html:89
+msgid "Projets Récents"
+msgstr "المشاريع الحديثة"
+
+#: templates/core/html_sitemap.html:108
+msgid "Guides & Articles"
+msgstr "أدلة ومقالات"
+
+#: templates/core/html_sitemap.html:129
+msgid "Légal & Sécurité"
+msgstr "قانوني وأمان"
+
+#: templates/core/html_sitemap.html:132 templates/core/legal_notices.html:6
+#: templates/partials/footer.html:103
+msgid "Mentions légales"
+msgstr "إشعارات قانونية"
+
+#: templates/core/html_sitemap.html:133
+msgid "Politique de confidentialité (Loi 09-08)"
+msgstr "سياسة الخصوصية (القانون 09-08)"
+
+#: templates/core/html_sitemap.html:134
+#: templates/partials/cookie_banner.html:10
+msgid "Gestion des cookies"
+msgstr "إدارة ملفات تعريف الارتباط"
+
+#: templates/core/legal_notices.html:5
+msgid "Mentions Légales"
+msgstr "إشعارات قانونية"
+
+#: templates/core/legal_notices.html:11
+msgid "Éditeur du site"
+msgstr "محرر الموقع"
+
+#: templates/core/legal_notices.html:13
+msgid ""
+"Société à Responsabilité Limitée d'Associé Unique au capital social "
+"enregistré à Tanger."
+msgstr ""
+"شركة ذات مسؤولية محدودة ذات الشريك الوحيد برأسمال اجتماعي مسجل في طنجة."
+
+#: templates/core/legal_notices.html:15
+msgid "Siège social"
+msgstr "المقر الاجتماعي"
+
+#: templates/core/legal_notices.html:16
+msgid "Registre du Commerce (RC)"
+msgstr "السجل التجاري (RC)"
+
+#: templates/core/legal_notices.html:16
+msgid "Tanger [Enregistrement en cours / N° RC]"
+msgstr "طنجة [قيد التسجيل / رقم السجل التجاري]"
+
+#: templates/core/legal_notices.html:17
+msgid "Identifiant Commun de l'Entreprise (ICE)"
+msgstr "المعرّف المشترك للمقاولة (ICE)"
+
+#: templates/core/legal_notices.html:18
+msgid "Identifiant Fiscal (IF)"
+msgstr "المعرّف الضريبي (IF)"
+
+#: templates/core/legal_notices.html:19
+msgid "Taxe Professionnelle / Patente"
+msgstr "الضريبة المهنية / البتانتا"
+
+#: templates/core/legal_notices.html:22
+msgid "Site web officiel"
+msgstr "الموقع الإلكتروني الرسمي"
+
+#: templates/core/legal_notices.html:25
+msgid "Directeur de la publication"
+msgstr "مدير النشر"
+
+#: templates/core/legal_notices.html:26
+msgid "Direction de la communication — VR Creation Company SARL-AU."
+msgstr "إدارة التواصل — VR Creation Company SARL-AU."
+
+#: templates/core/legal_notices.html:28
+msgid "Hébergement du site"
+msgstr "استضافة الموقع"
+
+#: templates/core/legal_notices.html:29
+msgid ""
+"Le site est hébergé sur des serveurs haute performance administrés via "
+"cPanel & LiteSpeed Web Server, garantissant sécurité, haute disponibilité et"
+" chiffrement SSL."
+msgstr ""
+"يُستضاف الموقع على خوادم عالية الأداء تُدار عبر cPanel وLiteSpeed Web "
+"Server، مما يضمن الأمان والتوفر العالي وتشفير SSL."
+
+#: templates/core/legal_notices.html:31
+msgid "Propriété intellectuelle"
+msgstr "الملكية الفكرية"
+
+#: templates/core/legal_notices.html:32
+msgid ""
+"L'ensemble de ce site (textes, rendus 3D, vidéos, photographies, visites "
+"virtuelles, logos, éléments graphiques) est la propriété exclusive de VR "
+"CREATION COMPANY SARL-AU ou de ses partenaires ayant autorisé son "
+"utilisation. Toute reproduction, représentation, modification ou diffusion, "
+"intégrale ou partielle, est strictement interdite sans autorisation écrite "
+"préalable."
+msgstr ""
+"جميع محتويات هذا الموقع (النصوص، التصورات ثلاثية الأبعاد، مقاطع الفيديو، "
+"الصور الفوتوغرافية، الجولات الافتراضية، الشعارات، العناصر الرسومية) هي ملكية"
+" حصرية لشركة VR CREATION COMPANY SARL-AU أو شركائها الذين أذنوا باستخدامها. "
+"يُمنع منعًا باتًا أي نسخ أو تمثيل أو تعديل أو نشر، كليًا أو جزئيًا، دون إذن "
+"كتابي مسبق."
+
+#: templates/core/legal_notices.html:34
+msgid "Protection des données personnelles (Loi 09-08)"
+msgstr "حماية البيانات الشخصية (القانون 09-08)"
+
+#: templates/core/legal_notices.html:35
+msgid ""
+"Les informations recueillies via le formulaire de contact sont destinées "
+"exclusivement à VR Creation Company pour répondre à vos demandes de devis et"
+" d'informations. Conformément à la loi marocaine n° 09-08 relative à la "
+"protection des personnes physiques à l'égard du traitement des données à "
+"caractère personnel, vous disposez d'un droit d'accès, de rectification et "
+"d'opposition aux données vous concernant en nous contactant par email à"
+msgstr ""
+"المعلومات المجمّعة عبر نموذج الاتصال مخصصة حصريًا لشركة VR Creation Company "
+"للرد على طلبات عروض الأسعار والمعلومات الخاصة بكم. وفقًا للقانون المغربي رقم"
+" 09-08 المتعلق بحماية الأشخاص الذاتيين تجاه معالجة البيانات ذات الطابع "
+"الشخصي، لديكم حق الوصول والتصحيح والاعتراض على البيانات المتعلقة بكم عبر "
+"مراسلتنا بالبريد الإلكتروني على"
+
+#: templates/core/privacy_policy.html:5
+msgid "Politique de Confidentialité"
+msgstr "سياسة الخصوصية"
+
+#: templates/core/privacy_policy.html:6
+msgid "Confidentialité"
+msgstr "الخصوصية"
+
+#: templates/core/privacy_policy.html:11
+msgid "1. Responsable du traitement des données"
+msgstr "1. المسؤول عن معالجة البيانات"
+
+#: templates/core/privacy_policy.html:13
+msgid ""
+"Le responsable du traitement des données à caractère personnel collectées "
+"sur ce site est <strong>VR CREATION COMPANY SARL-AU</strong>, société "
+"enregistrée à Tanger, sise à Ibn Batouta bureaux, Av. Youssef Ibn Tachfine, "
+"Tanger 90000, Maroc."
+msgstr ""
+"المسؤول عن معالجة البيانات ذات الطابع الشخصي التي يتم جمعها على هذا الموقع "
+"هو <strong>VR CREATION COMPANY SARL-AU</strong>، شركة مسجلة في طنجة، ومقرها "
+"في مكاتب ابن بطوطة، شارع يوسف بن تاشفين، طنجة 90000، المغرب."
+
+#: templates/core/privacy_policy.html:16
+msgid "2. Données personnelles collectées"
+msgstr "2. البيانات الشخصية المجمّعة"
+
+#: templates/core/privacy_policy.html:17
+msgid ""
+"Nous collectons uniquement les données strictement nécessaires à l'exercice "
+"de notre activité professionnelle et au traitement de vos demandes :"
+msgstr ""
+"نجمع فقط البيانات الضرورية حصرًا لممارسة نشاطنا المهني ومعالجة طلباتكم:"
+
+#: templates/core/privacy_policy.html:19
+msgid "Formulaire de contact & devis :"
+msgstr "نموذج الاتصال وطلب عرض الأسعار:"
+
+#: templates/core/privacy_policy.html:19
+msgid ""
+"Nom complet, adresse email professionnelle ou personnelle, numéro de "
+"téléphone, secteur d'activité, objet de la demande et descriptif du projet."
+msgstr ""
+"الاسم الكامل، البريد الإلكتروني المهني أو الشخصي، رقم الهاتف، قطاع النشاط، "
+"موضوع الطلب ووصف المشروع."
+
+#: templates/core/privacy_policy.html:20
+msgid "Données de navigation & mesure d'audience :"
+msgstr "بيانات التصفح وقياس الجمهور:"
+
+#: templates/core/privacy_policy.html:20
+msgid ""
+"Adresse IP anonymisée, type de navigateur, pages consultées et durée de "
+"navigation (via cookies analytiques avec votre consentement)."
+msgstr ""
+"عنوان IP مجهول الهوية، نوع المتصفح، الصفحات التي تمت زيارتها ومدة التصفح "
+"(عبر ملفات تعريف الارتباط التحليلية بموافقتكم)."
+
+#: templates/core/privacy_policy.html:23
+msgid "3. Finalité de la collecte"
+msgstr "3. الغرض من جمع البيانات"
+
+#: templates/core/privacy_policy.html:24
+msgid "Vos données sont traitées pour les finalités suivantes :"
+msgstr "تتم معالجة بياناتكم للأغراض التالية:"
+
+#: templates/core/privacy_policy.html:26
+msgid ""
+"L'établissement et la transmission de devis personnalisés pour vos projets "
+"3D, visites virtuelles ou branding."
+msgstr ""
+"إعداد وإرسال عروض أسعار مخصصة لمشاريعكم ثلاثية الأبعاد أو الجولات الافتراضية"
+" أو العلامة التجارية."
+
+#: templates/core/privacy_policy.html:27
+msgid ""
+"La gestion de la relation commerciale, des rendez-vous et du suivi de vos "
+"projets."
+msgstr "إدارة العلاقة التجارية والمواعيد ومتابعة مشاريعكم."
+
+#: templates/core/privacy_policy.html:28
+msgid ""
+"L'amélioration continue des fonctionnalités et de l'expérience utilisateur "
+"de notre site internet."
+msgstr "التحسين المستمر لوظائف موقعنا الإلكتروني وتجربة المستخدم."
+
+#: templates/core/privacy_policy.html:31
+msgid "4. Durée de conservation des données"
+msgstr "4. مدة الاحتفاظ بالبيانات"
+
+#: templates/core/privacy_policy.html:33
+msgid ""
+"Les données relatives aux prospects sont conservées pendant une durée "
+"maximale de 3 ans à compter du dernier contact émanant du prospect. Les "
+"données relatives aux clients sont conservées pendant la durée de la "
+"relation contractuelle augmentée des délais légaux de prescription."
+msgstr ""
+"تُحفظ بيانات العملاء المحتملين لمدة أقصاها 3 سنوات من تاريخ آخر تواصل صادر "
+"عن العميل المحتمل. تُحفظ بيانات العملاء طوال مدة العلاقة التعاقدية مضافًا "
+"إليها آجال التقادم القانونية."
+
+#: templates/core/privacy_policy.html:36
+msgid "5. Sécurité et confidentialité"
+msgstr "5. الأمان والسرية"
+
+#: templates/core/privacy_policy.html:38
+msgid ""
+"VR Creation met en œuvre toutes les mesures techniques et organisationnelles"
+" appropriées (chiffrement SSL/TLS HTTPS, restriction d'accès aux serveurs, "
+"pare-feu applicatif) afin de garantir la sécurité et la confidentialité de "
+"vos données personnelles et d'empêcher leur altération, perte ou divulgation"
+" non autorisée."
+msgstr ""
+"تطبّق VR Creation جميع التدابير التقنية والتنظيمية المناسبة (تشفير SSL/TLS "
+"HTTPS، تقييد الوصول إلى الخوادم، جدار حماية تطبيقي) لضمان أمان وسرية "
+"بياناتكم الشخصية ومنع تغييرها أو فقدانها أو إفشائها بشكل غير مصرح به."
+
+#: templates/core/privacy_policy.html:41
+msgid "6. Vos droits (Loi marocaine n° 09-08)"
+msgstr "6. حقوقكم (القانون المغربي رقم 09-08)"
+
+#: templates/core/privacy_policy.html:43
+msgid ""
+"Conformément à la loi marocaine n° 09-08 relative à la protection des "
+"personnes physiques à l'égard du traitement des données à caractère "
+"personnel, vous disposez d'un droit d'accès, d'information, de rectification"
+" et d'opposition concernant vos données."
+msgstr ""
+"وفقاً للقانون المغربي رقم 09-08 المتعلق بحماية الأشخاص الذاتيين تجاه معالجة "
+"المعطيات ذات الطابع الشخصي، يحق لكم الولوج، والاستعلام، والتصحيح، والتعرض "
+"بخصوص معطياتكم."
+
+#: templates/core/privacy_policy.html:46
+msgid ""
+"Pour exercer ces droits, vous pouvez nous adresser une demande accompagnée "
+"d'une preuve d'identité par email à :"
+msgstr ""
+"لممارسة هذه الحقوق، يمكنكم إرسال طلب مرفق بإثبات هوية عبر البريد الإلكتروني "
+"إلى:"
+
+#: templates/core/promotion_detail.html:20
+msgid "Offre sur commission — Zéro investissement"
+msgstr "عرض بالعمولة — بدون استثمار"
+
+#: templates/core/promotion_detail.html:42
+msgid "Présentation"
+msgstr "تقديم"
+
+#: templates/core/promotion_detail.html:43
+msgid "Découvrez notre offre en vidéo"
+msgstr "اكتشفوا عرضنا بالفيديو"
+
+#: templates/core/promotion_detail.html:50
+msgid "Votre navigateur ne supporte pas la lecture vidéo."
+msgstr "متصفحكم لا يدعم تشغيل الفيديو."
+
+#: templates/core/promotion_detail.html:65
+#: templates/portfolio/project_detail.html:41
+msgid "Le Défi"
+msgstr "التحدي"
+
+#: templates/core/promotion_detail.html:78
+msgid "Plans 2D abstraits"
+msgstr "مخططات ثنائية الأبعاد مجردة"
+
+#: templates/core/promotion_detail.html:79
+msgid "Les plans 2D ne parlent qu'aux architectes, pas aux acheteurs finaux."
+msgstr ""
+"المخططات ثنائية الأبعاد لا يفهمها إلا المهندسون المعماريون، وليس المشترون "
+"النهائيون."
+
+#: templates/core/promotion_detail.html:87
+msgid "Coûts de maquette physique élevés"
+msgstr "تكاليف مرتفعة للمجسمات المادية"
+
+#: templates/core/promotion_detail.html:88
+msgid ""
+"Les maquettes physiques coûtent cher et prennent de nombreuses semaines à "
+"fabriquer."
+msgstr "المجسمات المادية مكلفة وتستغرق أسابيع عديدة لتصنيعها."
+
+#: templates/core/promotion_detail.html:96
+msgid "Hésitation et fuite des prospects"
+msgstr "تردد العملاء المحتملين وفقدانهم"
+
+#: templates/core/promotion_detail.html:97
+msgid ""
+"Sans visuel fort, vos prospects hésitent, comparent et partent chez la "
+"concurrence qui a déjà de belles images."
+msgstr ""
+"بدون صور قوية، يتردد عملاؤكم المحتملون ويقارنون ويذهبون إلى المنافسين الذين "
+"لديهم صور جذابة بالفعل."
+
+#: templates/core/promotion_detail.html:116
+msgid "La Solution"
+msgstr "الحل"
+
+#: templates/core/promotion_detail.html:147
+msgid "Le Contenu"
+msgstr "المحتوى"
+
+#: templates/core/promotion_detail.html:148
+msgid "Ce que vous obtenez avec cette offre"
+msgstr "ما تحصلون عليه مع هذا العرض"
+
+#: templates/core/promotion_detail.html:149
+msgid ""
+"Chaque prestation est conçue pour maximiser votre impact commercial et "
+"accélérer vos ventes."
+msgstr "كل خدمة مصمّمة لتعظيم تأثيركم التجاري وتسريع مبيعاتكم."
+
+#: templates/core/promotion_detail.html:163
+msgid "Prestation"
+msgstr "خدمة"
+
+#: templates/core/promotion_detail.html:203
+msgid "Personnalisation"
+msgstr "تخصيص"
+
+#: templates/core/promotion_detail.html:204
+msgid "Personnalisez votre pack"
+msgstr "خصّصوا باقتكم"
+
+#: templates/core/promotion_detail.html:205
+msgid ""
+"Sélectionnez ou désélectionnez les services selon vos besoins. Les services "
+"inclus dans le pack sont pré-cochés."
+msgstr ""
+"حدّدوا أو ألغوا تحديد الخدمات حسب احتياجاتكم. الخدمات المشمولة في الباقة "
+"محددة مسبقًا."
+
+#: templates/core/promotion_detail.html:233
+#: templates/core/promotion_detail.html:468
+msgid "Sélectionné"
+msgstr "محدد"
+
+#: templates/core/promotion_detail.html:235
+#: templates/core/promotion_detail.html:459
+msgid "Ajouter"
+msgstr "إضافة"
+
+#: templates/core/promotion_detail.html:250
+msgid "Votre sélection"
+msgstr "اختياركم"
+
+#: templates/core/promotion_detail.html:252
+msgid "service(s) sélectionné(s)"
+msgstr "خدمة (خدمات) مختارة"
+
+#: templates/core/promotion_detail.html:258
+#: templates/portfolio/virtual_tours.html:99
+msgid "Demander un devis personnalisé"
+msgstr "طلب عرض أسعار مخصص"
+
+#: templates/core/promotion_detail.html:269
+msgid "Notre approche"
+msgstr "منهجنا"
+
+#: templates/core/promotion_detail.html:270
+msgid "Nous sélectionnons le meilleur pour vous"
+msgstr "نختار الأفضل لكم"
+
+#: templates/core/promotion_detail.html:271
+msgid ""
+"Nous analysons votre projet et mettons en place la stratégie la plus "
+"efficace. Vous ne payez rien — nous ne gagnons que si vous vendez."
+msgstr ""
+"نحلل مشروعكم وننفذ الاستراتيجية الأكثر فعالية. لا تدفعون شيئًا — نربح فقط "
+"عندما تبيعون."
+
+#: templates/core/promotion_detail.html:278
+msgid "Site Web"
+msgstr "الموقع الإلكتروني"
+
+#: templates/core/promotion_detail.html:282
+msgid "Visites 3D"
+msgstr "جولات ثلاثية الأبعاد"
+
+#: templates/core/promotion_detail.html:286
+msgid "Branding"
+msgstr "هوية العلامة التجارية"
+
+#: templates/core/promotion_detail.html:294
+msgid "Service client"
+msgstr "خدمة العملاء"
+
+#: templates/core/promotion_detail.html:298
+msgid "Dashboard"
+msgstr "لوحة التحكم"
+
+#: templates/core/promotion_detail.html:309
+msgid "Commission sur vente"
+msgstr "عمولة على البيع"
+
+#: templates/core/promotion_detail.html:311
+msgid "Vous ne payez que si vous vendez"
+msgstr "لا تدفعون إلا عند البيع"
+
+#: templates/core/promotion_detail.html:327
+msgid "Comparatif"
+msgstr "مقارنة"
+
+#: templates/core/promotion_detail.html:328
+msgid "Pourquoi choisir notre solution"
+msgstr "لماذا تختارون حلنا"
+
+#: templates/core/promotion_detail.html:360
+msgid "Processus"
+msgstr "المراحل"
+
+#: templates/core/promotion_detail.html:361
+msgid "Comment ça marche"
+msgstr "كيف يعمل"
+
+#: templates/core/promotion_detail.html:387
+msgid "Action Directe"
+msgstr "إجراء مباشر"
+
+#: templates/core/promotion_detail.html:397
+msgid "Conditions de l'offre"
+msgstr "شروط العرض"
+
+#: templates/core/promotion_detail.html:402
+msgid "Demander mon devis gratuit"
+msgstr "اطلبوا عرض أسعاري المجاني"
+
+#: templates/core/promotion_detail.html:489
+msgid "Pack"
+msgstr "باقة"
+
+#: templates/core/promotion_detail.html:489
+msgid "Services sélectionnés"
+msgstr "الخدمات المختارة"
+
+#: templates/core/promotions_list.html:5
+msgid "Nos Offres & Promotions"
+msgstr "عروضنا وحزمنا الترويجية"
+
+#: templates/core/promotions_list.html:12
+msgid "Solutions Sur Mesure"
+msgstr "حلول مصمّمة خصيصًا"
+
+#: templates/core/promotions_list.html:13
+msgid "Nos offres exclusives pour accélérer vos projets"
+msgstr "عروضنا الحصرية لتسريع مشاريعكم"
+
+#: templates/core/promotions_list.html:14
+msgid ""
+"Découvrez des packs de services conçus spécifiquement pour répondre à vos "
+"objectifs de commercialisation et de valorisation immobilière."
+msgstr ""
+"اكتشفوا باقات خدمات مصمّمة خصيصًا لتلبية أهدافكم في التسويق والتثمين "
+"العقاري."
+
+#: templates/core/promotions_list.html:37
+msgid "Vedette"
+msgstr "مميز"
+
+#: templates/core/promotions_list.html:79
+msgid "Aucune promotion active pour le moment. Revenez bientôt !"
+msgstr "لا توجد عروض ترويجية نشطة حاليًا. عودوا قريبًا!"
+
+#: templates/partials/cookie_banner.html:12
+msgid ""
+"En poursuivant votre navigation sur ce site, vous acceptez l'utilisation de "
+"cookies pour améliorer votre expérience utilisateur et réaliser des "
+"statistiques de visites."
+msgstr ""
+"بمتابعة تصفح هذا الموقع، فإنك توافق على استخدام ملفات تعريف الارتباط لتحسين "
+"تجربة المستخدم وإنشاء إحصائيات الزيارات."
+
+#: templates/partials/cookie_banner.html:13
+msgid "En savoir plus"
+msgstr "اعرف المزيد"
+
+#: templates/partials/cookie_banner.html:20
+msgid "Personnaliser mes choix"
+msgstr "تخصيص خياراتي"
+
+#: templates/partials/cookie_banner.html:25
+msgid "Cookies Nécessaires"
+msgstr "ملفات تعريف الارتباط الضرورية"
+
+#: templates/partials/cookie_banner.html:26
+msgid "Requis pour le bon fonctionnement et la sécurité du site."
+msgstr "مطلوبة للتشغيل السليم للموقع وأمانه."
+
+#: templates/partials/cookie_banner.html:28
+msgid "Toujours actif"
+msgstr "نشط دائماً"
+
+#: templates/partials/cookie_banner.html:34
+msgid "Cookies de statistiques et d'analyse"
+msgstr "ملفات تعريف ارتباط الإحصاءات والتحليل"
+
+#: templates/partials/cookie_banner.html:35
+msgid ""
+"Permettent de mesurer l'audience et d'analyser l'utilisation du site pour "
+"l'améliorer."
+msgstr "تتيح قياس الجمهور وتحليل استخدام الموقع لتحسينه."
+
+#: templates/partials/cookie_banner.html:43
+msgid "Cookies de marketing et réseaux sociaux"
+msgstr "ملفات تعريف ارتباط التسويق ووسائل التواصل الاجتماعي"
+
+#: templates/partials/cookie_banner.html:44
+msgid ""
+"Permettent de vous proposer des publicités personnalisées et de partager du "
+"contenu."
+msgstr "تتيح تقديم إعلانات مخصصة ومشاركة المحتوى."
+
+#: templates/partials/cookie_banner.html:55
+msgid "Accepter"
+msgstr "قبول"
+
+#: templates/partials/cookie_banner.html:58
+msgid "Refuser"
+msgstr "رفض"
+
+#: templates/partials/cookie_banner.html:60
+msgid "Personnaliser"
+msgstr "تخصيص"
+
+#: templates/partials/cookie_banner.html:68
+msgid "Enregistrer mes choix"
+msgstr "حفظ خياراتي"
+
+#: templates/partials/cookie_banner.html:71
+msgid "Retour"
+msgstr "عودة"
+
+#: templates/partials/featured_pack_banner.html:19
+#: templates/partials/promotion_banner.html:10
+msgid "Offre Exclusive"
+msgstr "عرض حصري"
+
+#: templates/partials/featured_pack_banner.html:35
+#: templates/partials/promotion_banner.html:24
+msgid "Devis gratuit"
+msgstr "عرض أسعار مجاني"
+
+#: templates/partials/footer.html:15
+msgid ""
+"Studio de création 3D, visites virtuelles immersives et production visuelle "
+"haut de gamme pour l'immobilier et l'architecture à Tanger et dans le Nord "
+"du Maroc."
+msgstr ""
+"استوديو للإبداع ثلاثي الأبعاد والجولات الافتراضية الغامرة والإنتاج البصري "
+"الراقي للعقار والهندسة المعمارية في طنجة وشمال المغرب."
+
+#: templates/partials/footer.html:39
+msgid "Navigation"
+msgstr "التنقل"
+
+#: templates/partials/footer.html:44 templates/partials/header.html:17
+#: templates/partials/header.html:87
+msgid "Réalisations"
+msgstr "الأعمال"
+
+#: templates/partials/footer.html:46
+msgid "Démos 360°"
+msgstr "عروض توضيحية 360°"
+
+#: templates/partials/footer.html:57
+msgid "Solutions 3D & Digitales"
+msgstr "حلول ثلاثية الأبعاد ورقمية"
+
+#: templates/partials/footer.html:59
+msgid "Modélisation 3D architecturale"
+msgstr "النمذجة المعمارية ثلاثية الأبعاد"
+
+#: templates/partials/footer.html:61
+msgid "Captures 360° d'espaces"
+msgstr "التقاط 360° للمساحات"
+
+#: templates/partials/footer.html:62
+msgid "Photographie & drone"
+msgstr "التصوير الفوتوغرافي والطائرات المسيّرة"
+
+#: templates/partials/footer.html:63
+msgid "Animation 3D & motion"
+msgstr "الرسوم المتحركة ثلاثية الأبعاد والحركة"
+
+#: templates/partials/footer.html:64
+msgid "Branding & communication"
+msgstr "العلامة التجارية والتواصل"
+
+#: templates/partials/footer.html:65
+msgid "Marketing digital & leads"
+msgstr "التسويق الرقمي وتوليد العملاء المحتملين"
+
+#: templates/partials/footer.html:79
+msgid ""
+"Zone d'intervention : Tanger, Tétouan, Asilah, Chefchaouen — Nord du Maroc"
+msgstr "منطقة التدخل: طنجة، تطوان، أصيلة، شفشاون — شمال المغرب"
+
+#: templates/partials/footer.html:100
+msgid "Tous droits réservés."
+msgstr "جميع الحقوق محفوظة."
+
+#: templates/partials/footer.html:104
+msgid "Politique de confidentialité"
+msgstr "سياسة الخصوصية"
+
+#: templates/partials/header.html:26
+msgid "Mode Immersif VR"
+msgstr "وضع الواقع الافتراضي"
+
+#: templates/partials/header.html:32 templates/partials/header.html:98
+msgid "Mode Cyber-VR"
+msgstr "وضع الواقع الافتراضي السيبراني"
+
+#: templates/partials/header.html:35
+msgid ""
+"Simule un espace virtuel 3D en transformant le site avec un design néon et "
+"des particules cosmiques flottantes !"
+msgstr ""
+"يحاكي مساحة ثلاثية الأبعاد تفاعلية عن طريق تحويل الموقع بتصميم نيون وجزيئات "
+"كونية عائمة!"
+
+#: templates/partials/header.html:43
+msgid "Changer de langue"
+msgstr "تغيير اللغة"
+
+#: templates/partials/header.html:99
+msgid "Simule un espace virtuel 3D (ambiance néon et particules cosmiques)."
+msgstr "يحاكي مساحة ثلاثية الأبعاد تفاعلية (تصميم نيون وجزيئات كونية)."
+
+#: templates/partials/process_steps.html:6
+msgid "Notre méthode"
+msgstr "منهجيتنا"
+
+#: templates/partials/process_steps.html:7
+msgid "Comment nous travaillons"
+msgstr "كيف نعمل"
+
+#: templates/partials/process_steps.html:8
+msgid ""
+"Un processus éprouvé pour garantir des résultats exceptionnels à chaque "
+"projet, du premier échange à la livraison finale."
+msgstr ""
+"عملية مجرّبة لضمان نتائج استثنائية في كل مشروع، من أول تواصل حتى التسليم "
+"النهائي."
+
+#: templates/partials/promotion_banner.html:13
+msgid "Pack Spécial Promoteurs Débutants"
+msgstr "باقة خاصة للمطورين العقاريين المبتدئين"
+
+#: templates/partials/promotion_banner.html:16
+msgid ""
+"Vous avez un projet immobilier en préparation ? Vendez sur plan avant de "
+"poser la première pierre grâce à notre pack visuel 3D et visite virtuelle "
+"tout-en-un — conçu sans budget d'agence."
+msgstr ""
+"هل لديكم مشروع عقاري قيد التحضير؟ بيعوا على المخطط قبل وضع الحجر الأول بفضل "
+"باقتنا المتكاملة للتصور ثلاثي الأبعاد والجولة الافتراضية — مصمّمة بدون "
+"ميزانية وكالة."
+
+#: templates/portfolio/casestudy_detail.html:27
+msgid "Le Problème"
+msgstr "المشكلة"
+
+#: templates/portfolio/casestudy_detail.html:38
+msgid "Importance du Service"
+msgstr "أهمية الخدمة"
+
+#: templates/portfolio/casestudy_detail.html:50
+msgid "Efficacité"
+msgstr "الكفاءة"
+
+#: templates/portfolio/casestudy_detail.html:71
+msgid "Voir le projet détaillé"
+msgstr "عرض المشروع بالتفصيل"
+
+#: templates/portfolio/casestudy_list.html:5
+msgid "Études de cas : projets 3D et visites virtuelles"
+msgstr "دراسات الحالة: مشاريع ثلاثية الأبعاد وجولات افتراضية"
+
+#: templates/portfolio/casestudy_list.html:29
+msgid "Lire l'étude"
+msgstr "قراءة الدراسة"
+
+#: templates/portfolio/casestudy_list.html:36
+msgid "Aucune étude de cas disponible."
+msgstr "لا توجد دراسات حالة متاحة."
+
+#: templates/portfolio/project_detail.html:32
+msgid "À propos du projet"
+msgstr "عن المشروع"
+
+#: templates/portfolio/project_detail.html:51
+msgid "Notre Solution"
+msgstr "حلنا"
+
+#: templates/portfolio/project_detail.html:61
+msgid "Le Résultat"
+msgstr "النتيجة"
+
+#: templates/portfolio/project_detail.html:75
+msgid "Visite Virtuelle Immersive 360°"
+msgstr "جولة افتراضية غامرة 360°"
+
+#: templates/portfolio/project_detail.html:83
+msgid "Lancer la visite virtuelle 360°"
+msgstr "ابدأ الجولة الافتراضية 360°"
+
+#: templates/portfolio/project_detail.html:94
+msgid "Galerie d'Images & Rendu 3D"
+msgstr "معرض الصور والتصورات ثلاثية الأبعاد"
+
+#: templates/portfolio/project_detail.html:119
+msgid "Agrandir l'image"
+msgstr "تكبير الصورة"
+
+#: templates/portfolio/project_detail.html:133
+msgid "Fiche Technique"
+msgstr "بطاقة تقنية"
+
+#: templates/portfolio/project_detail.html:167
+msgid "Localisation"
+msgstr "الموقع"
+
+#: templates/portfolio/project_detail.html:191
+msgid "Outils"
+msgstr "الأدوات"
+
+#: templates/portfolio/project_detail.html:211
+msgid "Projet Similaire en vue ?"
+msgstr "لديكم مشروع مماثل؟"
+
+#: templates/portfolio/project_detail.html:213
+msgid ""
+"Confiez-nous vos plans 2D et laissez-nous les transformer en une expérience "
+"immersive."
+msgstr "سلّمونا مخططاتكم ثنائية الأبعاد ودعونا نحوّلها إلى تجربة غامرة."
+
+#: templates/portfolio/project_detail.html:216
+msgid "Estimer mon projet"
+msgstr "تقدير مشروعي"
+
+#: templates/portfolio/project_detail.html:227
+msgid "Projets Connexes"
+msgstr "مشاريع ذات صلة"
+
+#: templates/portfolio/project_detail.html:253
+#: templates/services/service_detail.html:172
+msgid "Fermer"
+msgstr "إغلاق"
+
+#: templates/portfolio/project_detail.html:258
+#: templates/services/service_detail.html:175
+msgid "Précédent"
+msgstr "السابق"
+
+#: templates/portfolio/project_detail.html:261
+#: templates/services/service_detail.html:178
+msgid "Suivant"
+msgstr "التالي"
+
+#: templates/portfolio/project_detail.html:271
+msgid "Agrandissement du projet 3D"
+msgstr "تكبير المشروع ثلاثي الأبعاد"
+
+#: templates/portfolio/project_list.html:5
+msgid "Nos réalisations 3D et visites virtuelles"
+msgstr "مشاريعنا ثلاثية الأبعاد وجولاتنا الافتراضية"
+
+#: templates/portfolio/project_list.html:6
+msgid "Portfolio"
+msgstr "الأعمال"
+
+#: templates/portfolio/project_list.html:23
+msgid "Voir le projet"
+msgstr "عرض المشروع"
+
+#: templates/portfolio/project_list.html:34
+msgid "Aucun projet disponible pour le moment."
+msgstr "لا توجد مشاريع متاحة حالياً."
+
+#: templates/portfolio/virtual_tours.html:23
+msgid "Démonstrations de Visites 360°"
+msgstr "عروض توضيحية للجولات الافتراضية 360°"
+
+#: templates/portfolio/virtual_tours.html:24
+msgid "Réalisations 360°"
+msgstr "إنجازات 360°"
+
+#: templates/portfolio/virtual_tours.html:30
+msgid "Portfolio Immersif"
+msgstr "معرض أعمال غامر"
+
+#: templates/portfolio/virtual_tours.html:32
+msgid "Explorez nos démonstrations de visites 360° interactives"
+msgstr "استكشفوا عروضنا التوضيحية للجولات التفاعلية 360°"
+
+#: templates/portfolio/virtual_tours.html:35
+msgid ""
+"Testez directement ci-dessous l'expérience immersive proposée à vos futurs "
+"acquéreurs. Faites pivoter la vue à 360°, zoomez sur les détails "
+"architecturaux et découvrez le niveau de finition de nos modélisations 3D et"
+" captures d'espaces réels à Tanger."
+msgstr ""
+"جربوا مباشرة أدناه التجربة الغامرة المقدمة لمشتريكم المستقبليين. قوموا "
+"بتدوير المنظر بزاوية 360 درجة، وقربوا التفاصيل المعمارية واكتشفوا مستوى "
+"الدقة والتشطيب في نماذجنا ثلاثية الأبعاد والتصوير الواقعي للمساحات في طنجة."
+
+#: templates/portfolio/virtual_tours.html:39
+msgid "Cliquez et glissez sur les fenêtres pour explorer à 360°"
+msgstr "انقروا واسحبوا على النوافذ للاستكشاف بزاوية 360°"
+
+#: templates/portfolio/virtual_tours.html:52
+msgid "Visite 360°"
+msgstr "جولة 360°"
+
+#: templates/portfolio/virtual_tours.html:71
+msgid "Fiche complète du projet"
+msgstr "بطاقة المشروع الكاملة"
+
+#: templates/portfolio/virtual_tours.html:74
+msgid "Commander un projet similaire"
+msgstr "طلب مشروع مماثل"
+
+#: templates/portfolio/virtual_tours.html:81
+msgid "Aucune visite virtuelle 360° disponible pour le moment."
+msgstr "لا توجد جولات افتراضية 360° متاحة حاليًا."
+
+#: templates/portfolio/virtual_tours.html:88
+msgid "Service Professionnel"
+msgstr "خدمة احترافية"
+
+#: templates/portfolio/virtual_tours.html:89
+msgid ""
+"Vous souhaitez intégrer une visite virtuelle à votre programme immobilier ?"
+msgstr "هل ترغبون في دمج جولة افتراضية في برنامجكم العقاري؟"
+
+#: templates/portfolio/virtual_tours.html:91
+msgid ""
+"Découvrez les spécifications techniques, tarifs et options de notre "
+"prestation de visite virtuelle 3D sur plan (VEFA) et capture d'espaces à "
+"Tanger."
+msgstr ""
+"اكتشفوا المواصفات التقنية والأسعار وخيارات خدمة الجولة الافتراضية ثلاثية "
+"الأبعاد على المخطط (البيع على التصاميم) والتقاط المساحات في طنجة."
+
+#: templates/portfolio/virtual_tours.html:96
+msgid "Découvrir le service Visites 3D"
+msgstr "اكتشفوا خدمة الجولات ثلاثية الأبعاد"
+
+#: templates/sectors/sector_detail.html:16
+msgid ""
+"Aperçu réservé à l'équipe : cette page est en brouillon ou non traduite dans"
+" cette langue. Elle n'est ni publique ni indexée."
+msgstr ""
+"معاينة خاصة بالفريق: هذه الصفحة مسودة أو غير مترجمة بهذه اللغة. ليست عامة "
+"ولا مفهرسة."
+
+#: templates/sectors/sector_detail.html:32
+msgid "Les difficultés que nous rencontrons le plus souvent"
+msgstr "الصعوبات التي نصادفها غالباً"
+
+#: templates/sectors/sector_detail.html:44
+msgid "Les services adaptés"
+msgstr "الخدمات المناسبة"
+
+#: templates/sectors/sector_detail.html:59
+msgid "Les bénéfices pour votre activité"
+msgstr "الفوائد لنشاطك"
+
+#: templates/sectors/sector_detail.html:81
+msgid "Réalisations dans ce secteur"
+msgstr "مشاريع في هذا القطاع"
+
+#: templates/sectors/sector_detail.html:113
+msgid "Parlons de votre projet"
+msgstr "لنتحدث عن مشروعك"
+
+#: templates/sectors/sector_list.html:7
+msgid "Secteurs d'activité"
+msgstr "قطاعات النشاط"
+
+#: templates/sectors/sector_list.html:13
+msgid ""
+"Chaque secteur a ses contraintes de vente et de communication. Découvrez "
+"comment nous adaptons la 3D, les visites virtuelles et la production "
+"visuelle à votre activité."
+msgstr ""
+"لكل قطاع إكراهاته في البيع والتواصل. اكتشف كيف نكيّف الأبعاد الثلاثية "
+"والجولات الافتراضية والإنتاج البصري مع نشاطك."
+
+#: templates/services/service_detail.html:30
+msgid "Présentation du service"
+msgstr "تقديم الخدمة"
+
+#: templates/services/service_detail.html:45
+msgid "Galerie de réalisations"
+msgstr "معرض الإنجازات"
+
+#: templates/services/service_detail.html:70
+msgid "Portfolio & Réalisations"
+msgstr "معرض الأعمال والإنجازات"
+
+#: templates/services/service_detail.html:71
+msgid "Découvrez nos projets concrets"
+msgstr "اكتشفوا مشاريعنا الفعلية"
+
+#: templates/services/service_detail.html:72
+msgid ""
+"Consultez nos réalisations récentes pour promoteurs et architectes à Tanger."
+msgstr ""
+"اطّلعوا على أحدث إنجازاتنا للمطورين العقاريين والمهندسين المعماريين في طنجة."
+
+#: templates/services/service_detail.html:75
+msgid "Voir les réalisations"
+msgstr "عرض الإنجازات"
+
+#: templates/services/service_detail.html:81
+msgid "Notre méthode de travail"
+msgstr "منهجية عملنا"
+
+#: templates/services/service_detail.html:100
+msgid "Questions fréquentes sur ce service"
+msgstr "الأسئلة الشائعة حول هذه الخدمة"
+
+#: templates/services/service_detail.html:118
+msgid "Intéressé par ce service ?"
+msgstr "مهتمون بهذه الخدمة؟"
+
+#: templates/services/service_detail.html:119
+msgid ""
+"Contactez-nous pour un devis gratuit et personnalisé. Notre équipe à Tanger "
+"est à votre écoute."
+msgstr ""
+"تواصلوا معنا للحصول على عرض أسعار مجاني ومخصص. فريقنا في طنجة في خدمتكم."
+
+#: templates/services/service_detail.html:156
+msgid "Besoin d'informations ?"
+msgstr "هل تحتاجون إلى معلومات؟"
+
+#: templates/services/service_detail.html:158
+msgid ""
+"Contactez nos experts à Tanger pour en savoir plus et obtenir un devis "
+"personnalisé."
+msgstr "تواصلوا مع خبرائنا في طنجة لمعرفة المزيد والحصول على عرض أسعار مخصص."
+
+#: templates/services/service_detail.html:161
+msgid "Nous Contacter"
+msgstr "اتصل بنا"
+
+#: templates/services/service_detail.html:182
+msgid "Galerie VR Creation"
+msgstr "معرض VR Creation"
+
+#: templates/services/service_list.html:9
+msgid "Nos services 3D et visites virtuelles"
+msgstr "خدماتنا ثلاثية الأبعاد والجولات الافتراضية"
+
+#: templates/services/service_list.html:16
+msgid "Expertise 360°"
+msgstr "خبرة 360°"
+
+#: templates/services/service_list.html:18
+msgid ""
+"Solutions visuelles & technologiques pour valoriser vos projets à Tanger"
+msgstr "حلول بصرية وتكنولوجية لتثمين مشاريعكم في طنجة"
+
+#: templates/services/service_list.html:21
+msgid ""
+"Chez <strong>VR Creation</strong>, nous accompagnons les promoteurs "
+"immobiliers, architectes, hôteliers et chefs d'entreprise à Tanger et dans "
+"le Nord du Maroc à chaque phase de leur développement commercial. De la "
+"première esquisse architecturale avec nos rendus 3D photoréalistes jusqu'à "
+"la commercialisation sur plan via nos visites virtuelles 360° interactives, "
+"nous concevons des outils immersifs pensés pour séduire vos prospects et "
+"accélérer vos ventes."
+msgstr ""
+"في <strong>VR Creation</strong>، نرافق المطورين العقاريين والمهندسين "
+"المعماريين وأصحاب الفنادق ومديري الشركات في طنجة وشمال المغرب في كل مرحلة من"
+" مراحل نموهم التجاري. بدءاً من المخططات المعمارية الأولى مع الرندرات ثلاثية "
+"الأبعاد فائقة الواقعية وحتى البيع على الخارطة عبر جولاتنا الافتراضية 360° "
+"التفاعلية، نصمم أدوات غامرة تستهدف جذب عملائكم المحتملين وتسريع مبيعاتكم."
+
+#: templates/services/service_list.html:24
+msgid ""
+"Notre studio réunit sous un même toit les compétences clés de la production "
+"visuelle moderne : modélisation 3D, scans et captures 360° réelles, "
+"photographie d'architecture et prises de vues aériennes par drone, identité "
+"de marque et génération de prospects qualifiés."
+msgstr ""
+"يجمع استوديونا تحت سقف واحد المهارات الأساسية للإنتاج البصري الحديث: النمذجة"
+" ثلاثية الأبعاد، والمسح والتصوير الحقيقي 360 درجة، والتصوير الفوتوغرافي "
+"المعماري، والتصوير الجوي بالدرون، وتطوير الهوية البصرية، وتوليد العملاء "
+"المؤهلين."
+
+#: templates/partials/cookie_banner.html:13
+msgid "Notre politique de cookies"
+msgstr "سياستنا بشأن ملفات تعريف الارتباط"

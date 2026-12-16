@@ -2,9 +2,11 @@
 Portfolio views — Projects, Case Studies, Virtual Tours.
 """
 from django.db.models import Q
+from django.http import Http404
 from django.shortcuts import render, get_object_or_404
 
 from .models import Sector, Project, CaseStudy
+from apps.seo.i18n import canonical_redirect
 from apps.seo.models import PageSEO
 
 
@@ -41,6 +43,9 @@ def project_detail(request, slug):
         Project.objects.select_related('sector'),
         Q(slug_fr=slug) | Q(slug_en=slug) | Q(slug_ar=slug)
     )
+    redirect = canonical_redirect(request, project)
+    if redirect:
+        return redirect
     gallery = project.gallery_images.all()
     related_projects = Project.objects.filter(
         sector=project.sector
@@ -50,6 +55,7 @@ def project_detail(request, slug):
         'project': project,
         'gallery': gallery,
         'related_projects': related_projects,
+        'project_services': list(project.services.filter(is_active=True)),
         'page_identifier': 'project_detail',
     })
 
@@ -73,10 +79,18 @@ def casestudy_list(request):
 
 def casestudy_detail(request, slug):
     """Case study detail — Problem / Importance / Result / Efficiency."""
-    case_study = get_object_or_404(
-        CaseStudy.objects.select_related('sector', 'project'),
-        Q(slug_fr=slug) | Q(slug_en=slug) | Q(slug_ar=slug)
-    )
+    by_slug = Q(slug_fr=slug) | Q(slug_en=slug) | Q(slug_ar=slug)
+    case_study = CaseStudy.objects.select_related('sector', 'project').filter(by_slug).first()
+    if case_study is None:
+        # Legacy links pointed to /etudes-de-cas/<project-slug>/ although the content
+        # lives under /realisations/<project-slug>/ -> permanent redirect, not a 404.
+        project = Project.objects.filter(by_slug).first()
+        if project is not None:
+            return canonical_redirect(request, project)
+        raise Http404('Case study not found')
+    redirect = canonical_redirect(request, case_study)
+    if redirect:
+        return redirect
     other_studies = CaseStudy.objects.exclude(pk=case_study.pk)[:3]
 
     return render(request, 'portfolio/casestudy_detail.html', {

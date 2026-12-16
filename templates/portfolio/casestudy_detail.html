@@ -1,5 +1,5 @@
 {% extends "base.html" %}
-{% load i18n static seo_tags %}
+{% load i18n static seo_tags media_tags %}
 
 {% block jsonld_extra %}
 {% jsonld_breadcrumb "Études de cas" "/fr/etudes-de-cas/" case_study.title "" %}
@@ -13,9 +13,9 @@
         
         <div class="mb-12">
             {% if case_study.featured_image %}
-            <img src="{{ case_study.featured_image.url }}" alt="{{ case_study.title }}" class="w-full rounded-2xl shadow-md">
+            {% responsive_image case_study.featured_image alt=case_study.title css="w-full h-auto rounded-2xl shadow-md" sizes="(min-width:1024px) 50vw, 100vw" loading="eager" %}
             {% else %}
-            <img src="https://images.unsplash.com/photo-1542361345-89ce583cded4?w=1200&q=80" alt="{{ case_study.title }}" class="w-full rounded-2xl shadow-md">
+            <img src="/static/img/strategic/projet-immobilier.webp" alt="" class="w-full h-auto rounded-2xl shadow-md" width="1200" height="630">
             {% endif %}
         </div>
         

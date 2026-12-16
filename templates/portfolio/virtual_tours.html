@@ -1,9 +1,8 @@
 {% extends "base.html" %}
-{% load i18n static seo_tags %}
+{% load i18n static seo_tags site_tags %}
 
 {% block extra_head %}
-<!-- Pannellum 360 Viewer CSS (Self-hosted, loaded ONLY on 360 tours page) -->
-<link rel="stylesheet" href="{% static 'vendor/pannellum/pannellum.css' %}">
+{# Pannellum CSS/JS are loaded on demand by static/js/tour-loader.js #}
 <style>
     .pnlm-load-button {
         background-color: var(--primary, #3D8EB9) !important;
@@ -92,7 +91,8 @@
                 {% trans "Découvrez les spécifications techniques, tarifs et options de notre prestation de visite virtuelle 3D sur plan (VEFA) et capture d'espaces à Tanger." %}
             </p>
             <div class="flex flex-wrap justify-center gap-4">
-                <a href="{% url 'services:detail' 'visites-virtuelles' %}" class="btn bg-white text-dark hover:bg-gray-100 px-8 py-3.5 font-bold shadow-md">
+                {% service_url 'visites-virtuelles' as vv_url %}
+                <a href="{{ vv_url|default:'#' }}" class="btn bg-white text-dark hover:bg-gray-100 px-8 py-3.5 font-bold shadow-md">
                     <i class="fas fa-info-circle mr-2 text-primary"></i>{% trans "Découvrir le service Visites 3D" %}
                 </a>
                 <a href="{% url 'contact:contact' %}" class="btn btn-primary px-8 py-3.5 font-bold shadow-md">
@@ -105,41 +105,5 @@
 {% endblock %}
 
 {% block extra_js %}
-<!-- Self-hosted Pannellum 360 Viewer JS with defer -->
-<script src="{% static 'vendor/pannellum/pannellum.js' %}" defer></script>
-<script>
-    document.addEventListener('DOMContentLoaded', function() {
-        const viewers = document.querySelectorAll('.js-panorama');
-        function initPanoramas() {
-            if (!window.pannellum) {
-                setTimeout(initPanoramas, 50);
-                return;
-            }
-            viewers.forEach(function(el) {
-                const src = el.getAttribute('data-src');
-                const title = el.getAttribute('data-title');
-                if (src) {
-                    try {
-                        pannellum.viewer(el.id, {
-                            "type": "equirectangular",
-                            "panorama": src,
-                            "title": title,
-                            "autoLoad": true,
-                            "autoRotate": -1.5,
-                            "compass": true,
-                            "showZoomCtrl": true,
-                            "showFullscreenCtrl": true,
-                            "hfov": 100,
-                            "minHfov": 50,
-                            "maxHfov": 120
-                        });
-                    } catch(e) {
-                        console.warn("Pannellum init error on " + el.id, e);
-                    }
-                }
-            });
-        }
-        initPanoramas();
-    });
-</script>
+<script src="{% static 'js/tour-loader.js' %}" data-pannellum-css="{% static 'vendor/pannellum/pannellum.css' %}" data-pannellum-js="{% static 'vendor/pannellum/pannellum.js' %}" defer></script>
 {% endblock %}

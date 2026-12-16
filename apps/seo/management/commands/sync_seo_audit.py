@@ -86,7 +86,7 @@ class Command(BaseCommand):
 <h3 class="text-2xl font-bold text-dark mt-8 mb-4">Études de cas concrètes</h3>
 <p class="text-gray-600 text-sm mb-4 leading-relaxed">
     Découvrez comment nos rendus 3D ont permis à nos clients de concrétiser leurs objectifs :
-    consultez notre réalisation pour la <a href="/fr/etudes-de-cas/residence-azure/" class="text-primary font-bold hover:underline">Résidence Azure Tanger</a> (taux de vente anticipée de 60%) ou la <a href="/fr/etudes-de-cas/villa-mediterranee/" class="text-primary font-bold hover:underline">Villa Méditerranée</a>.
+    consultez notre réalisation pour la <a href="/fr/realisations/residence-azure/" class="text-primary font-bold hover:underline">Résidence Azure Tanger</a> (taux de vente anticipée de 60%) ou la <a href="/fr/realisations/villa-mediterranee/" class="text-primary font-bold hover:underline">Villa Méditerranée</a>.
 </p>"""
             s3d.full_description_fr = s3d.full_description
             s3d.save()
@@ -204,7 +204,7 @@ class Command(BaseCommand):
 </ul>
 
 <p class="text-gray-600 text-sm mb-4 leading-relaxed">
-    Consultez un exemple concret : découvrez notre visite interactive pour le <a href="/fr/etudes-de-cas/concept-store-lumiere/" class="text-primary font-bold hover:underline">Concept Store Lumière à Tanger</a>.
+    Consultez un exemple concret : découvrez notre visite interactive pour le <a href="/fr/realisations/concept-store-lumiere/" class="text-primary font-bold hover:underline">Concept Store Lumière à Tanger</a>.
 </p>"""
             c360.full_description_fr = c360.full_description
             c360.save()

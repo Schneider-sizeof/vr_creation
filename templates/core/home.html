@@ -1,10 +1,8 @@
 {% extends "base.html" %}
-{% load i18n static %}
+{% load i18n static media_tags seo_tags %}
 
 {% block extra_head %}
-{% if site_settings.hero_video_poster %}
-<link rel="preload" as="image" href="{{ site_settings.hero_video_poster.url }}" fetchpriority="high">
-{% endif %}
+{% if site_settings.hero_video_poster %}{% image_preload site_settings.hero_video_poster sizes="100vw" %}{% endif %}
 {% endblock %}
 
 {% block content %}
@@ -12,45 +10,40 @@
      SECTION 1 — HERO (Full-width video background)
      ═══════════════════════════════════════════════ -->
 <section class="relative min-h-[90vh] flex items-center overflow-hidden">
-    <!-- Mobile: Lightweight High-Priority Poster (Instant LCP ~1.5s, saves 11.4 MB on mobile 4G) -->
+    {% trans "VR Creation — Modélisation 3D et visites virtuelles à Tanger" as hero_alt %}
     {% if site_settings.hero_video_poster %}
-    <img src="{{ site_settings.hero_video_poster.url }}" 
-         alt="{% trans "VR Creation — Modélisation 3D et visites virtuelles à Tanger" %}" 
-         class="absolute inset-0 w-full h-full object-cover z-0 {% if site_settings.hero_video %}md:hidden{% endif %}"
-         fetchpriority="high"
-         loading="eager"
-         width="1920" height="1080">
-    {% endif %}
-
-    <!-- Desktop (md+): Background Video loaded ONLY on desktop (window.innerWidth >= 768) -->
-    {% if site_settings.hero_video %}
-    <video
-        id="hero-desktop-video"
-        class="hidden md:block absolute inset-0 w-full h-full object-cover z-0"
-        data-src="{{ site_settings.hero_video.url }}"
-        muted loop playsinline preload="none"
-        {% if site_settings.hero_video_poster %}poster="{{ site_settings.hero_video_poster.url }}"{% endif %}
-        aria-hidden="true"
-    >
-        <track kind="captions" srclang="fr" label="Vidéo d'ambiance 3D sans dialogue">
-    </video>
-    <script>
-        (function() {
-            if (window.innerWidth >= 768) {
-                var v = document.getElementById('hero-desktop-video');
-                if (v && v.dataset.src) {
-                    v.src = v.dataset.src;
-                    v.autoplay = true;
-                    v.play().catch(function(){});
-                }
-            }
-        })();
-    </script>
-    {% elif site_settings.hero_video_poster and not site_settings.hero_video %}
-    <img src="{{ site_settings.hero_video_poster.url }}" alt="{% trans "VR Creation — Modélisation 3D et visites virtuelles à Tanger" %}" class="hidden md:block absolute inset-0 w-full h-full object-cover z-0" width="1920" height="1080">
+    {# LCP image (mobile + desktop): responsive WebP variants, never lazy-loaded #}
+    {% responsive_image site_settings.hero_video_poster alt=hero_alt css="absolute inset-0 w-full h-full object-cover z-0" sizes="100vw" loading="eager" fetchpriority="high" %}
     {% else %}
     <!-- Cinematic fallback gradient -->
     <div class="absolute inset-0 z-0" style="background: linear-gradient(135deg, #0a1628 0%, #132742 40%, #1a3a5c 70%, #0d2137 100%);"></div>
+    {% endif %}
+
+    {% if site_settings.hero_video %}
+    {% comment %}Desktop-only ambient video. No poster attribute (the image above is the poster) and no src until the page has loaded: the video never competes with the LCP image and is never downloaded on mobile, with reduced motion or with Save-Data / slow connections.{% endcomment %}
+    <video id="hero-desktop-video"
+        class="hidden md:block absolute inset-0 w-full h-full object-cover z-0 opacity-0 transition-opacity duration-700"
+        data-src="{{ site_settings.hero_video.url }}"
+        muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" disablepictureinpicture></video>
+    <script>
+        (function () {
+            var v = document.getElementById('hero-desktop-video');
+            if (!v || !v.dataset.src) return;
+            var mq = window.matchMedia;
+            var conn = navigator.connection || {};
+            if (!mq('(min-width: 768px)').matches) return;
+            if (mq('(prefers-reduced-motion: reduce)').matches) return;
+            if (conn.saveData || /(^|-)2g|3g/.test(conn.effectiveType || '')) return;
+            function start() {
+                v.src = v.dataset.src;
+                v.addEventListener('playing', function () { v.classList.remove('opacity-0'); }, { once: true });
+                var p = v.play();
+                if (p && p.catch) p.catch(function () {});
+            }
+            function later() { ('requestIdleCallback' in window) ? requestIdleCallback(start, { timeout: 2500 }) : setTimeout(start, 800); }
+            if (document.readyState === 'complete') later(); else window.addEventListener('load', later, { once: true });
+        })();
+    </script>
     {% endif %}
 
     <!-- Dark gradient overlay for text readability -->
@@ -69,7 +62,7 @@
                 {% if site_settings.hero_subheadline %}{{ site_settings.hero_subheadline }}{% else %}{% trans "Modélisation 3D, photographie, visites virtuelles, branding et communication visuelle — nous transformons vos projets en expériences visuelles qui séduisent et convertissent." %}{% endif %}
             </p>
             <div class="flex flex-wrap gap-4 animate-fade-in-up" style="animation-delay: 0.4s;">
-                <a href="{{ site_settings.hero_cta1_link|default:'#services' }}" class="btn btn-outline border-white/40 text-white hover:bg-white hover:text-dark px-8 py-4 text-base font-bold backdrop-blur-sm">
+                <a href="{{ site_settings.hero_cta1_link|default:'#services'|localize_url }}" class="btn btn-outline border-white/40 text-white hover:bg-white hover:text-dark px-8 py-4 text-base font-bold backdrop-blur-sm">
                     {% if site_settings.hero_cta1_label %}{{ site_settings.hero_cta1_label }}{% else %}{% trans "Découvrir nos solutions" %}{% endif %}
                 </a>
                 <a href="{% url 'contact:contact' %}" class="btn btn-primary px-8 py-4 text-base font-bold shadow-lg" style="box-shadow: 0 8px 30px rgba(61,142,185,0.4);">
@@ -131,7 +124,7 @@
             <a href="{% url 'services:detail' service.slug %}" class="group relative block rounded-2xl overflow-hidden shadow-md hover:shadow-2xl transition-all duration-500 aspect-[4/3] animate-on-scroll slide-up" style="transition-delay: {{ forloop.counter }}00ms;">
                 <div class="absolute inset-0 bg-gradient-to-br from-slate-900 via-primary-dark to-slate-950"></div>
                 {% if service.featured_image %}
-                <img src="{{ service.featured_image.url }}" alt="{{ service.title }} — Studio 3D Tanger" class="absolute inset-0 w-full h-full object-cover group-hover:scale-110 transition-transform duration-700 ease-out z-0" width="600" height="450" loading="lazy" decoding="async" onerror="this.style.display='none'">
+                {% responsive_image service.featured_image alt=service.title css="absolute inset-0 w-full h-full object-cover group-hover:scale-110 transition-transform duration-700 ease-out z-0" sizes="(min-width:1024px) 33vw, (min-width:768px) 50vw, 100vw" extra="onerror=\"this.style.display='none'\"" %}
                 {% endif %}
                 <div class="absolute inset-0 bg-gradient-to-t from-black/95 via-black/75 to-black/50 group-hover:via-black/80 transition-all duration-500 z-10"></div>
                 <div class="absolute inset-0 p-6 flex flex-col justify-end text-white z-20">
@@ -185,7 +178,7 @@
             <div class="group relative rounded-2xl p-6 md:p-7 flex flex-col justify-between text-center transition-all duration-300 hover:-translate-y-2 overflow-hidden min-h-[320px] animate-on-scroll slide-up {% if item.background_image %}shadow-xl hover:shadow-2xl border border-slate-700/60 hover:border-primary/60{% else %}strength-card-light bg-white shadow-[0_4px_20px_rgba(0,0,0,0.04)] hover:shadow-[0_16px_36px_rgba(61,142,185,0.14)] border border-slate-100 hover:border-primary/40{% endif %}" style="transition-delay: {{ forloop.counter }}00ms;">
                 {% if item.background_image %}
                 <!-- Background Image & Deep Protective Overlay for 100% Instant Legibility -->
-                <img src="{{ item.background_image.url }}" alt="{{ item.title }} — Studio 3D VR Creation Tanger" class="absolute inset-0 w-full h-full object-cover z-0 transition-transform duration-700 ease-out group-hover:scale-105" width="400" height="320" loading="lazy" onerror="this.style.display='none'">
+                {% responsive_image item.background_image alt="" css="absolute inset-0 w-full h-full object-cover z-0 transition-transform duration-700 ease-out group-hover:scale-105" sizes="(min-width:1024px) 25vw, (min-width:768px) 50vw, 100vw" extra="onerror=\"this.style.display='none'\"" %}
                 <div class="absolute inset-0 bg-gradient-to-b from-slate-950/80 via-slate-950/88 to-slate-950/96 z-10"></div>
                 <div class="absolute inset-0 rounded-2xl ring-1 ring-inset ring-white/15 pointer-events-none z-10"></div>
                 {% else %}
@@ -254,7 +247,7 @@
             <div class="group relative rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 bg-white flex flex-col h-full animate-on-scroll slide-up" style="transition-delay: {{ forloop.counter }}00ms;">
                 <!-- Card Image -->
                 <div class="relative aspect-video overflow-hidden bg-slate-900">
-                    <img src="{{ item.get_image_url }}" alt="{{ item.title }} — Cas d'usage 3D Tanger | VR Creation" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" width="600" height="338" loading="lazy" onerror="this.onerror=null; this.src='/static/img/strategic/projet-immobilier.jpg';">
+                    {% responsive_image item.image alt=item.title css="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" sizes="(min-width:1024px) 25vw, (min-width:768px) 50vw, 100vw" width=600 height=338 fallback=item.get_image_url extra="onerror=\"this.onerror=null;this.removeAttribute('srcset');this.src='/static/img/strategic/projet-immobilier.webp';\"" %}
                 </div>
                 <!-- Card Body -->
                 <div class="p-6 flex flex-col flex-grow">
@@ -443,7 +436,7 @@
 
                 <!-- Image -->
                 <div class="relative rounded-2xl overflow-hidden aspect-[16/9] mb-6 shadow-md bg-slate-900">
-                    <img src="{{ promo.get_image_url }}" alt="{{ promo.title }}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy" onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?w=800&q=80';">
+                    {% responsive_image promo.featured_image alt=promo.title css="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" sizes="(min-width:1024px) 50vw, 100vw" fallback=promo.get_image_url width=800 height=450 extra="onerror=\"this.onerror=null;this.removeAttribute('srcset');this.src='/static/img/strategic/projet-immobilier.webp';\"" %}
                 </div>
 
                 <!-- Body -->
@@ -513,7 +506,7 @@
                 </div>
 
                 <div class="lg:col-span-5 relative rounded-2xl overflow-hidden aspect-[4/3] shadow-md animate-on-scroll slide-right" style="transition-delay: 150ms;">
-                    <img src="{{ featured_promotion.get_image_url }}" alt="{{ featured_promotion.title }}" class="w-full h-full object-cover">
+                    {% responsive_image featured_promotion.featured_image alt=featured_promotion.title css="w-full h-full object-cover" sizes="(min-width:1024px) 40vw, 100vw" fallback=featured_promotion.get_image_url width=800 height=600 %}
                 </div>
             </div>
         </div>

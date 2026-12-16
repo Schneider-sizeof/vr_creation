@@ -1,0 +1,314 @@
+# Rapport d'audit et d'optimisation SEO, GEO et performance — vrcreationcompany.com
+
+- Branche : `claude/friendly-ride-uvv6yl`
+- Point de départ : commit `2119899`. Un tag de sauvegarde local, `backup/pre-seo-geo-audit-20261216`, a été créé sur ce commit.
+- Date : 16/12/2026
+- Statut : **rien n'a été déployé en production.** Le déploiement attend votre validation (voir §12).
+
+> **Limite de l'environnement d'audit, à lire en premier.** Le site de production (`vrcreationcompany.com`) et plusieurs CDN (cdn.tailwindcss.com, cdnjs, googletagmanager, flagcdn, unsplash) **n'étaient pas joignables** depuis l'environnement de travail. La base de données et les médias de production ne sont pas dans le dépôt.
+> Par conséquent :
+> - Tout a été analysé, développé et testé **localement**, sur une base reconstruite (migrations + `load_demo_data` + `sync_seo_audit`), avec des **médias synthétiques** de même poids que ceux de l'audit : image hero de 4,46 Mio, vidéo de 12,6 Mio.
+> - Les mesures « avant » de production (PageSpeed) **n'ont pas pu être refaites**. Les chiffres « avant » ci-dessous sont des poids de fichiers connus, pas des scores mesurés.
+> - Les scores « après » sont des mesures Lighthouse **locales** : production simulée (Gunicorn + WhiteNoise + gzip émulant le `mod_deflate` d'Apache). Ils doivent être **reconfirmés sur PageSpeed Insights après déploiement**.
+
+---
+
+## 1. Diagnostic initial (état du commit 2119899)
+
+| Domaine | Constat |
+|---|---|
+| Rendu CSS | Tailwind chargé **à l'exécution** via `cdn.tailwindcss.com` : un script d'environ 400 Ko qui compile le CSS dans le navigateur et bloque le rendu. La configuration était écrite en ligne dans `base.html`. |
+| Icônes | Feuille Font Awesome 6.4.0 **complète** chargée depuis cdnjs : `all.min.css` de 102 Ko, plus les polices solid (150 Ko), brands (108 Ko) et regular (25 Ko), pour environ 170 icônes réellement utilisées. |
+| Polices | Google Fonts : deux origines tierces sur le chemin critique, et transfert de l'adresse IP des visiteurs à Google. |
+| Drapeaux | Images servies par `flagcdn.com`, une origine tierce de plus. |
+| Hero | Image JPEG d'origine (environ 4,1 Mio) servie telle quelle, **plus** une vidéo MP4 (environ 11,4 Mio) qui démarrait en même temps, y compris sur mobile. |
+| Images | Pas de `srcset`, ni de WebP, ni de `width`/`height` sur la plupart des `<img>`. Plusieurs `src=""` vides (lightbox). Des images de repli venaient d'Unsplash. Des images statiques référencées étaient absentes. |
+| Médias Django | La vue `django.views.static.serve` ne gère pas les requêtes **Range** : la lecture MP4 échoue ou est dégradée sur Safari et iOS. Aucun en-tête `Cache-Control`. |
+| Cache | `.htaccess` mettait en cache pour **1 an** des CSS/JS **non versionnés**, donc des visiteurs pouvaient garder d'anciennes versions. |
+| hreflang | Construit par **simple substitution du préfixe de langue**. Les slugs traduits étaient ignorés : par exemple, la page AR de Villa Méditerranée (`fyl-lbhr-…`) pointait vers une URL inexistante. Aucune réciprocité, aucun `x-default`. |
+| Liens cassés | 3 liens `/fr/etudes-de-cas/{residence-azure,villa-mediterranee,concept-store-lumiere}/` dans le contenu des services, qui renvoyaient des 404 (ce sont des « réalisations », pas des études de cas). |
+| 404 | La page 404 n'était pas `noindex` et affichait des hreflang. |
+| Titres et meta | **Encodage cassé (mojibake)** dans tous les titres et descriptions gérés par `PageSEO`, par exemple « ModÃ©lisation 3D… Ã  Tanger » ou « Ù†Ù…Ø°Ø¬Ø©… » en arabe. Cause : le fichier `seed_seo.py` avait été enregistré doublement encodé. Les pages services EN/AR affichaient un `<title>` et une description **en français**. |
+| JSON-LD | `priceRange: "$$"` non justifié. Des URL de réseaux sociaux **inventées** servaient de valeur de repli dans `sameAs`. Les coordonnées GPS du JSON-LD (35.7772, -5.8047) contredisaient la carte intégrée (35.7595, -5.834). Pas d'`@id` stable. |
+| GTM et consentement | GTM était chargé **sans** l'événement `gtm.js` (le conteneur ne déclenchait probablement aucune balise sur page vue) et **avant tout consentement**. Les cases « analytics » et « marketing » de la bannière étaient **pré-cochées**. Le texte de la bannière disait « en poursuivant votre navigation, vous acceptez », ce qui n'est pas conforme. |
+| Blog | Le contenu Markdown (produit par le générateur Gemini) était rendu brut avec `|safe` : mise en forme cassée et risque XSS. Le temps de lecture était figé après le premier enregistrement. Les articles similaires étaient calculés mais jamais affichés. Pas d'auteur structuré. Le blog n'apparaissait ni dans le menu ni dans le pied de page. |
+| Blog (bug de données) | La migration 0002 avait ajouté `status='draft'` par défaut à des articles **déjà publiés**. Le premier enregistrement dans l'admin les **dépubliait sans prévenir**. |
+| Secteurs, GEO | Aucune page sectorielle. Aucune page géographique, ce qui est une bonne chose : pas de pages minces dupliquées. |
+| CRM | Il n'y a pas de CRM externe dans le dépôt. Le « CRM » correspond à `ContactSubmission` dans l'admin Django. Aucune attribution des leads (source, UTM, page d'origine). Aucun événement `generate_lead`. |
+| Tests | 5 des 12 tests existants échouaient : le middleware de domaine canonique rejetait `testserver`. |
+
+---
+
+## 2. Anomalies détectées (liste exhaustive) et statut
+
+✅ = corrigé · ⚠️ = signalé, nécessite une validation humaine · ℹ️ = constat sans action
+
+1. ✅ Tailwind via CDN, qui bloquait le rendu.
+2. ✅ Font Awesome complet → sous-ensemble de 178 icônes.
+3. ✅ Google Fonts → polices auto-hébergées (variables, sous-ensembles latin et latin-ext).
+4. ✅ Drapeaux flagcdn → SVG locaux.
+5. ✅ Image hero de 4 Mio → variantes WebP de 480, 800, 1200 et 1920 px, `srcset`/`sizes`, `fetchpriority="high"` et préchargement (preload).
+6. ✅ Vidéo hero : plus aucun chargement sur mobile, ni avec `prefers-reduced-motion`, ni en mode Save-Data ou en 2G/3G. Sur desktop, elle n'est chargée qu'**après** l'événement `load` et une période d'inactivité. L'image et la vidéo ne se chargent plus en même temps.
+7. ✅ `<img>` sans dimensions (CLS) : dimensions automatiques depuis les manifestes WebP et pour les images `/static/`.
+8. ✅ `src=""` vides (lightbox) supprimés.
+9. ✅ Images de repli Unsplash → images locales.
+10. ✅ Images statiques manquantes (`*.webp` dans strategic et promotions).
+11. ✅ Pas d'optimisation des images envoyées depuis l'admin → génération automatique des variantes WebP à l'enregistrement (signal `post_save`).
+12. ✅ Pas de support Range pour les MP4 → nouvelle vue `serve_media` (réponses 206/416, `Cache-Control` de 30 jours).
+13. ✅ Cache d'un an sur des CSS/JS non versionnés → noms de fichiers hachés (`CompressedManifestStaticFilesStorage`), cache `immutable` uniquement sur les fichiers hachés, `.br`/`.gz` précompressés.
+14. ✅ hreflang par substitution de préfixe → hreflang construit à partir des **objets traduits réels** : réciproques, `fr-MA` / `en` / `ar-MA` / `x-default`, limités aux langues réellement rédigées.
+15. ✅ Slug d'une autre langue (ex. `/fr/realisations/<slug-ar>/`) → redirection 301 vers le slug canonique de la langue.
+16. ✅ 3 liens cassés `/etudes-de-cas/…` : contenu corrigé (migration `services/0005`) **et** redirection 301 `/xx/etudes-de-cas/<slug>/` → `/xx/realisations/<slug>/` lorsqu'il s'agit d'un projet.
+17. ✅ Page 404 : vrai statut 404, `noindex`, sans hreflang.
+18. ✅ Mojibake dans `PageSEO` : fichier `seed_seo.py` réparé, et **migration `seo/0003` qui répare la base en place**. Elle ne modifie que les valeurs qui se décodent proprement.
+19. ✅ `<title>` et description en français sur les pages EN/AR → on utilise désormais la valeur de la langue courante, sans retomber sur le français. Meta EN/AR des 6 services ajoutées (migration `services/0006`, qui ne remplit que les champs vides).
+20. ✅ Sitemap : `x-default`, langues filtrées par article ou page, aucune page `noindex` (les pages légales `noindex` ont été retirées), aucun brouillon.
+21. ✅ robots.txt : `Allow` sur `/static/` et `/media/` (ressources nécessaires au rendu), `Disallow` limité à l'admin et à `/i18n/`.
+22. ✅ JSON-LD : un `@graph` unique, `@id` stables `#organization` et `#website`. Retrait de `priceRange` et des `sameAs` inventés. `geo` émis uniquement s'il est renseigné. `BlogPosting`, `Service`, `CreativeWork`, `FAQPage`, `BreadcrumbList` ajoutés. `VideoObject` émis uniquement si toutes les données existent.
+23. ✅ GTM : amorçage standard (`gtm.js`), différé après le chargement ou à la première interaction. Consent Mode v2 **refusé par défaut**.
+24. ✅ Cases de la bannière cookies pré-cochées → décochées.
+25. ✅ Lien « En savoir plus » de la bannière, jugé non descriptif par Lighthouse → « Notre politique de cookies ».
+26. ✅ Ordre des titres dans le pied de page (`h4` sans `h2`) → `h2`, avec un rendu visuel identique.
+27. ✅ Blog : Markdown converti de façon sûre (`markdown` + `nh3`), temps de lecture recalculé, articles similaires affichés, catégories, fiches auteurs, services liés, CTA, `BlogPosting`.
+28. ✅ Bug de dépublication silencieuse des articles → migration `blog/0006`, qui aligne `status` sur la visibilité actuelle sans changer aucune visibilité.
+29. ✅ Articles non traduits servis en EN/AR avec le contenu français → `noindex` sur ces versions, et absents du sitemap et des hreflang.
+30. ✅ Téléphone et WhatsApp codés en dur dans les gabarits → lus depuis `SiteSettings` (pied de page, contact, page service, bouton flottant).
+31. ✅ Lien du CTA hero `/contact/` (sans préfixe de langue, donc une 301) → URL localisée (filtre `localize_url`).
+32. ✅ Tests cassés par le middleware d'hôte → réglage `CANONICAL_DOMAIN_REDIRECT_ENABLED` (désactivé en dev et en test).
+33. ✅ L'icône `fa-calendar-star` n'existe qu'en version Pro, donc invisible → alias vers `fa-calendar-check`.
+34. ⚠️ **Téléphone incohérent** : +212 625 07 14 98 sur le site, contre +212 660 78 50 38 dans des annuaires. **Rien n'a été modifié.** À trancher (voir §9).
+35. ⚠️ **Coordonnées GPS contradictoires** : JSON-LD 35.7772, -5.8047 contre carte 35.7595, -5.834. Les champs `latitude`/`longitude` ont été laissés **vides** et `geo` n'est pas émis. À renseigner depuis la fiche Google Business Profile.
+36. ⚠️ **Prix affichés** dans le contenu des services, par exemple « À partir de 3 200 MAD HT », « 5 500 MAD HT », « 4 800 MAD HT », « 2 500 MAD HT » (venant de `sync_seo_audit`) : **aucune modification**, car c'est un engagement commercial. À confirmer.
+37. ⚠️ **Résultats commerciaux non sourcés** : « taux de vente anticipée de 60 % » (Résidence Azure, contenu des services) ; « nos données montrent… réduction du cycle de vente de 30 à 50 % » et « ROI en semaines » (article de démonstration « 5 raisons… », s'il existe en production) ; texte de la page Études de cas, « ont boosté les ventes ». **Rien n'a été supprimé.** Une case « Résultats vérifiés » et un champ « Source » ont été ajoutés aux projets pour le contrôle éditorial.
+38. ⚠️ **Contraste des boutons `btn-primary`** (blanc sur `#3d8eb9`, environ 3,6:1, sous le seuil de 4,5:1 pour du petit texte) : principale cause du score accessibilité de 96. Corriger demanderait de modifier la charte graphique, donc **rien n'a été fait**. Il faut une décision design, par exemple un bleu plus foncé réservé aux boutons.
+39. ⚠️ **Script de « protection du contenu »** (`main.js` : clic droit, copie et F12 désactivés) : conservé. Il nuit à l'accessibilité, à la citation par les IA (GEO) et à l'expérience utilisateur, sans réellement protéger les images. Suppression recommandée, à valider.
+40. ⚠️ **Double comptage possible GA4** : `cookies.js` peut charger GA en direct alors que GTM contient sans doute une balise GA4. À vérifier dans le conteneur GTM `GTM-5XMMF7G5`.
+41. ⚠️ Texte de la bannière cookies « En poursuivant votre navigation… vous acceptez » : non conforme (le consentement doit être un acte positif). Le wording juridique n'a pas été réécrit. À valider par vous ou par votre conseil.
+42. ⚠️ Auteur de démonstration « Alexandre Moreau » (dans `load_demo_data`) : vérifier qu'aucun auteur fictif n'est affiché en production.
+43. ℹ️ Les segments d'URL EN/AR sont identiques aux segments FR (`/en/realisations/`…). **Rien n'a été modifié** : changer les URL exigerait une stratégie de redirection complète, pour un gain SEO marginal.
+44. ℹ️ Classes `prose` sans le plugin typography (pages légales, projets) : sans effet, mais inchangées pour préserver le rendu actuel. Le blog utilise un style dédié, `.article-body`.
+45. ℹ️ Classe `text-xxs` non définie (déjà présente avant). Le rendu reste inchangé.
+46. ℹ️ Aucune page géographique (Tétouan, Asilah…) n'a été créée : la consigne interdit les pages minces dupliquées et les fausses agences. La zone desservie est déclarée dans `areaServed` (champ `SiteSettings.service_area`, modifiable dans l'admin).
+
+---
+
+## 3. Corrections implémentées (par phase)
+
+### Phase 0 — Socle
+- `apps/seo/middleware.py` + `config/settings/dev.py` : `CANONICAL_DOMAIN_REDIRECT_ENABLED`.
+- Fallback de la page d'accueil (`apps/core/views.py`) aligné sur la migration 0016. Pages 404 et 500 : `noindex`.
+
+### Phase 1 — Performance
+- **CSS compilé** : `frontend/` (Tailwind 3.4.17, configuration reprise à l'identique de l'ancienne config en ligne, safelist des classes ajoutées par JS). Le script `npm run build` produit **un seul fichier**, `static/css/site.min.css` (Tailwind + `main.css` minifié, même ordre de cascade qu'avant) : **13 Ko en Brotli**.
+- **Font Awesome** : commande `python manage.py build_icons`, qui recense les icônes des gabarits, du JS, du Python et de la base, puis génère `static/vendor/fontawesome/` : CSS de 3 Ko en Brotli, polices solid 14,7 Ko, regular 5,5 Ko, brands 2 Ko. Le chargement ne bloque pas le rendu.
+- **Polices** auto-hébergées : `static/vendor/fonts/` (Inter et Playfair Display variables, OFL), `font-display: swap`.
+- **Images** : `apps/core/images.py` (variantes WebP 480/800/1200/1920, qualité 80, sans agrandissement, originaux conservés, manifeste JSON), gabarits `{% responsive_image %}` et `{% image_preload %}`, filtre `image_variant`, signal `post_save` (`IMAGE_AUTO_OPTIMIZE`), commande `optimize_media [--force] [--report]`.
+- **Vidéo hero** : commande `optimize_hero_video [--apply] [--poster]` (H.264 720p, CRF 28, sans piste audio, `faststart`). L'original est conservé.
+- **Médias** : `apps/core/media_views.py` (Range, 206/416, `Cache-Control`, protection contre la traversée de chemin).
+- **Visites 360°** : `static/js/tour-loader.js`. Pannellum n'est chargé que lorsque le viewer approche de l'écran (IntersectionObserver), et les iframes de visite n'apparaissent qu'au clic.
+- **GTM et consentement** : Consent Mode v2 (refusé par défaut, restauré depuis le cookie), GTM différé, événement `consent_update`.
+- **Cache** : `.htaccess` (Brotli, ld+json compressé, `immutable` uniquement sur les fichiers hachés, MP4 en cache 30 jours avec `Accept-Ranges`, HTML en `no-cache`).
+- `main.js` : écouteurs de défilement passifs, effet *tilt* limité aux pointeurs fins et désactivé avec `reduced-motion`.
+
+### Phase 2 — SEO technique
+- `apps/seo/i18n.py` : URL par objet et par langue, alternates réciproques, `canonical_redirect` (301), `localize_path`, `localize_links` (réécriture à l'affichage des liens internes du contenu vers la langue de la page).
+- `apps/seo/templatetags/seo_tags.py` réécrit : meta (attributs échappés, canonical auto-référent, robots), hreflang, JSON-LD (voir §2-22), filtres `localize_internal_links` et `localize_url`.
+- `apps/seo/sitemaps.py` : `x_default`, filtrage par langue, `PageSEO.no_index` respecté, sitemap des secteurs.
+- `templates/seo/robots.txt`.
+- Migrations : `services/0005` (liens cassés), `seo/0003` (mojibake), `services/0006` (meta EN/AR).
+- H1 des pages de liste rendus descriptifs (Services, Réalisations, Études de cas, Blog), traduits en EN/AR.
+
+### Phase 3 — Blog
+- `apps/blog/rendering.py` : Markdown → HTML assaini par nh3 (liste blanche, `rel="noopener noreferrer"`, `<h1>` rétrogradés en `<h2>`, images en `lazy`).
+- Modèle `Author` (nom, fonction, bio traduite, photo, profil) ; champs `author_profile`, `related_services` et `word_count` sur `Article` ; `is_available_in(lang)` ; `get_related()`.
+- Gabarits : métadonnées (date, mise à jour, auteur, temps de lecture), encart auteur, services liés, CTA, « À lire aussi », filtres de catégories. Liens Blog dans le menu desktop, le menu mobile et le pied de page (3 langues).
+- **12 briefs éditoriaux en BROUILLON** (migration `blog/0005`), sans aucun prix, chiffre ni client. Chacun contient la requête cible, l'intention, un plan, les informations à fournir et les services liés. **Ils ne sont jamais publiés automatiquement.**
+- Migrations `blog/0003` (schéma), `0004` (recalcul du temps de lecture) et `0006` (correctif de statut).
+
+### Phase 4 — Secteurs, portfolio, CRM, analytics
+- **Nouvelle app `apps/sectors`**, administrable et multilingue (modeltranslation) : proposition de valeur, problèmes, services, bénéfices, livrables, contenu, projets réels (manuels et/ou par secteur du portfolio), FAQ (inline), CTA contact (secteur prérempli) et WhatsApp, image, meta.
+  - **7 pages créées en brouillon** (migration `sectors/0002`) : promoteurs-immobiliers, architectes, hotels-tourisme, evenementiel, showrooms-commerces, industrie, collectivites-patrimoine. Contenu FR et EN **sans aucun chiffre, client ni prix**. L'arabe reste vide, donc ces pages ne seront pas publiées en AR tant qu'une traduction n'aura pas été faite.
+  - Un brouillon (ou une page non traduite) renvoie 404 au public. L'aperçu est réservé au staff, en `noindex`. La page liste renvoie 404 tant qu'aucune page n'est publiée. Le lien du pied de page n'apparaît qu'à la première publication.
+- **Portfolio** (migration `portfolio/0002`) : `location` (traduite), `services` (M2M, avec liens vers les pages services), `tools_used`, `results_verified`, `results_source`.
+- **Attribution des leads** (migration `contact/0002`) : `service_interest`, `sector_page`, `language`, `source_page`, `landing_page`, `referrer`, `utm_*`, plus le canal calculé dans l'admin (« Origine du lead », filtres par langue et UTM).
+  - Côté serveur, sans cookie : paramètres d'URL (`?service=`, `?secteur=`, `?page=`, `utm_*`) et page d'origine interne (Referer).
+  - Côté navigateur, **uniquement avec le consentement analytics** : première page de la visite, référent externe et UTM, conservés en `sessionStorage` (limité à l'onglet) et recopiés dans des champs cachés.
+  - Les valeurs trop longues sont tronquées : un lead n'est jamais rejeté pour ce motif.
+- **Événements dataLayer** (`static/js/tracking.js`) : `click_whatsapp`, `click_phone`, `click_email`, `request_quote`, `start_virtual_tour`, `view_portfolio`, `generate_lead`. Le dernier n'est émis **qu'une fois**, sur la page de confirmation, après un enregistrement réel, à partir d'un indicateur de session à usage unique. **Aucune donnée personnelle** n'est envoyée (ni nom, ni e-mail, ni téléphone, ni message), ce que vérifient les tests.
+
+---
+
+## 4. Fichiers modifiés et créés
+
+**Nouveaux** : `apps/sectors/*` (app, migrations, admin, vues, urls, tests) · `apps/seo/{i18n.py,text_repair.py,tests.py}` · `apps/seo/migrations/0003_*` · `apps/core/{images.py,signals.py,media_views.py}` · `apps/core/templatetags/{media_tags.py,site_tags.py}` · `apps/core/management/commands/{build_icons,optimize_media,optimize_hero_video}.py` · `apps/core/migrations/0020_*` · `apps/blog/{rendering.py,templatetags/blog_tags.py}` · `apps/blog/migrations/0003…0006` · `apps/contact/{tests.py,migrations/0002_*}` · `apps/portfolio/migrations/0002_*` · `apps/services/{faq.py,migrations/0005_*,0006_*}` · `frontend/*` (outillage de build, sans `node_modules`) · `static/css/site.min.css` · `static/js/{tracking.js,tour-loader.js}` · `static/vendor/{fontawesome,fonts}/` · `static/img/flags/*.svg` · `static/img/{strategic,promotions}/*.webp` · `templates/sectors/*` · ce rapport.
+
+**Modifiés** : `.htaccess`, `.gitignore`, `requirements.txt` (`Markdown`, `nh3`), `config/settings/{base,dev,prod}.py`, `config/urls.py`, `locale/{fr,en,ar}/LC_MESSAGES/django.{po,mo}` (761 messages, **aucune traduction existante modifiée**), `apps/{blog,contact,core,portfolio,seo,services}/…` (modèles, vues, admin, traduction, sitemaps, gabarits de balises), `static/js/{main,cookies}.js`, ainsi que les gabarits `base`, `partials/{header,footer,page_hero,cookie_banner}`, `core/*`, `services/*`, `portfolio/*`, `blog/*` et `contact/*`.
+
+---
+
+## 5. Nouvelles pages et fonctionnalités
+
+| Élément | URL / accès | État |
+|---|---|---|
+| Hub Secteurs | `/fr/secteurs/`, `/en/secteurs/` | 404 tant qu'aucune page n'est publiée |
+| 7 pages secteurs | `/fr/secteurs/<slug>/` | **Brouillons** : à relire puis passer en « Publié » dans l'admin (Secteurs → Pages secteurs) |
+| 12 briefs de blog | Admin → Blog → Articles | **Brouillons**, à rédiger et valider |
+| Fiches auteurs | Admin → Blog → Auteurs | À créer (personnes réelles uniquement) |
+| Attribution des leads | Admin → Messages de contact → « Origine du lead » | Actif |
+| Événements GA4 | dataLayer | Actif ; balises GTM à créer (§10) |
+| Optimisation d'images | automatique à l'envoi ; `manage.py optimize_media` pour l'existant | Actif |
+
+---
+
+## 6. Performance : avant / après
+
+### Poids des ressources critiques
+
+| Ressource | Avant (2119899) | Après |
+|---|---|---|
+| CSS | script Tailwind CDN (environ 400 Ko de JS, compilation dans le navigateur) + `main.css` de 42 Ko non minifié | `site.min.css` : **13 Ko en Brotli**, 1 requête |
+| Icônes | `all.min.css` 102 Ko + polices 150 + 108 + 25 Ko (cdnjs) | CSS 3 Ko (Brotli) + polices **22 Ko** au total |
+| Polices de texte | Google Fonts (2 origines tierces) | auto-hébergées (Inter latin 48 Ko), même origine |
+| Image hero (LCP) | JPEG d'environ 4,1 Mio pour tous les écrans | WebP de 480 à 1920 px selon l'écran (la taille réelle dépend de la photo de production) |
+| Vidéo hero | environ 11,4 Mio dès le chargement, mobile compris | **0 sur mobile** ; desktop : après `load` + inactivité ; version 720p via la commande dédiée |
+| Origines tierces sur le chemin critique | cdn.tailwindcss.com, cdnjs, fonts.googleapis, fonts.gstatic, flagcdn | **aucune** (GTM différé après `load`) |
+
+### Lighthouse 12 « après », mesuré localement
+
+Conditions : production simulée, Lighthouse mobile par défaut (Moto G Power, 4G lente simulée) ou preset desktop, médias **synthétiques**. Le score « Bonnes pratiques » (75-76) est **pénalisé par le test en HTTP local** (`is-on-https`, `redirects-http`) et par l'erreur console de GTM bloqué : ce ne sont pas des défauts du site.
+
+| Page | Mobile Perf | Mobile LCP | CLS | TBT | Desktop Perf | Desktop LCP | SEO | Access. |
+|---|---|---|---|---|---|---|---|---|
+| `/fr/` (accueil) | 93–96 (5 passages) | 2,7–3,2 s | 0,006–0,009 | 0–40 ms | 99 | 0,9 s | **100** | 96 |
+| `/ar/` | 91–92 | 3,3 s | 0,005 | 0 ms | 99 | 0,8 s | **100** | 96 |
+| `/en/` | 93–94 | 3,2 s | 0,006 | 0–20 ms | 99 | 0,9 s | **100** | 96 |
+| `/fr/services/modelisation-3d/` | 98 | 2,3 s | 0,009 | 0 ms | 99 | 1,0 s | **100** | 95 |
+| `/fr/realisations/villa-mediterranee/` | 99 | 2,0 s | 0,009 | 0 ms | 98 | 1,1 s | **100** | 95 |
+| `/fr/blog/<article>/` | 100 | 1,8 s | 0,008 | 30 ms | 100 | 0,7 s | **100** | 95 |
+| `/fr/contact/` | 100 | 1,8 s | 0,009 | 0 ms | 100 | 0,7 s | **100** | 94 |
+
+**Objectifs** (mobile ≥ 90, SEO 100, LCP ≤ 2,5 s, CLS < 0,1) :
+- SEO 100 : **atteint** sur toutes les pages mesurées.
+- CLS < 0,1 : **atteint** partout (≤ 0,009).
+- Performance mobile ≥ 90 : **atteint** sur toutes les pages mesurées, localement.
+- LCP ≤ 2,5 s : **atteint sur les pages intérieures**, **non atteint localement sur les pages d'accueil** (2,7 à 3,3 s en mobile). Cause identifiée : les 6 images des cartes « services » (chargement différé, mais récupérées tôt par Chrome mobile) se partagent la bande passante simulée avec l'image hero. Or les images synthétiques utilisées (bruit numérique, quasi incompressible, environ 83 Ko chacune en 800 px) sont plus lourdes que de vraies photos. **À vérifier sur PageSpeed Insights avec les vraies images.** Si le LCP reste au-dessus de 2,5 s : réduire le nombre de cartes visibles sous le hero sur mobile, ou passer ces cartes en 640 px.
+- Mesure « avant » : **non mesurable ici** (CDN bloqués, production injoignable).
+
+---
+
+## 7. Résultats des tests
+
+- **Tests automatisés : 39/39 OK** (`python manage.py test apps`), dont 12 existants (5 étaient cassés avant) et **27 nouveaux** :
+  - SEO : hreflang réciproque avec slug arabe, canonicals, 301 de slug, 301 `etudes-de-cas` → `realisations`, vrais 404 `noindex`, robots.txt, sitemap (pas de brouillon, pas de version non traduite, `x-default`), `noindex` des articles non traduits, `<title>` dans la langue de la page, absence de mojibake, réparation de l'encodage.
+  - Secteurs : brouillons en 404, aperçu staff en `noindex`, page publiée (FAQPage, hreflang sans AR, secteur prérempli, lien de pied de page, sitemap).
+  - Leads : préremplissage, enregistrement de l'attribution, `generate_lead` **une seule fois** et **sans donnée personnelle**, aucun événement sans soumission ni si le formulaire est invalide, troncature.
+  - Blog : assainissement XSS, recalcul du temps de lecture, briefs en 404, rendu d'un article publié.
+  - Core : aucun CDN bloquant, consentement refusé par défaut, cases décochées, Range 206 et traversée de chemin, `responsive_image`.
+- `manage.py check` OK · `makemigrations --check` : aucune migration manquante · `check --deploy` : 3 avertissements liés à la configuration de l'environnement local (voir §9).
+- **Crawl local** (paramètres de production, DEBUG désactivé) : **toutes les URL du sitemap répondent 200** (81 URL avec la base locale, contre 114 annoncées pour la production) et **200 liens ou ressources internes** ont été contrôlés. Aucun lien cassé, aucune 5xx. Canonical auto-référent partout, hreflang réciproques, une seule `<h1>` par page, aucun `alt` manquant, aucun `src` vide. Seule exception : l'`<img>` de la lightbox, remplie par JS, n'a pas de dimensions.
+- **Formulaires** : testés uniquement via le client de test Django, avec l'envoi d'e-mails simulé. **Aucun lead n'a été créé en production.**
+- **Captures** (FR/EN/AR, 1280 px, 1024 px et mobile) : design conservé, menu tenant sur une ligne à 1024 px (FR et AR), RTL correct, **aucune erreur JS**.
+- **Mode VR et visites** : bouton VR et Pannellum fonctionnels (chargement différé). La logique des visites n'a pas été modifiée.
+
+---
+
+## 8. Anomalies résiduelles
+
+1. LCP mobile de l'accueil entre 2,7 et 3,3 s en local (voir §6). À mesurer en production.
+2. Contraste de `btn-primary` (décision de charte, voir §2-38).
+3. Vidéo hero : le gain réel de la commande `optimize_hero_video` n'est pas mesurable sur une vidéo synthétique. À lancer sur le vrai fichier.
+4. Le crawl de production (114 URL), la comparaison « avant » et la vérification des titres réellement servis en production (mojibake présent ou non) **restent à faire** dès que le domaine sera joignable.
+5. Points signalés en §2 (34 à 42), en attente de validation humaine.
+
+---
+
+## 9. Actions humaines requises (validation avant ou après déploiement)
+
+1. **Téléphone** : confirmer le numéro officiel (+212 625 07 14 98 ou +212 660 78 50 38), puis aligner **site, Google Business Profile et annuaires** (cohérence NAP). Le numéro se modifie à un seul endroit : Admin → Paramètres du site.
+2. **Coordonnées GPS** : renseigner `latitude`/`longitude` dans Paramètres du site, d'après la fiche Google Business Profile.
+3. **Prix** « À partir de … MAD HT » dans les pages services : confirmer ou retirer.
+4. **Chiffres de résultats** (60 %, 30 à 50 %, ROI) : fournir une source ou reformuler. Cocher « Résultats vérifiés » sur les projets documentés.
+5. **Pages secteurs** : relire, ajouter les projets réels et les FAQ, traduire en arabe, puis publier.
+6. **Briefs de blog** : rédiger, valider, ajouter les images, puis publier progressivement.
+7. **Auteurs** : créer des fiches pour des personnes réelles uniquement, et vérifier l'absence d'auteur fictif.
+8. **Bannière cookies** : valider un texte conforme (le consentement doit être un acte positif).
+9. **Script anti-copie** : décider de sa suppression.
+10. **Contraste des boutons** : décision design.
+11. **Réseaux sociaux** : renseigner les URL réelles dans Paramètres du site (elles alimentent `sameAs`).
+12. Production : définir `DJANGO_SECRET_KEY` (clé longue et aléatoire), `SECURE_SSL_REDIRECT=True` si Apache ne force pas déjà HTTPS. Le réglage `X_FRAME_OPTIONS='DENY'` est possible si le site n'est jamais intégré dans une iframe : à vérifier pour les visites.
+
+---
+
+## 10. Actions Google Search Console et Google Analytics
+
+**Search Console**
+- Soumettre à nouveau `https://vrcreationcompany.com/sitemap.xml` après le déploiement.
+- Demander une indexation (inspection d'URL) pour l'accueil FR/EN/AR, les 6 services et Villa Méditerranée (AR).
+- Contrôler dans les rapports « Pages » et « Page avec redirection » les URL `/etudes-de-cas/…`, qui doivent passer en 301.
+- Surveiller les rapports Core Web Vitals (données terrain, 28 jours) et Résultats enrichis (FAQ, fil d'Ariane).
+
+**GTM / GA4** (conteneur `GTM-5XMMF7G5`)
+- Vérifier qu'une balise de configuration GA4 se déclenche sur *Initialisation – Toutes les pages*, en respectant Consent Mode (les paramètres par défaut sont déjà envoyés par le site).
+- Créer des déclencheurs d'événement personnalisé : `generate_lead`, `click_whatsapp`, `click_phone`, `click_email`, `request_quote`, `start_virtual_tour`, `view_portfolio`. Variables de couche de données disponibles : `form_id`, `lead_sector`, `lead_service`, `sector_page`, `language`, `placement`, `tour_name`, `portfolio_item`, `page_language`, `page_type`.
+- Marquer `generate_lead` comme **événement clé** (conversion) dans GA4.
+- Supprimer le chargement GA en direct de `cookies.js` si le conteneur GTM contient déjà GA4 (sinon il y a double comptage).
+
+**Architecture pour les API GSC / GA4 / PageSpeed (lecture seule) — proposition, non implémentée**
+- Un compte de service Google (rôle lecteur sur la propriété GSC et la propriété GA4), avec une clé stockée **hors du dépôt** : variable d'environnement `GOOGLE_APPLICATION_CREDENTIALS` pointant vers un fichier en permissions 600, ou secret cPanel. Clé API PageSpeed dans `PSI_API_KEY`.
+- Une commande Django `seo_report` (à créer) qui interrogerait `searchconsole.searchanalytics.query`, `analyticsdata.runReport` et `pagespeedonline.runPagespeed` en lecture seule, puis enregistrerait un instantané (modèle `SeoSnapshot`) consultable dans l'admin, lancé par une tâche cron hebdomadaire. Aucune écriture vers Google ; périmètres OAuth `webmasters.readonly` et `analytics.readonly`.
+
+---
+
+## 11. Prochaines étapes recommandées
+
+1. Déployer en préproduction ou en production après validation, puis lancer PageSpeed Insights (mobile) sur `/fr/`, `/ar/` et une page service.
+2. Lancer `optimize_media` et `optimize_hero_video --apply --poster` sur les vrais médias, puis mesurer à nouveau.
+3. Publier les secteurs les plus stratégiques (promoteurs, hôtels) avec de vraies réalisations.
+4. Rédiger d'abord les 2 articles « prix », qui ciblent une intention transactionnelle, avec les tarifs validés.
+5. Créer et alimenter une fiche Google Business Profile cohérente (NAP), avec des photos et une catégorie « Studio de modélisation 3D » ou équivalente.
+6. Mettre en place la commande `seo_report` (voir §10).
+
+---
+
+## 12. Déploiement et retour arrière
+
+### Déploiement (cPanel / Passenger), **après validation**
+```bash
+# 0. Sauvegarde
+cp data/db.sqlite3 data/db.sqlite3.bak-$(date +%F) && tar czf media-backup-$(date +%F).tgz media/
+# 1. Code
+git fetch origin && git checkout claude/friendly-ride-uvv6yl   # ou merge dans la branche de prod
+# 2. Dépendances (ajoutées : Markdown, nh3)
+pip install -r requirements.txt
+# 3. Migrations (schéma additif + données : liens, mojibake, meta EN/AR, brouillons secteurs/blog, statut blog)
+python manage.py migrate
+# 4. Traductions et statiques (les CSS/polices compilés sont versionnés : Node n'est PAS requis sur le serveur)
+python manage.py compilemessages
+python manage.py collectstatic --noinput
+# 5. Médias existants
+python manage.py optimize_media --report
+python manage.py optimize_hero_video --apply --poster      # nécessite ffmpeg ; l'original est conservé
+# 6. Redémarrer Passenger
+touch tmp/restart.txt
+```
+Contrôles : `/fr/`, `/ar/realisations/fyl-lbhr-labyd-lmtost-km-khs-fkhr/`, `/fr/etudes-de-cas/residence-azure/` (doit répondre 301), `/sitemap.xml`, `/robots.txt`, un envoi de test du formulaire, une visite 360°, le mode VR.
+
+Rebuild des CSS (uniquement si des gabarits changent de classes) : `cd frontend && npm ci && npm run build`. Rebuild des icônes : `python manage.py build_icons`.
+
+### Retour arrière
+```bash
+# Code
+git checkout 2119899              # ou le tag local backup/pre-seo-geo-audit-20261216
+# Base : restaurer la sauvegarde (le plus sûr)
+cp data/db.sqlite3.bak-AAAA-MM-JJ data/db.sqlite3
+# ou, sans sauvegarde, défaire les migrations (dans cet ordre) :
+python manage.py migrate sectors zero
+python manage.py migrate blog 0002
+python manage.py migrate contact 0001
+python manage.py migrate portfolio 0001
+python manage.py migrate services 0004
+python manage.py migrate seo 0002
+python manage.py migrate core 0019
+python manage.py collectstatic --noinput && touch tmp/restart.txt
+```
+Remarque : les migrations de données (réparation de l'encodage, liens, meta EN/AR, statut du blog) ont un retour arrière « no-op » : elles corrigent des données sans les remettre dans leur état d'origine, qui était erroné. Les briefs de blog et les pages secteurs en brouillon sont supprimés par leur retour arrière.

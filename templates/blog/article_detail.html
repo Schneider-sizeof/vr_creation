@@ -1,5 +1,5 @@
 {% extends "base.html" %}
-{% load i18n static seo_tags %}
+{% load i18n static seo_tags media_tags blog_tags %}
 
 {% block jsonld_extra %}
 {% jsonld_article %}
@@ -12,13 +12,54 @@
 <section class="section bg-white">
     <div class="container mx-auto px-4 max-w-4xl">
         {% if article.featured_image %}
-        <img src="{{ article.featured_image.url }}" alt="{{ article.title }}" class="w-full h-auto rounded-2xl shadow-md mb-12">
-        {% else %}
-        <img src="https://images.unsplash.com/photo-1504384308090-c894fdcc538d?w=1200&q=80" alt="{{ article.title }}" class="w-full h-auto rounded-2xl shadow-md mb-12">
+        {% responsive_image article.featured_image alt=article.title css="w-full h-auto rounded-2xl shadow-md mb-12" sizes="(min-width:896px) 896px, 100vw" loading="eager" %}
         {% endif %}
-        
-        <div class="prose prose-lg max-w-none text-gray-700">
-            {{ article.content|safe }}
+
+        <div class="flex flex-wrap items-center gap-x-5 gap-y-2 text-sm text-gray-500 mb-10">
+            {% if article.category %}<span class="bg-primary/10 text-primary font-bold text-xs px-3 py-1 rounded-full">{{ article.category }}</span>{% endif %}
+            <span><i class="far fa-calendar-alt mr-1 rtl:mr-0 rtl:ml-1"></i><time datetime="{{ article.published_date|date:'c' }}">{{ article.published_date|date:"d F Y" }}</time></span>
+            {% if article.updated_at|date:"Ymd" > article.published_date|date:"Ymd" %}<span>{% trans "Mis à jour le" %} <time datetime="{{ article.updated_at|date:'c' }}">{{ article.updated_at|date:"d F Y" }}</time></span>{% endif %}
+            <span><i class="far fa-user mr-1 rtl:mr-0 rtl:ml-1"></i>{% if article.author_profile %}{{ article.author_profile.name }}{% else %}{{ article.author|default:"VR Creation" }}{% endif %}</span>
+            <span><i class="far fa-clock mr-1 rtl:mr-0 rtl:ml-1"></i>{{ article.reading_time }} {% trans "min de lecture" %}</span>
+        </div>
+
+        <div class="rich-text-content article-body max-w-none text-gray-700 leading-relaxed">
+            {{ article.content|markdown|localize_internal_links }}
+        </div>
+
+        {% if article.author_profile and article.author_profile.bio %}
+        <aside class="mt-12 p-6 rounded-2xl bg-gray-50 border border-gray-100 flex gap-5 items-start" aria-label="{% trans 'À propos de l’auteur' %}">
+            {% if article.author_profile.photo %}
+            {% responsive_image article.author_profile.photo alt=article.author_profile.name css="w-16 h-16 rounded-full object-cover shrink-0" sizes="64px" width=64 height=64 %}
+            {% else %}
+            <span class="w-16 h-16 rounded-full bg-primary/10 text-primary flex items-center justify-center text-xl shrink-0"><i class="fas fa-user"></i></span>
+            {% endif %}
+            <div>
+                <p class="font-bold text-dark">{{ article.author_profile.name }}{% if article.author_profile.job_title %} <span class="font-normal text-gray-500">— {{ article.author_profile.job_title }}</span>{% endif %}</p>
+                <p class="text-sm text-gray-600 mt-1 leading-relaxed">{{ article.author_profile.bio|linebreaksbr }}</p>
+                {% if article.author_profile.profile_url %}<a href="{{ article.author_profile.profile_url }}" class="text-sm text-primary font-semibold mt-2 inline-block" target="_blank" rel="noopener">{% trans "Voir le profil" %}</a>{% endif %}
+            </div>
+        </aside>
+        {% endif %}
+
+        {% if related_services %}
+        <div class="mt-12">
+            <h2 class="text-xl font-bold text-dark mb-4">{% trans "Nos services liés à ce sujet" %}</h2>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                {% for s in related_services %}
+                <a href="{{ s.get_absolute_url }}" class="group flex items-center gap-4 p-4 rounded-xl border border-gray-100 hover:border-primary/40 hover:shadow-md transition-all">
+                    <span class="w-10 h-10 rounded-lg bg-primary/10 text-primary flex items-center justify-center shrink-0"><i class="{{ s.get_font_awesome_icon }}"></i></span>
+                    <span class="font-semibold text-dark group-hover:text-primary transition-colors">{{ s.title }}</span>
+                </a>
+                {% endfor %}
+            </div>
+        </div>
+        {% endif %}
+
+        <div class="mt-12 p-8 rounded-2xl bg-gradient-to-br from-slate-900 to-primary-dark text-white text-center" data-track-zone="article_cta">
+            <h2 class="text-2xl font-bold mb-3 text-white">{% trans "Un projet en tête ?" %}</h2>
+            <p class="text-gray-300 mb-6">{% trans "Décrivez-nous votre besoin : nous revenons vers vous avec une proposition adaptée." %}</p>
+            <a href="{% url 'contact:contact' %}{% if related_services %}?service={{ related_services.0.slug_fr|urlencode }}{% endif %}" class="btn btn-primary px-8 py-3 font-bold" data-track-quote="article">{% trans "Demander un devis" %}</a>
         </div>
         
         <div class="mt-12 pt-8 border-t flex justify-between items-center">
@@ -35,4 +76,27 @@
         </div>
     </div>
 </section>
+
+{% if related_articles %}
+<section class="section bg-gray-50">
+    <div class="container mx-auto px-4">
+        <h2 class="text-2xl md:text-3xl font-extrabold text-dark mb-8 text-center">{% trans "À lire aussi" %}</h2>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+            {% for a in related_articles %}
+            <article class="bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-md transition-shadow group">
+                <a href="{{ a.get_absolute_url }}" class="block">
+                    <div class="h-44 overflow-hidden">
+                        {% responsive_image a.featured_image alt="" css="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" sizes="(min-width:768px) 33vw, 100vw" fallback="/static/img/strategic/projet-immobilier.webp" %}
+                    </div>
+                    <div class="p-5">
+                        <h3 class="font-bold text-dark group-hover:text-primary transition-colors line-clamp-2">{{ a.title }}</h3>
+                        <p class="text-xs text-gray-500 mt-2">{{ a.published_date|date:"d M Y" }} · {{ a.reading_time }} min</p>
+                    </div>
+                </a>
+            </article>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+{% endif %}
 {% endblock %}

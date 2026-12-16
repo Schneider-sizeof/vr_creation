@@ -1,36 +1,45 @@
 {% extends "base.html" %}
-{% load i18n %}
+{% load i18n media_tags %}
 
 {% block content %}
-{% trans "Notre Blog" as page_title %}
+{% trans "Blog : 3D, visites virtuelles et immobilier" as page_title %}
 {% trans "Blog" as page_breadcrumb %}
 {% include "partials/page_hero.html" with title=page_title breadcrumb_label=page_breadcrumb %}
 
 <section class="section bg-white">
     <div class="container mx-auto px-4">
+        {% if categories %}
+        <nav class="flex flex-wrap justify-center gap-3 mb-10" aria-label="{% trans 'Catégories' %}">
+            <a href="{% url 'blog:list' %}" class="px-4 py-2 rounded-full text-sm font-semibold border transition-colors {% if not active_category %}bg-primary text-white border-primary{% else %}border-gray-200 text-gray-600 hover:border-primary hover:text-primary{% endif %}">{% trans "Tous" %}</a>
+            {% for cat in categories %}
+            <a href="{% url 'blog:list' %}?category={{ cat.slug }}" rel="nofollow" class="px-4 py-2 rounded-full text-sm font-semibold border transition-colors {% if active_category == cat.slug %}bg-primary text-white border-primary{% else %}border-gray-200 text-gray-600 hover:border-primary hover:text-primary{% endif %}">{{ cat.name }}</a>
+            {% endfor %}
+        </nav>
+        {% endif %}
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
             {% for article in articles %}
             <article class="card p-0 overflow-hidden border-0 shadow-sm hover:shadow-md transition-shadow group">
                 <div class="relative h-48 overflow-hidden">
                     {% if article.featured_image %}
-                    <img src="{{ article.featured_image.url }}" alt="{{ article.title }}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1504384308090-c894fdcc538d?w=600&q=80';">
+                    {% responsive_image article.featured_image alt=article.title css="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" sizes="(min-width:1024px) 33vw, (min-width:768px) 50vw, 100vw" extra="onerror=\"this.onerror=null;this.src='/static/img/strategic/projet-immobilier.webp';\"" %}
                     {% else %}
-                    <img src="https://images.unsplash.com/photo-1504384308090-c894fdcc538d?w=600&q=80" alt="{{ article.title }}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                    <img src="/static/img/strategic/projet-immobilier.webp" alt="" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" width="1200" height="630" loading="lazy">
                     {% endif %}
-                    <div class="absolute top-4 left-4 bg-primary text-white text-xs font-bold px-3 py-1 rounded-full">
+                    {% if article.category %}<div class="absolute top-4 left-4 rtl:left-auto rtl:right-4 bg-primary text-white text-xs font-bold px-3 py-1 rounded-full">
                         {{ article.category }}
-                    </div>
+                    </div>{% endif %}
                 </div>
                 <div class="p-6">
                     <div class="flex items-center text-xs text-gray-500 mb-3 space-x-4">
                         <span><i class="far fa-calendar-alt mr-1"></i> {{ article.published_date|date:"d M Y" }}</span>
-                        <span><i class="far fa-user mr-1"></i> {{ article.author|default:"Admin" }}</span>
+                        <span><i class="far fa-user mr-1"></i> {% if article.author_profile %}{{ article.author_profile.name }}{% else %}{{ article.author|default:"VR Creation" }}{% endif %}</span>
+                        <span><i class="far fa-clock mr-1"></i> {{ article.reading_time }} min</span>
                     </div>
-                    <h3 class="text-xl font-bold mb-3 line-clamp-2 group-hover:text-primary transition-colors">
-                        <a href="{% url 'blog:detail' article.slug %}">{{ article.title }}</a>
-                    </h3>
+                    <h2 class="text-xl font-bold mb-3 line-clamp-2 group-hover:text-primary transition-colors">
+                        <a href="{{ article.get_absolute_url }}">{{ article.title }}</a>
+                    </h2>
                     <p class="text-gray-600 text-sm mb-4 line-clamp-3">{{ article.excerpt }}</p>
-                    <a href="{% url 'blog:detail' article.slug %}" class="inline-flex items-center text-primary font-medium hover:text-primary-dark">
+                    <a href="{{ article.get_absolute_url }}" class="inline-flex items-center text-primary font-medium hover:text-primary-dark">
                         {% trans "Lire la suite" %} <i class="fas fa-arrow-right ml-2 group-hover:translate-x-2 transition-transform"></i>
                     </a>
                 </div>

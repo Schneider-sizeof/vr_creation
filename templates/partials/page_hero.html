@@ -1,11 +1,11 @@
-{% load i18n static %}
+{% load i18n static media_tags %}
 {# Reusable page hero banner with optional video/3D background #}
 {# Usage: {% include "partials/page_hero.html" with title="..." breadcrumb_label="..." %} #}
 
 <div class="relative overflow-hidden py-20 md:py-24">
     {# Static Background Layer for Inner Pages (performance optimization: video loaded only on homepage) #}
     {% if site_settings.hero_video_poster %}
-    <img src="{{ site_settings.hero_video_poster.url }}" alt="{% trans "Modélisation 3D et visites virtuelles immersives à Tanger" %}" class="absolute inset-0 w-full h-full object-cover z-0" width="1920" height="400" loading="eager">
+    {% responsive_image site_settings.hero_video_poster alt="" css="absolute inset-0 w-full h-full object-cover z-0" sizes="100vw" loading="eager" fetchpriority="high" %}
     {% else %}
     {# Elegant gradient background #}
     <div class="absolute inset-0 z-0" style="background: linear-gradient(135deg, #0a1628 0%, #132742 40%, #1a3a5c 70%, #0d2137 100%);"></div>

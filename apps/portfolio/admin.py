@@ -24,21 +24,25 @@ class ProjectImageInline(TranslationTabularInline):
 
 @admin.register(Project)
 class ProjectAdmin(TabbedTranslationAdmin):
-    list_display = ('title', 'sector', 'client', 'is_featured', 'has_virtual_tour', 'date', 'image_preview')
-    list_filter = ('sector', 'is_featured', 'has_virtual_tour')
+    list_display = ('title', 'sector', 'client', 'is_featured', 'has_virtual_tour', 'results_verified', 'date', 'image_preview')
+    list_filter = ('sector', 'is_featured', 'has_virtual_tour', 'results_verified')
     list_editable = ('is_featured',)
     search_fields = ('title', 'client', 'description')
     prepopulated_fields = {'slug': ('title',)}
     inlines = [ProjectImageInline]
     date_hierarchy = 'date'
+    filter_horizontal = ('services',)
 
     fieldsets = (
         (None, {
-            'fields': ('title', 'slug', 'sector', 'client', 'featured_image',
+            'fields': ('title', 'slug', 'sector', 'client', 'location', 'featured_image',
                        'is_featured', 'date')
         }),
         (_('Contenu'), {
             'fields': ('description', 'challenge', 'solution', 'result')
+        }),
+        (_('Étude de cas'), {
+            'fields': ('services', 'tools_used', 'results_verified', 'results_source'),
         }),
         (_('Visite virtuelle'), {
             'fields': ('has_virtual_tour', 'virtual_tour_url'),

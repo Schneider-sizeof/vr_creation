@@ -1,10 +1,12 @@
 {% extends "base.html" %}
-{% load i18n static seo_tags %}
+{% load i18n static seo_tags media_tags %}
 
 {% block jsonld_extra %}
 {% jsonld_project %}
 {% jsonld_breadcrumb "Réalisations" "/fr/realisations/" project.title "" %}
 {% endblock %}
+
+{% block body_attrs %}data-portfolio-item="{{ project.slug }}"{% endblock %}
 
 {% block content %}
 {% include "partials/page_hero.html" with title=project.title breadcrumb_label=project.title %}
@@ -15,9 +17,9 @@
         <!-- Hero Image / Featured Banner -->
         <div class="relative overflow-hidden rounded-3xl shadow-xl mb-16 aspect-[21/9] max-h-[60vh] bg-slate-900">
             {% if project.featured_image %}
-            <img src="{{ project.featured_image.url }}" alt="{{ project.title }}" class="w-full h-full object-cover">
+            {% responsive_image project.featured_image alt=project.title css="w-full h-full object-cover" sizes="100vw" loading="eager" fetchpriority="high" %}
             {% else %}
-            <img src="https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?w=1920&q=80" alt="{{ project.title }}" class="w-full h-full object-cover">
+            <img src="/static/img/strategic/projet-immobilier.webp" alt="" class="w-full h-full object-cover" width="1200" height="630">
             {% endif %}
             <div class="absolute inset-0 bg-gradient-to-t from-black/65 via-transparent to-transparent"></div>
         </div>
@@ -73,7 +75,14 @@
                         {% trans "Visite Virtuelle Immersive 360°" %}
                     </h3>
                     <div class="aspect-video w-full rounded-xl overflow-hidden bg-black shadow-inner relative">
-                        <iframe src="{{ project.virtual_tour_url }}" width="100%" height="100%" frameborder="0" allowfullscreen class="absolute inset-0"></iframe>
+                        {% if project.virtual_tour_is_panorama %}
+                        <div id="panorama-{{ project.id }}" class="absolute inset-0 w-full h-full js-panorama" data-src="{{ project.virtual_tour_url }}" data-title="{{ project.title }}"></div>
+                        {% else %}
+                        <button type="button" class="js-tour-facade absolute inset-0 w-full h-full flex flex-col items-center justify-center gap-3 text-white bg-slate-900 hover:bg-slate-800 transition-colors" data-iframe-src="{{ project.virtual_tour_url }}" data-title="{{ project.title }}">
+                            <i class="fas fa-vr-cardboard text-4xl text-primary"></i>
+                            <span class="font-bold">{% trans "Lancer la visite virtuelle 360°" %}</span>
+                        </button>
+                        {% endif %}
                     </div>
                 </div>
                 {% endif %}
@@ -89,10 +98,10 @@
                     <div class="grid grid-cols-2 md:grid-cols-3 gap-4">
                         {% for item in gallery %}
                         <div class="group relative rounded-xl overflow-hidden shadow-sm hover:shadow-md cursor-pointer aspect-square transition-all duration-300 transform hover:-translate-y-1 js-gallery-item" 
-                             data-src="{{ item.image.url }}" 
+                             data-src="{{ item.image|image_variant:1920 }}" 
                              data-alt="{{ item.alt_text|default:project.title }}"
                              data-is360="{{ item.is_360|yesno:'true,false' }}">
-                            <img src="{{ item.image.url }}" alt="{{ item.alt_text|default:project.title }}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                            {% firstof item.alt_text project.title as gallery_alt %}{% responsive_image item.image alt=gallery_alt css="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" sizes="(min-width:768px) 33vw, 50vw" %}
                             
                             <!-- 360 badge -->
                             {% if item.is_360 %}
@@ -149,6 +158,42 @@
                         </li>
                         {% endif %}
                         
+                        {% if project.location %}
+                        <li class="flex items-start gap-4">
+                            <span class="w-10 h-10 rounded-xl bg-white border border-gray-200 flex items-center justify-center text-gray-400 text-sm flex-shrink-0">
+                                <i class="fas fa-map-marker-alt"></i>
+                            </span>
+                            <div>
+                                <span class="block text-xs text-gray-400 uppercase tracking-wider font-semibold">{% trans "Localisation" %}</span>
+                                <span class="font-bold text-dark text-base">{{ project.location }}</span>
+                            </div>
+                        </li>
+                        {% endif %}
+
+                        {% if project_services %}
+                        <li class="flex items-start gap-4">
+                            <span class="w-10 h-10 rounded-xl bg-white border border-gray-200 flex items-center justify-center text-gray-400 text-sm flex-shrink-0">
+                                <i class="fas fa-cubes"></i>
+                            </span>
+                            <div>
+                                <span class="block text-xs text-gray-400 uppercase tracking-wider font-semibold">{% trans "Services réalisés" %}</span>
+                                {% for s in project_services %}<a href="{{ s.get_absolute_url }}" class="block font-bold text-primary text-base hover:underline">{{ s.title }}</a>{% endfor %}
+                            </div>
+                        </li>
+                        {% endif %}
+
+                        {% if project.tools_list %}
+                        <li class="flex items-start gap-4">
+                            <span class="w-10 h-10 rounded-xl bg-white border border-gray-200 flex items-center justify-center text-gray-400 text-sm flex-shrink-0">
+                                <i class="fas fa-tools"></i>
+                            </span>
+                            <div>
+                                <span class="block text-xs text-gray-400 uppercase tracking-wider font-semibold">{% trans "Outils" %}</span>
+                                <span class="font-bold text-dark text-base">{{ project.tools_list|join:", " }}</span>
+                            </div>
+                        </li>
+                        {% endif %}
+
                         {% if project.date %}
                         <li class="flex items-start gap-4">
                             <span class="w-10 h-10 rounded-xl bg-white border border-gray-200 flex items-center justify-center text-gray-400 text-sm flex-shrink-0">
@@ -167,7 +212,7 @@
                         <p class="text-sm text-gray-600 mb-6 leading-relaxed">
                             {% trans "Confiez-nous vos plans 2D et laissez-nous les transformer en une expérience immersive." %}
                         </p>
-                        <a href="{% url 'contact:contact' %}" class="btn btn-primary w-full py-3.5 text-center font-bold shadow-md hover:shadow-lg">
+                        <a href="{% url 'contact:contact' %}?page={{ project.slug_fr|urlencode }}{% if project_services %}&amp;service={{ project_services.0.slug_fr|urlencode }}{% endif %}" class="btn btn-primary w-full py-3.5 text-center font-bold shadow-md hover:shadow-lg">
                             {% trans "Estimer mon projet" %} <i class="fas fa-calculator ml-2"></i>
                         </a>
                     </div>
@@ -186,7 +231,7 @@
                 <a href="{{ p.get_absolute_url }}" class="group block rounded-2xl overflow-hidden shadow-sm hover:shadow-md transition-all duration-300">
                     <div class="relative aspect-video overflow-hidden bg-slate-900">
                         {% if p.featured_image %}
-                        <img src="{{ p.featured_image.url }}" alt="{{ p.title }}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        {% responsive_image p.featured_image alt=p.title css="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" sizes="(min-width:768px) 33vw, 100vw" %}
                         {% endif %}
                         <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"></div>
                     </div>
@@ -223,7 +268,7 @@
         <span id="lightbox360Badge" class="absolute top-4 right-4 bg-accent text-dark text-xs font-bold px-3 py-1.5 rounded-full uppercase tracking-wider hidden items-center gap-1.5 shadow-lg">
             <i class="fas fa-vr-cardboard"></i> 360° Immersif
         </span>
-        <img id="lightboxImg" src="" alt="{% trans "Agrandissement du projet 3D" %}" class="max-w-full max-h-[80vh] object-contain rounded-lg shadow-2xl transition-all duration-300">
+        <img id="lightboxImg" alt="{% trans "Agrandissement du projet 3D" %}" class="max-w-full max-h-[80vh] object-contain rounded-lg shadow-2xl transition-all duration-300">
         <p id="lightboxCaption" class="text-white/80 mt-4 text-sm tracking-wide font-light"></p>
     </div>
 </div>
@@ -317,4 +362,10 @@
 
 {% include "partials/featured_pack_banner.html" %}
 
+{% endblock %}
+
+{% block extra_js %}
+{% if project.has_virtual_tour and project.virtual_tour_url %}
+<script src="{% static 'js/tour-loader.js' %}" data-pannellum-css="{% static 'vendor/pannellum/pannellum.css' %}" data-pannellum-js="{% static 'vendor/pannellum/pannellum.js' %}" defer></script>
+{% endif %}
 {% endblock %}

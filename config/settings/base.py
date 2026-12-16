@@ -66,6 +66,7 @@ INSTALLED_APPS = [
     'apps.blog',
     'apps.contact',
     'apps.seo',
+    'apps.sectors',
 ]
 
 MIDDLEWARE = [
@@ -242,3 +243,13 @@ GEMINI_API_KEY = os.environ.get('GEMINI_API_KEY', '')
 GEMINI_MODEL = os.environ.get('GEMINI_MODEL', 'gemini-2.0-flash')
 GEMINI_TIMEOUT_SECONDS = int(os.environ.get('GEMINI_TIMEOUT_SECONDS', '25'))
 
+
+# =============================================================================
+# Responsive images — WebP variants generated on upload (apps/core/images.py)
+# =============================================================================
+IMAGE_AUTO_OPTIMIZE = os.environ.get('IMAGE_AUTO_OPTIMIZE', 'True').lower() in ('true', '1', 'yes')
+
+# =============================================================================
+# Google Tag Manager (loaded with Consent Mode v2, after page load)
+# =============================================================================
+GTM_ID = os.environ.get('GTM_ID', 'GTM-5XMMF7G5')

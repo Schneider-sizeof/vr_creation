@@ -35,7 +35,7 @@
                             </div>
                             <div class="min-w-0 flex-1">
                                 <h4 class="font-bold text-dark">{% trans "Téléphone" %}</h4>
-                                <p class="text-gray-600 text-sm mt-1 break-words"><a href="tel:+212625071498" class="hover:text-primary transition-colors">{{ site_settings.phone|default:"+212 625 07 1498" }}</a></p>
+                                <p class="text-gray-600 text-sm mt-1 break-words"><a href="tel:{{ site_settings.phone_e164 }}" class="hover:text-primary transition-colors" dir="ltr">{{ site_settings.phone }}</a></p>
                             </div>
                         </li>
                         {% endif %}
@@ -58,16 +58,16 @@
                         <h4 class="font-bold text-dark mb-4">{% trans "Suivez-nous" %}</h4>
                         <div class="flex gap-4">
                             {% if site_settings.social_linkedin %}
-                            <a href="{{ site_settings.social_linkedin }}" target="_blank" rel="noopener" class="w-10 h-10 rounded-full bg-gray-200 flex items-center justify-center text-dark hover:bg-primary hover:text-white transition-colors"><i class="fab fa-linkedin-in"></i></a>
+                            <a href="{{ site_settings.social_linkedin }}" target="_blank" rel="noopener" aria-label="LinkedIn" class="w-10 h-10 rounded-full bg-gray-200 flex items-center justify-center text-dark hover:bg-primary hover:text-white transition-colors"><i class="fab fa-linkedin-in"></i></a>
                             {% endif %}
                             {% if site_settings.social_instagram %}
-                            <a href="{{ site_settings.social_instagram }}" target="_blank" rel="noopener" class="w-10 h-10 rounded-full bg-gray-200 flex items-center justify-center text-dark hover:bg-primary hover:text-white transition-colors"><i class="fab fa-instagram"></i></a>
+                            <a href="{{ site_settings.social_instagram }}" target="_blank" rel="noopener" aria-label="Instagram" class="w-10 h-10 rounded-full bg-gray-200 flex items-center justify-center text-dark hover:bg-primary hover:text-white transition-colors"><i class="fab fa-instagram"></i></a>
                             {% endif %}
                             {% if site_settings.social_facebook %}
-                            <a href="{{ site_settings.social_facebook }}" target="_blank" rel="noopener" class="w-10 h-10 rounded-full bg-gray-200 flex items-center justify-center text-dark hover:bg-primary hover:text-white transition-colors"><i class="fab fa-facebook-f"></i></a>
+                            <a href="{{ site_settings.social_facebook }}" target="_blank" rel="noopener" aria-label="Facebook" class="w-10 h-10 rounded-full bg-gray-200 flex items-center justify-center text-dark hover:bg-primary hover:text-white transition-colors"><i class="fab fa-facebook-f"></i></a>
                             {% endif %}
                             {% if site_settings.social_whatsapp %}
-                            <a href="https://wa.me/{{ site_settings.social_whatsapp }}?text=Bonjour%20VR%20Creation%2C%20je%20suis%20int%C3%A9ress%C3%A9(e)%20par%20vos%20services.%20Pouvez-vous%20me%20donner%20plus%20d%27informations%20%3F" target="_blank" rel="noopener" class="w-10 h-10 rounded-full bg-gray-200 flex items-center justify-center text-dark hover:bg-green-500 hover:text-white transition-colors"><i class="fab fa-whatsapp"></i></a>
+                            {% trans "Bonjour VR Creation, je suis intéressé(e) par vos services. Pouvez-vous me donner plus d'informations ?" as wa_msg %}<a href="https://wa.me/{{ site_settings.whatsapp_number }}?text={{ wa_msg|urlencode }}" aria-label="WhatsApp" target="_blank" rel="noopener" class="w-10 h-10 rounded-full bg-gray-200 flex items-center justify-center text-dark hover:bg-green-500 hover:text-white transition-colors"><i class="fab fa-whatsapp"></i></a>
                             {% endif %}
                         </div>
                     </div>
@@ -84,6 +84,8 @@
                         {% csrf_token %}
                         {{ form.website_url }}
                         {{ form.form_time }}
+                        {{ form.service_interest }}{{ form.sector_page }}{{ form.source_page }}{{ form.landing_page }}{{ form.referrer }}
+                        {{ form.utm_source }}{{ form.utm_medium }}{{ form.utm_campaign }}{{ form.utm_term }}{{ form.utm_content }}
                         
                         {% if form.non_field_errors %}
                         <div class="bg-red-50 text-red-600 p-4 rounded-lg mb-6 text-sm">

@@ -146,3 +146,43 @@ class AdminAIGenerateViewTestCase(TestCase):
         self.assertFalse(article.is_published)
         self.assertTrue(article.ai_generated)
         self.assertEqual(article.author, "VR Creation AI")
+
+
+class BlogRenderingAndDraftsTestCase(TestCase):
+    def test_markdown_is_sanitized(self):
+        from apps.blog.rendering import render_markdown
+        html = render_markdown('# Titre\n\n<script>alert(1)</script>\n\n[x](javascript:alert(1)) <img src=x onerror=alert(1)>\n\n- a\n- b')
+        self.assertNotIn('<script', html)
+        self.assertNotIn('javascript:', html)
+        self.assertNotIn('onerror', html)
+        self.assertNotIn('<h1', html)
+        self.assertIn('<h2', html)
+        self.assertIn('<li>a</li>', html)
+
+    def test_reading_time_recomputed_on_edit(self):
+        from django.utils import timezone
+        a = Article.objects.create(title='T', slug='t-reading', excerpt='e', content='mot ' * 100,
+                                   published_date=timezone.now(), status='published')
+        self.assertEqual(a.reading_time, 1)
+        a.content = a.content_fr = 'mot ' * 1000
+        a.save()
+        self.assertEqual(a.reading_time, 5)
+        self.assertEqual(a.word_count, 1000)
+
+    def test_seeded_briefs_are_drafts_and_hidden(self):
+        drafts = Article.objects.filter(slug_fr='prix-modelisation-3d-maroc')
+        self.assertTrue(drafts.exists())
+        self.assertFalse(Article.objects.filter(slug_fr__in=[
+            'prix-modelisation-3d-maroc', 'prix-visite-virtuelle-360-maroc']).filter(is_published=True).exists())
+        self.assertEqual(self.client.get('/fr/blog/prix-modelisation-3d-maroc/').status_code, 404)
+
+    def test_published_article_page(self):
+        from django.utils import timezone
+        a = Article.objects.create(title='Article publié', title_fr='Article publié', slug='article-publie',
+                                   slug_fr='article-publie', excerpt='Extrait', content='## Partie\n\nTexte **gras**',
+                                   content_fr='## Partie\n\nTexte **gras**', published_date=timezone.now(), status='published')
+        resp = self.client.get(a.get_absolute_url())
+        self.assertEqual(resp.status_code, 200)
+        self.assertContains(resp, '<strong>gras</strong>', html=False)
+        self.assertContains(resp, 'BlogPosting')
+        self.assertContains(resp, 'min de lecture')

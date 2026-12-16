@@ -44,6 +44,21 @@ class Project(models.Model):
         help_text=_('URL iframe de la visite virtuelle 360° (Pannellum, Matterport, etc.)')
     )
     date = models.DateField(_('Date de réalisation'), blank=True, null=True)
+    # --- Case-study structure (all optional, additive) ---
+    location = models.CharField(_('Localisation (ville)'), max_length=150, blank=True,
+                                help_text=_('Ex. : Tanger. Laisser vide si non communicable.'))
+    services = models.ManyToManyField(
+        'services.Service', blank=True, related_name='projects',
+        verbose_name=_('Services réalisés'),
+    )
+    tools_used = models.CharField(_('Outils / logiciels'), max_length=300, blank=True,
+                                  help_text=_('Séparés par des virgules. Ex. : 3ds Max, Corona, Unreal Engine'))
+    results_verified = models.BooleanField(
+        _('Résultats vérifiés'), default=False,
+        help_text=_("Cocher uniquement si les résultats chiffrés du champ « Résultat » sont "
+                    "documentés (source client, rapport…). Usage interne : sert au contrôle éditorial."),
+    )
+    results_source = models.CharField(_('Source des résultats (interne)'), max_length=300, blank=True)
     is_featured = models.BooleanField(_('Mis en avant'), default=False)
     created_at = models.DateTimeField(_('Créé le'), auto_now_add=True)
     updated_at = models.DateTimeField(_('Modifié le'), auto_now=True)
@@ -58,6 +73,16 @@ class Project(models.Model):
 
     def get_absolute_url(self):
         return reverse('portfolio:project_detail', kwargs={'slug': self.slug})
+
+    @property
+    def tools_list(self):
+        return [t.strip() for t in (self.tools_used or '').split(',') if t.strip()]
+
+    @property
+    def virtual_tour_is_panorama(self):
+        """True when virtual_tour_url points to an equirectangular image (rendered with Pannellum)."""
+        url = (self.virtual_tour_url or '').split('?')[0].lower()
+        return url.endswith(('.jpg', '.jpeg', '.png', '.webp'))
 
 
 class ProjectImage(models.Model):

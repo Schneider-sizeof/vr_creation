@@ -46,11 +46,27 @@
         };
         setCookie(COOKIE_NAME, consent, COOKIE_DAYS);
         hideBanner();
-        applyConsent(consent);
+        applyConsent(consent, true);
     }
 
-    function applyConsent(consent) {
-        // Load Google Analytics if consented
+    function updateConsentMode(consent) {
+        // Google Consent Mode v2 (defaults are set to "denied" in base.html)
+        if (typeof window.gtag === 'function') {
+            var a = consent.analytics ? 'granted' : 'denied';
+            var m = consent.marketing ? 'granted' : 'denied';
+            window.gtag('consent', 'update', {
+                analytics_storage: a, ad_storage: m, ad_user_data: m, ad_personalization: m
+            });
+        }
+        window.dataLayer = window.dataLayer || [];
+        window.dataLayer.push({ event: 'consent_update', consent_analytics: !!consent.analytics, consent_marketing: !!consent.marketing });
+        try { window.dispatchEvent(new CustomEvent('vr:consent', { detail: consent })); } catch (e) { /* old browser */ }
+    }
+
+    function applyConsent(consent, fromUserAction) {
+        if (fromUserAction) updateConsentMode(consent);
+        // Load the standalone GA4 tag only if an ID is configured in the admin
+        // (GTM already handles analytics when its container contains a GA4 tag).
         if (consent.analytics) {
             loadGoogleAnalytics();
         }

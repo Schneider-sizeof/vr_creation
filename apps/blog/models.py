@@ -21,6 +21,26 @@ class Category(models.Model):
         return self.name
 
 
+class Author(models.Model):
+    """Author profile shown under articles and in BlogPosting structured data.
+    Only real people (or the company itself) with a validated bio."""
+    name = models.CharField(_('Nom'), max_length=200)
+    slug = models.SlugField(_('Slug'), max_length=200, unique=True)
+    job_title = models.CharField(_('Fonction'), max_length=200, blank=True)
+    bio = models.TextField(_('Biographie'), blank=True)
+    photo = models.ImageField(_('Photo'), upload_to='blog/authors/', blank=True, null=True)
+    profile_url = models.URLField(_('Profil public (LinkedIn, site…)'), blank=True)
+    is_active = models.BooleanField(_('Actif'), default=True)
+
+    class Meta:
+        verbose_name = _('Auteur')
+        verbose_name_plural = _('Auteurs')
+        ordering = ['name']
+
+    def __str__(self):
+        return self.name
+
+
 class Article(models.Model):
     """Blog article / actualité."""
 
@@ -36,6 +56,16 @@ class Article(models.Model):
         related_name='articles', verbose_name=_('Catégorie')
     )
     author = models.CharField(_('Auteur'), max_length=200, default='VR Creation')
+    author_profile = models.ForeignKey(
+        Author, on_delete=models.SET_NULL, null=True, blank=True,
+        related_name='articles', verbose_name=_('Fiche auteur'),
+        help_text=_('Optionnel : remplace le champ texte « Auteur » et affiche la biographie.'),
+    )
+    related_services = models.ManyToManyField(
+        'services.Service', blank=True, related_name='articles',
+        verbose_name=_('Services liés'),
+        help_text=_('Affichés en fin d\'article (maillage interne vers les pages services).'),
+    )
     excerpt = models.TextField(
         _('Extrait'), max_length=500,
         help_text=_('Résumé de l\'article (max 500 caractères)')
@@ -51,8 +81,10 @@ class Article(models.Model):
     is_published = models.BooleanField(_('Publié'), default=False)
     ai_generated = models.BooleanField(_('Généré par IA'), default=False)
     reading_time = models.PositiveIntegerField(
-        _('Temps de lecture (min)'), default=5
+        _('Temps de lecture (min)'), default=5,
+        help_text=_('Calculé automatiquement à l\'enregistrement (≈ 200 mots/min).'),
     )
+    word_count = models.PositiveIntegerField(_('Nombre de mots'), default=0, editable=False)
     created_at = models.DateTimeField(_('Créé le'), auto_now_add=True)
     updated_at = models.DateTimeField(_('Modifié le'), auto_now=True)
 
@@ -75,12 +107,27 @@ class Article(models.Model):
         else:
             self.status = 'draft'
 
-        # Auto-calculate reading time if not provided or default
-        if self.content and (not self.reading_time or self.reading_time == 5):
-            word_count = len(self.content.split())
-            self.reading_time = max(1, round(word_count / 200))
+        # Reading time is always derived from the (French) body so that it
+        # stays right after edits (the former logic froze it after 1st save).
+        from .rendering import reading_minutes, word_count
+        self.word_count = word_count(getattr(self, 'content_fr', None) or self.content)
+        self.reading_time = reading_minutes(self.word_count)
 
         super().save(*args, **kwargs)
 
     def get_absolute_url(self):
         return reverse('blog:detail', kwargs={'slug': self.slug})
+
+    def is_available_in(self, lang):
+        """Published and actually written in `lang` (no French fallback)."""
+        return bool(self.is_published and getattr(self, f'title_{lang}', None)
+                    and getattr(self, f'content_{lang}', None))
+
+    def get_related(self, limit=3):
+        """Same category first, then the most recent published articles."""
+        from django.utils import timezone
+        base = Article.objects.filter(is_published=True, published_date__lte=timezone.now()).exclude(pk=self.pk)
+        related = list(base.filter(category=self.category)[:limit]) if self.category_id else []
+        if len(related) < limit:
+            related += list(base.exclude(pk__in=[a.pk for a in related])[:limit - len(related)])
+        return related

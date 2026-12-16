@@ -10,6 +10,7 @@ from apps.services.models import Service
 from apps.portfolio.models import Project, CaseStudy
 from apps.blog.models import Article
 from apps.core.models import Promotion
+from apps.sectors.models import SectorPage
 
 
 class BaseVRSitemap(Sitemap):
@@ -17,6 +18,7 @@ class BaseVRSitemap(Sitemap):
     protocol = 'https'
     i18n = True
     alternates = True
+    x_default = True  # x-default -> French version (LANGUAGE_CODE)
 
     def get_domain(self, site=None):
         return 'vrcreationcompany.com'
@@ -28,21 +30,33 @@ class StaticViewSitemap(BaseVRSitemap):
     changefreq = 'weekly'
 
     def items(self):
-        return [
-            'core:home',
-            'core:about',
-            'services:list',
-            'portfolio:project_list',
-            'portfolio:casestudy_list',
-            'portfolio:virtual_tours',
-            'blog:list',
-            'contact:contact',
-            'core:promotions',
-            'core:html_sitemap',
-        ]
+        from apps.seo.models import PageSEO
+        noindex_ids = set(PageSEO.objects.filter(no_index=True).values_list('page_identifier', flat=True))
+        return [name for name, page_id in self.PAGES if page_id not in noindex_ids]
+
+    PAGES = [
+        ('core:home', 'home'),
+        ('core:about', 'about'),
+        ('services:list', 'services'),
+        ('portfolio:project_list', 'portfolio'),
+        ('portfolio:casestudy_list', 'case_studies'),
+        ('portfolio:virtual_tours', 'virtual_tours'),
+        ('sectors:list', 'sectors'),
+        ('blog:list', 'blog'),
+        ('contact:contact', 'contact'),
+        ('core:promotions', 'promotions'),
+        ('core:html_sitemap', 'sitemap'),
+    ]
 
     def location(self, item):
         return reverse(item)
+
+    def get_languages_for_item(self, item):
+        langs = super().get_languages_for_item(item)
+        if item == 'sectors:list':
+            pages = list(SectorPage.objects.filter(status=SectorPage.STATUS_PUBLISHED))
+            return [lang for lang in langs if any(p.is_available_in(lang) for p in pages)]
+        return langs
 
 
 class LegalViewSitemap(BaseVRSitemap):
@@ -50,12 +64,14 @@ class LegalViewSitemap(BaseVRSitemap):
     priority = 0.3
     changefreq = 'yearly'
 
+    PAGES = [('core:legal_notices', 'legal'), ('core:privacy_policy', 'privacy'), ('core:cookie_policy', 'cookies')]
+
     def items(self):
-        return [
-            'core:legal_notices',
-            'core:privacy_policy',
-            'core:cookie_policy',
-        ]
+        # Only indexable URLs belong in the sitemap: skip pages set to
+        # noindex in PageSEO (the legal pages are noindex by default).
+        from apps.seo.models import PageSEO
+        hidden = set(PageSEO.objects.filter(no_index=True).values_list('page_identifier', flat=True))
+        return [name for name, ident in self.PAGES if ident not in hidden]
 
     def location(self, item):
         return reverse(item)
@@ -112,6 +128,10 @@ class ArticleSitemap(BaseVRSitemap):
     def lastmod(self, obj):
         return obj.updated_at
 
+    def get_languages_for_item(self, item):
+        # Only languages the article is actually written in (no FR fallback).
+        return [lang for lang in super().get_languages_for_item(item) if item.is_available_in(lang)]
+
 
 class PromotionSitemap(BaseVRSitemap):
     """Promotion/pack pages sitemap."""
@@ -125,6 +145,21 @@ class PromotionSitemap(BaseVRSitemap):
         return obj.updated_at
 
 
+class SectorPageSitemap(BaseVRSitemap):
+    """Published sector landing pages — only the languages they are translated in."""
+    changefreq = 'monthly'
+    priority = 0.8
+
+    def items(self):
+        return SectorPage.objects.filter(status=SectorPage.STATUS_PUBLISHED)
+
+    def get_languages_for_item(self, item):
+        return [lang for lang in super().get_languages_for_item(item) if item.is_available_in(lang)]
+
+    def lastmod(self, obj):
+        return obj.updated_at
+
+
 VR_SITEMAPS = {
     'static': StaticViewSitemap,
     'services': ServiceSitemap,
@@ -132,5 +167,6 @@ VR_SITEMAPS = {
     'case_studies': CaseStudySitemap,
     'articles': ArticleSitemap,
     'promotions': PromotionSitemap,
+    'sectors': SectorPageSitemap,
     'legal': LegalViewSitemap,
 }

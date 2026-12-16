@@ -1,12 +1,12 @@
 {% extends "base.html" %}
-{% load i18n seo_tags %}
+{% load i18n seo_tags media_tags %}
 
 {% block jsonld_extra %}
 {% jsonld_breadcrumb "Services" "" %}
 {% endblock %}
 
 {% block content %}
-{% trans "Nos Services" as page_title %}
+{% trans "Nos services 3D et visites virtuelles" as page_title %}
 {% trans "Services" as page_breadcrumb %}
 {% include "partials/page_hero.html" with title=page_title breadcrumb_label=page_breadcrumb %}
 
@@ -44,7 +44,7 @@
                 <!-- Background Image & Fallback Gradient -->
                 <div class="absolute inset-0 bg-gradient-to-br from-slate-900 via-primary-dark to-slate-950"></div>
                 {% if service.featured_image %}
-                <img src="{{ service.featured_image.url }}" alt="{{ service.title }} — VR Creation Tanger" class="absolute inset-0 w-full h-full object-cover group-hover:scale-110 transition-transform duration-700 ease-out z-0" width="800" height="600" loading="lazy" onerror="this.style.display='none'">
+                {% responsive_image service.featured_image alt=service.title css="absolute inset-0 w-full h-full object-cover group-hover:scale-110 transition-transform duration-700 ease-out z-0" sizes="(min-width:1024px) 33vw, (min-width:768px) 50vw, 100vw" extra="onerror=\"this.style.display='none'\"" %}
                 {% endif %}
                 
                 <!-- Dark readability overlay — full coverage for text contrast -->

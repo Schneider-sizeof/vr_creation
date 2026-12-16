@@ -1,8 +1,8 @@
 {% extends "base.html" %}
-{% load i18n %}
+{% load i18n media_tags %}
 
 {% block content %}
-{% trans "Études de Cas" as page_title %}
+{% trans "Études de cas : projets 3D et visites virtuelles" as page_title %}
 {% trans "Études de cas" as page_breadcrumb %}
 {% include "partials/page_hero.html" with title=page_title breadcrumb_label=page_breadcrumb %}
 
@@ -14,9 +14,9 @@
                 <div class="grid md:grid-cols-2 h-full">
                     <div class="relative h-64 md:h-auto">
                         {% if case.featured_image %}
-                        <img src="{{ case.featured_image.url }}" alt="{{ case.title }}" class="absolute inset-0 w-full h-full object-cover" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1542361345-89ce583cded4?w=600&q=80';">
+                        {% responsive_image case.featured_image alt=case.title css="absolute inset-0 w-full h-full object-cover" sizes="(min-width:1024px) 50vw, 100vw" extra="onerror=\"this.onerror=null;this.src='/static/img/strategic/projet-immobilier.webp';\"" %}
                         {% else %}
-                        <img src="https://images.unsplash.com/photo-1542361345-89ce583cded4?w=600&q=80" alt="{{ case.title }}" class="absolute inset-0 w-full h-full object-cover">
+                        <img src="/static/img/strategic/projet-immobilier.webp" alt="" class="absolute inset-0 w-full h-full object-cover" width="1200" height="630" loading="lazy">
                         {% endif %}
                     </div>
                     <div class="p-6 flex flex-col justify-center">

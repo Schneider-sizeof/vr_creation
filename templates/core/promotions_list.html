@@ -1,5 +1,5 @@
 {% extends "base.html" %}
-{% load i18n static %}
+{% load i18n static media_tags %}
 
 {% block content %}
 {% trans "Nos Offres & Promotions" as page_title %}
@@ -20,11 +20,11 @@
                 <!-- Promotion Badge & Image -->
                 <div class="relative aspect-video overflow-hidden bg-slate-900">
                     {% if promotion.get_image_url %}
-                    <img src="{{ promotion.get_image_url }}" alt="{{ promotion.title }}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy">
+                    {% responsive_image promotion.featured_image alt=promotion.title css="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" sizes="(min-width:768px) 50vw, 100vw" fallback=promotion.get_image_url %}
                     {% elif promotion.featured_image %}
-                    <img src="{{ promotion.featured_image.url }}" alt="{{ promotion.title }}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy">
+                    {% responsive_image promotion.featured_image alt=promotion.title css="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" sizes="(min-width:768px) 50vw, 100vw" %}
                     {% else %}
-                    <img src="https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?w=800&q=80" alt="{{ promotion.title }}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy">
+                    <img src="/static/img/strategic/projet-immobilier.webp" alt="" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" width="1200" height="630" loading="lazy">
                     {% endif %}
                     
                     {% if promotion.badge_text %}

@@ -2,7 +2,7 @@
 Model translation for Blog app.
 """
 from modeltranslation.translator import translator, TranslationOptions
-from .models import Category, Article
+from .models import Author, Category, Article
 
 
 class CategoryTranslation(TranslationOptions):
@@ -13,5 +13,10 @@ class ArticleTranslation(TranslationOptions):
     fields = ('title', 'slug', 'author', 'excerpt', 'content')
 
 
+class AuthorTranslation(TranslationOptions):
+    fields = ('job_title', 'bio')
+
+
+translator.register(Author, AuthorTranslation)
 translator.register(Category, CategoryTranslation)
 translator.register(Article, ArticleTranslation)

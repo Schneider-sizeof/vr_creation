@@ -535,6 +535,7 @@ class Command(BaseCommand):
                 'reading_time': 6,
                 'published_date': timezone.now(),
                 'is_published': True,
+                'status': 'published',
             },
             {
                 'title_fr': "Tendances 2026 : l'IA au service de la visualisation architecturale",
@@ -552,6 +553,7 @@ class Command(BaseCommand):
                 'reading_time': 8,
                 'published_date': timezone.now(),
                 'is_published': True,
+                'status': 'published',
             },
             {
                 'title_fr': 'Comment choisir entre modélisation 3D et capture 360° ?',
@@ -569,6 +571,7 @@ class Command(BaseCommand):
                 'reading_time': 5,
                 'published_date': timezone.now(),
                 'is_published': True,
+                'status': 'published',
             },
         ]
         for d in articles:
