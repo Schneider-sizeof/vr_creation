@@ -1,19 +1,31 @@
 # Rapport d'audit et d'optimisation SEO, GEO et performance — vrcreationcompany.com
 
 - Branche : `claude/friendly-ride-uvv6yl`
-- Point de départ : commit `2119899`. Un tag de sauvegarde local, `backup/pre-seo-geo-audit-20261216`, a été créé sur ce commit.
+- Point de départ : commit `2119899` (`main`). Un tag de sauvegarde local, `backup/pre-seo-geo-audit-20261216`, a été créé sur ce commit.
+- **Code de production** : la production ne tourne pas sur `main` mais sur la branche **`seo-overhaul`** (commit `de9933c`, 9 commits de plus que `main` : pages villes « Zones d'intervention », enrichissement des pages services, témoignages et logos clients, durcissement HTTPS et redirections). Cette branche a été **fusionnée** dans la branche de travail (commit `ffa6802`) : déployer cette branche conserve toutes les fonctionnalités de production (voir §3, phase 6).
 - Date : 16/12/2026
 - Statut : **rien n'a été déployé en production.** Le déploiement attend votre validation (voir §12).
 
-> **Limite de l'environnement d'audit, à lire en premier.** Le site de production (`vrcreationcompany.com`) et plusieurs CDN (cdn.tailwindcss.com, cdnjs, googletagmanager, flagcdn, unsplash) **n'étaient pas joignables** depuis l'environnement de travail. La base de données et les médias de production ne sont pas dans le dépôt.
+> **Limite de l'environnement d'audit, à lire en premier.** La base de données et les médias de production ne sont pas dans le dépôt. Plusieurs CDN (cdn.tailwindcss.com, cdnjs, googletagmanager, flagcdn, unsplash) et le CRM (`crm.vrcreationcompany.com`) n'étaient pas joignables depuis l'environnement de travail. Le site de production (`vrcreationcompany.com`) est devenu joignable en cours de mission, **en lecture seule** : son sitemap (114 URL) et ses pages ont été crawlés, sans aucune écriture (aucun formulaire envoyé).
 > Par conséquent :
-> - Tout a été analysé, développé et testé **localement**, sur une base reconstruite (migrations + `load_demo_data` + `sync_seo_audit`), avec des **médias synthétiques** de même poids que ceux de l'audit : image hero de 4,46 Mio, vidéo de 12,6 Mio.
-> - Les mesures « avant » de production (PageSpeed) **n'ont pas pu être refaites**. Les chiffres « avant » ci-dessous sont des poids de fichiers connus, pas des scores mesurés.
+> - Tout a été développé et testé **localement**, sur une base reconstruite **comme en production** : migrations et commandes de données de la branche `seo-overhaul` (`load_demo_data`, `seed_northern_cities`, `seed_seo`), **puis** les migrations de cette branche par-dessus. Les médias sont **synthétiques**, de même poids que ceux de l'audit (image hero de 4,46 Mio, vidéo de 12,6 Mio).
+> - Les scores PageSpeed « avant » n'ont pas pu être mesurés (outil externe non joignable). Les chiffres « avant » ci-dessous sont des poids de fichiers connus et des constats faits sur le HTML de production, pas des scores.
 > - Les scores « après » sont des mesures Lighthouse **locales** : production simulée (Gunicorn + WhiteNoise + gzip émulant le `mod_deflate` d'Apache). Ils doivent être **reconfirmés sur PageSpeed Insights après déploiement**.
 
 ---
 
-## 1. Diagnostic initial (état du commit 2119899)
+## 1. Diagnostic initial (commit 2119899, et production crawlée)
+
+**Constats faits sur la production elle-même** (HTML servi par `vrcreationcompany.com`, branche `seo-overhaul`) :
+- Le sitemap annonce **114 URL**, qui répondent toutes 200 : 30 pages « zones d'intervention » (hub + 9 villes × 3 langues), 24 pages services (8 services), réalisations, études de cas, blog (3 articles), promotions et pages fixes.
+- Les **3 liens `/fr/etudes-de-cas/…`** de l'audit répondent bien **404** en production.
+- Le **bug hreflang** est confirmé en production : la page FR de Villa Méditerranée déclare `ar-MA → /ar/realisations/villa-mediterranee/` (URL inexistante), et la page AR pointe vers `/fr/realisations/fyl-…/`.
+- La production charge toujours **Tailwind par le CDN** (compilation dans le navigateur).
+- Les titres servis en production sont **corrects (pas de mojibake)** : le mojibake venait du fichier `seed_seo.py` du dépôt et n'apparaissait qu'avec une base reconstruite depuis ce fichier. La migration de réparation est donc sans effet en production (voir §2-18).
+- Le numéro +212 660 78 50 38 n'apparaît en production que dans un **commentaire HTML** `TODO_OWNER`, pas dans le contenu visible.
+- La production charge un **widget CRM absent de toutes les branches git** : `<script src="https://crm.vrcreationcompany.com/api/widget.js" data-key="…" data-mode="connect" defer>`, inséré entre `</head>` et `<body>`, donc ajouté directement sur le serveur. Il a été intégré au code (voir §2-47).
+
+**Constats sur le code du commit 2119899** :
 
 | Domaine | Constat |
 |---|---|
@@ -34,7 +46,7 @@
 | Blog | Le contenu Markdown (produit par le générateur Gemini) était rendu brut avec `|safe` : mise en forme cassée et risque XSS. Le temps de lecture était figé après le premier enregistrement. Les articles similaires étaient calculés mais jamais affichés. Pas d'auteur structuré. Le blog n'apparaissait ni dans le menu ni dans le pied de page. |
 | Blog (bug de données) | La migration 0002 avait ajouté `status='draft'` par défaut à des articles **déjà publiés**. Le premier enregistrement dans l'admin les **dépubliait sans prévenir**. |
 | Secteurs, GEO | Aucune page sectorielle. Aucune page géographique, ce qui est une bonne chose : pas de pages minces dupliquées. |
-| CRM | Il n'y a pas de CRM externe dans le dépôt. Le « CRM » correspond à `ContactSubmission` dans l'admin Django. Aucune attribution des leads (source, UTM, page d'origine). Aucun événement `generate_lead`. |
+| CRM | Aucun CRM externe dans le dépôt (le widget `crm.vrcreationcompany.com` existe seulement sur le serveur de production, voir plus haut). Les leads sont enregistrés dans `ContactSubmission` (admin Django). Aucune attribution des leads (source, UTM, page d'origine). Aucun événement `generate_lead`. |
 | Tests | 5 des 12 tests existants échouaient : le middleware de domaine canonique rejetait `testserver`. |
 
 ---
@@ -58,10 +70,10 @@
 13. ✅ Cache d'un an sur des CSS/JS non versionnés → noms de fichiers hachés (`CompressedManifestStaticFilesStorage`), cache `immutable` uniquement sur les fichiers hachés, `.br`/`.gz` précompressés.
 14. ✅ hreflang par substitution de préfixe → hreflang construit à partir des **objets traduits réels** : réciproques, `fr-MA` / `en` / `ar-MA` / `x-default`, limités aux langues réellement rédigées.
 15. ✅ Slug d'une autre langue (ex. `/fr/realisations/<slug-ar>/`) → redirection 301 vers le slug canonique de la langue.
-16. ✅ 3 liens cassés `/etudes-de-cas/…` : contenu corrigé (migration `services/0005`) **et** redirection 301 `/xx/etudes-de-cas/<slug>/` → `/xx/realisations/<slug>/` lorsqu'il s'agit d'un projet.
+16. ✅ 3 liens cassés `/etudes-de-cas/…` : contenu corrigé (migration `services/0006`) **et** redirection 301 `/xx/etudes-de-cas/<slug>/` → `/xx/realisations/<slug>/` lorsqu'il s'agit d'un projet.
 17. ✅ Page 404 : vrai statut 404, `noindex`, sans hreflang.
-18. ✅ Mojibake dans `PageSEO` : fichier `seed_seo.py` réparé, et **migration `seo/0003` qui répare la base en place**. Elle ne modifie que les valeurs qui se décodent proprement.
-19. ✅ `<title>` et description en français sur les pages EN/AR → on utilise désormais la valeur de la langue courante, sans retomber sur le français. Meta EN/AR des 6 services ajoutées (migration `services/0006`, qui ne remplit que les champs vides).
+18. ✅ Mojibake dans `PageSEO` : fichier `seed_seo.py` réparé, et **migration `seo/0003` qui répare la base en place**. Elle ne modifie que les valeurs qui se décodent proprement. En production, les titres sont déjà corrects : la migration n'y changera rien.
+19. ✅ `<title>` et description en français sur les pages EN/AR → on utilise désormais la valeur de la langue courante, sans retomber sur le français. Meta EN/AR des 6 services ajoutées (migration `services/0007`, qui ne remplit que les champs vides).
 20. ✅ Sitemap : `x-default`, langues filtrées par article ou page, aucune page `noindex` (les pages légales `noindex` ont été retirées), aucun brouillon.
 21. ✅ robots.txt : `Allow` sur `/static/` et `/media/` (ressources nécessaires au rendu), `Disallow` limité à l'admin et à `/i18n/`.
 22. ✅ JSON-LD : un `@graph` unique, `@id` stables `#organization` et `#website`. Retrait de `priceRange` et des `sameAs` inventés. `geo` émis uniquement s'il est renseigné. `BlogPosting`, `Service`, `CreativeWork`, `FAQPage`, `BreadcrumbList` ajoutés. `VideoObject` émis uniquement si toutes les données existent.
@@ -70,7 +82,7 @@
 25. ✅ Lien « En savoir plus » de la bannière, jugé non descriptif par Lighthouse → « Notre politique de cookies ».
 26. ✅ Ordre des titres dans le pied de page (`h4` sans `h2`) → `h2`, avec un rendu visuel identique.
 27. ✅ Blog : Markdown converti de façon sûre (`markdown` + `nh3`), temps de lecture recalculé, articles similaires affichés, catégories, fiches auteurs, services liés, CTA, `BlogPosting`.
-28. ✅ Bug de dépublication silencieuse des articles → migration `blog/0006`, qui aligne `status` sur la visibilité actuelle sans changer aucune visibilité.
+28. ✅ Bug de dépublication silencieuse des articles → migration `blog/0007`, qui aligne `status` sur la visibilité actuelle sans changer aucune visibilité.
 29. ✅ Articles non traduits servis en EN/AR avec le contenu français → `noindex` sur ces versions, et absents du sitemap et des hreflang.
 30. ✅ Téléphone et WhatsApp codés en dur dans les gabarits → lus depuis `SiteSettings` (pied de page, contact, page service, bouton flottant).
 31. ✅ Lien du CTA hero `/contact/` (sans préfixe de langue, donc une 301) → URL localisée (filtre `localize_url`).
@@ -79,7 +91,7 @@
 34. ⚠️ **Téléphone incohérent** : +212 625 07 14 98 sur le site, contre +212 660 78 50 38 dans des annuaires. **Rien n'a été modifié.** À trancher (voir §9).
 35. ⚠️ **Coordonnées GPS contradictoires** : JSON-LD 35.7772, -5.8047 contre carte 35.7595, -5.834. Les champs `latitude`/`longitude` ont été laissés **vides** et `geo` n'est pas émis. À renseigner depuis la fiche Google Business Profile.
 36. ⚠️ **Prix affichés** dans le contenu des services, par exemple « À partir de 3 200 MAD HT », « 5 500 MAD HT », « 4 800 MAD HT », « 2 500 MAD HT » (venant de `sync_seo_audit`) : **aucune modification**, car c'est un engagement commercial. À confirmer.
-37. ⚠️ **Résultats commerciaux non sourcés** : « taux de vente anticipée de 60 % » (Résidence Azure, contenu des services) ; « nos données montrent… réduction du cycle de vente de 30 à 50 % » et « ROI en semaines » (article de démonstration « 5 raisons… », s'il existe en production) ; texte de la page Études de cas, « ont boosté les ventes ». **Rien n'a été supprimé.** Une case « Résultats vérifiés » et un champ « Source » ont été ajoutés aux projets pour le contrôle éditorial.
+37. ⚠️ **Résultats commerciaux non sourcés** : « taux de vente anticipée de 60 % » (Résidence Azure, contenu des services) ; « nos données montrent… réduction du cycle de vente de 30 à 50 % » et « ROI en semaines » (article « 5 raisons… », **présent en production** : `/fr/blog/5-raisons-visite-virtuelle-immobilier/` ; le texte de production n'a pas pu être relu ici) ; texte de la page Études de cas, « ont boosté les ventes ». **Rien n'a été supprimé.** Une case « Résultats vérifiés » et un champ « Source » ont été ajoutés aux projets pour le contrôle éditorial.
 38. ⚠️ **Contraste des boutons `btn-primary`** (blanc sur `#3d8eb9`, environ 3,6:1, sous le seuil de 4,5:1 pour du petit texte) : principale cause du score accessibilité de 96. Corriger demanderait de modifier la charte graphique, donc **rien n'a été fait**. Il faut une décision design, par exemple un bleu plus foncé réservé aux boutons.
 39. ⚠️ **Script de « protection du contenu »** (`main.js` : clic droit, copie et F12 désactivés) : conservé. Il nuit à l'accessibilité, à la citation par les IA (GEO) et à l'expérience utilisateur, sans réellement protéger les images. Suppression recommandée, à valider.
 40. ⚠️ **Double comptage possible GA4** : `cookies.js` peut charger GA en direct alors que GTM contient sans doute une balise GA4. À vérifier dans le conteneur GTM `GTM-5XMMF7G5`.
@@ -88,7 +100,15 @@
 43. ℹ️ Les segments d'URL EN/AR sont identiques aux segments FR (`/en/realisations/`…). **Rien n'a été modifié** : changer les URL exigerait une stratégie de redirection complète, pour un gain SEO marginal.
 44. ℹ️ Classes `prose` sans le plugin typography (pages légales, projets) : sans effet, mais inchangées pour préserver le rendu actuel. Le blog utilise un style dédié, `.article-body`.
 45. ℹ️ Classe `text-xxs` non définie (déjà présente avant). Le rendu reste inchangé.
-46. ℹ️ Aucune page géographique (Tétouan, Asilah…) n'a été créée : la consigne interdit les pages minces dupliquées et les fausses agences. La zone desservie est déclarée dans `areaServed` (champ `SiteSettings.service_area`, modifiable dans l'admin).
+46. ℹ️ **Pages géographiques** : la production possède déjà, via `seo-overhaul`, un hub « Zones d'intervention » et 9 pages villes (Tanger, Tétouan, Asilah, Larache, Chefchaouen, Al Hoceima, M'diq, Martil, Fnideq), en 3 langues. Elles ont été **conservées**. Le contenu est propre à chaque ville (contexte local, quartiers, logistique, FAQ), donc ce ne sont pas des pages minces dupliquées. Aucune nouvelle page ville n'a été créée, et aucune ne déclare d'agence ou d'adresse locale : les données structurées décrivent un service rendu **depuis le bureau de Tanger** (voir 49).
+47. ✅ **Widget CRM** de production (absent de git) intégré au code : réglages `CRM_WIDGET_ENABLED`, `CRM_WIDGET_SRC`, `CRM_WIDGET_KEY` et `CRM_WIDGET_MODE` (valeurs par défaut identiques à la production : même URL, même clé publique, mode `connect`). Le script est chargé en `defer` avant `</body>`. Sans cela, un déploiement depuis git aurait **supprimé** le widget. ⚠️ Il est chargé sans attendre le consentement, comme aujourd'hui en production : à vérifier (voir §9).
+48. ✅ **Sitemap** : les alternates utilisaient `hreflang="fr"`/`"ar"`, alors que les pages déclarent `fr-MA`/`ar-MA`. Le `x-default` pointait vers une URL sans préfixe (`/zones-intervention/…`), qui n'est qu'une redirection. Les deux sont maintenant identiques aux balises des pages (`x-default` → version `/fr/`). Le défaut existe aussi en production.
+49. ✅ **Pages villes** : WhatsApp codé en dur → numéro des Paramètres du site. Les CTA « devis » portent l'attribution (`?page=zone-<ville>`) et l'événement `request_quote`. Le JSON-LD ville est un `Service` dont le `provider` est l'entité unique (`#organization`), sans fausse agence locale. L'image de fond du hero, élément LCP en mobile, passe d'un JPEG de 223 Ko en CSS à un WebP responsive (LCP 3,0 s → 2,3–2,4 s). Ordre des titres corrigé, pastilles « #01 » de nouveau lisibles. Des **scénarios types** étaient présentés comme des projets réalisés (« Projets types réalisés à … », « Exemples récents de missions menées », « Livrables validés ») : reformulés en « Projets types à … », « Exemples de missions que nous pouvons mener », « Scénario type ».
+50. ✅ **Pages services enrichies** (catalogue de `seo-overhaul`) : la recherche des données se faisait avec le slug de la langue courante, donc l'enrichissement aurait disparu en EN/AR dès qu'un slug traduit diffère. Elle utilise maintenant le slug FR, stable. FAQ du catalogue par langue, avec repli sur les FAQ génériques. Les cartes « réalisations associées » affichaient « Tanger, Maroc » pour tous les projets : elles affichent maintenant le champ `location` du projet, s'il est rempli.
+51. ✅ **JSON-LD** : `seo-overhaul` ajoutait un second nœud `WebSite` et une `LocalBusiness` avec horaires par défaut (« TODO_OWNER: verify… »), téléphone et adresse en dur. Un seul graphe est conservé (`#organization` + `#website`), alimenté par les Paramètres du site. Les **horaires d'ouverture non vérifiés ne sont pas émis**.
+52. ✅ **Témoignages** (modèle ajouté par `seo-overhaul`) : le bloc affichait toujours 5 étoiles, quelle que soit la note saisie. Il affiche désormais la note enregistrée. Aucun balisage `Review` ou `AggregateRating` n'est émis. Aucun témoignage n'existe dans le code : ils ne s'affichent que s'ils sont saisis dans l'admin.
+53. ⚠️ **Affirmations à vérifier sur les pages villes et le hub** (contenu de production, **non modifié** car ce sont des engagements commerciaux ou des affirmations techniques) : « Télépilotes drone certifiés DCAA », « Scanners 360° LiDAR & HDR », « interventions rapides sous 24 à 48 heures », « Devis gratuit sous 24 heures », « proposition technique chiffrée sous 24h », « Bureaux ouverts du lundi au vendredi », « catalogue complet de nos 7 services » (8 services en production, 6 dans la base de démonstration). L'adresse du hub est écrite en dur dans le texte.
+54. ⚠️ **Articles de blog de production** (3) : après déploiement, une version EN ou AR **sans titre ou contenu traduit** passera en `noindex` et sortira du sitemap. C'est voulu (pas de contenu français servi comme anglais), mais le nombre d'URL du sitemap baissera d'autant.
 
 ---
 
@@ -136,13 +156,22 @@
   - Les valeurs trop longues sont tronquées : un lead n'est jamais rejeté pour ce motif.
 - **Événements dataLayer** (`static/js/tracking.js`) : `click_whatsapp`, `click_phone`, `click_email`, `request_quote`, `start_virtual_tour`, `view_portfolio`, `generate_lead`. Le dernier n'est émis **qu'une fois**, sur la page de confirmation, après un enregistrement réel, à partir d'un indicateur de session à usage unique. **Aucune donnée personnelle** n'est envoyée (ni nom, ni e-mail, ni téléphone, ni message), ce que vérifient les tests.
 
+### Phase 6 — Fusion du code de production (`seo-overhaul`)
+- Fusion de `origin/seo-overhaul` (commit de fusion `ffa6802`). Les 25 fichiers en conflit (dont 6 fichiers de traduction) ont été résolus un par un : les fonctionnalités de production (pages villes, catalogue des services, témoignages, logos clients, redirections, en-têtes HTTPS, traductions) sont conservées, et les corrections SEO, performance et suivi de cette branche sont réappliquées par-dessus.
+- **Migrations renumérotées** après celles de la production (`services/0005_city`, `core/0020_clientlogo…`, `blog/0003_article_meta…`) : `services/0006` et `0007`, `core/0021`, `blog/0004` à `0007`. Vérifié sur une base créée et alimentée avec le code de `seo-overhaul`, puis migrée avec cette branche : les 12 migrations s'appliquent sans erreur et `makemigrations --check` ne signale rien.
+- Traductions : union des deux catalogues (3 libellés différaient ; la version de production a été gardée), plus les nouveaux libellés, en FR/EN/AR.
+- CSS Tailwind et sous-ensemble d'icônes recompilés pour les classes et icônes des pages villes.
+- Widget CRM, sitemap, pages villes, services, témoignages : voir §2, points 47 à 52.
+
 ---
 
 ## 4. Fichiers modifiés et créés
 
-**Nouveaux** : `apps/sectors/*` (app, migrations, admin, vues, urls, tests) · `apps/seo/{i18n.py,text_repair.py,tests.py}` · `apps/seo/migrations/0003_*` · `apps/core/{images.py,signals.py,media_views.py}` · `apps/core/templatetags/{media_tags.py,site_tags.py}` · `apps/core/management/commands/{build_icons,optimize_media,optimize_hero_video}.py` · `apps/core/migrations/0020_*` · `apps/blog/{rendering.py,templatetags/blog_tags.py}` · `apps/blog/migrations/0003…0006` · `apps/contact/{tests.py,migrations/0002_*}` · `apps/portfolio/migrations/0002_*` · `apps/services/{faq.py,migrations/0005_*,0006_*}` · `frontend/*` (outillage de build, sans `node_modules`) · `static/css/site.min.css` · `static/js/{tracking.js,tour-loader.js}` · `static/vendor/{fontawesome,fonts}/` · `static/img/flags/*.svg` · `static/img/{strategic,promotions}/*.webp` · `templates/sectors/*` · ce rapport.
+**Nouveaux** : `apps/sectors/*` (app, migrations, admin, vues, urls, tests) · `apps/seo/{i18n.py,text_repair.py,tests.py}` · `apps/seo/migrations/0003_*` · `apps/core/{images.py,signals.py,media_views.py}` · `apps/core/templatetags/{media_tags.py,site_tags.py}` · `apps/core/management/commands/{build_icons,optimize_media,optimize_hero_video}.py` · `apps/core/migrations/0021_*` · `apps/blog/{rendering.py,templatetags/blog_tags.py}` · `apps/blog/migrations/0004…0007` · `apps/contact/{tests.py,migrations/0002_*}` · `apps/portfolio/migrations/0002_*` · `apps/services/{faq.py,migrations/0006_*,0007_*}` · `static/img/strategic/projet-immobilier-640w.webp` · `frontend/*` (outillage de build, sans `node_modules`) · `static/css/site.min.css` · `static/js/{tracking.js,tour-loader.js}` · `static/vendor/{fontawesome,fonts}/` · `static/img/flags/*.svg` · `static/img/{strategic,promotions}/*.webp` · `templates/sectors/*` · ce rapport.
 
-**Modifiés** : `.htaccess`, `.gitignore`, `requirements.txt` (`Markdown`, `nh3`), `config/settings/{base,dev,prod}.py`, `config/urls.py`, `locale/{fr,en,ar}/LC_MESSAGES/django.{po,mo}` (761 messages, **aucune traduction existante modifiée**), `apps/{blog,contact,core,portfolio,seo,services}/…` (modèles, vues, admin, traduction, sitemaps, gabarits de balises), `static/js/{main,cookies}.js`, ainsi que les gabarits `base`, `partials/{header,footer,page_hero,cookie_banner}`, `core/*`, `services/*`, `portfolio/*`, `blog/*` et `contact/*`.
+**Modifiés** : `.htaccess`, `.gitignore`, `requirements.txt` (`Markdown`, `nh3`), `config/settings/{base,dev,prod}.py`, `config/urls.py`, `locale/{fr,en,ar}/LC_MESSAGES/django.{po,mo}` (913 messages après fusion, **aucune traduction existante modifiée**), `apps/{blog,contact,core,portfolio,seo,services}/…` (modèles, vues, admin, traduction, sitemaps, gabarits de balises), `static/js/{main,cookies}.js`, ainsi que les gabarits `base`, `partials/{header,footer,page_hero,cookie_banner}`, `core/*`, `services/*` (dont `city_hub` et `city_detail`), `portfolio/*`, `blog/*` et `contact/*`.
+
+**Venus de `seo-overhaul`** (fusionnés, non écrits dans cette mission) : `apps/services/{service_catalog_data.py,management/commands/seed_northern_cities.py,migrations/0005_city.py}`, `apps/core/migrations/0020_clientlogo…`, `apps/blog/migrations/0003_article_meta…`, `templates/services/city_{hub,detail}.html`, `scripts/*`, `SEO_CHANGES.md`.
 
 ---
 
@@ -150,6 +179,8 @@
 
 | Élément | URL / accès | État |
 |---|---|---|
+| Zones d'intervention (hub + 9 villes) | `/fr/zones-intervention/`, `/fr/zones-intervention/<ville>/` (FR/EN/AR) | Existant en production, conservé et corrigé (§2-49) |
+| Widget CRM | toutes les pages | Actif, réglable par `CRM_WIDGET_*` |
 | Hub Secteurs | `/fr/secteurs/`, `/en/secteurs/` | 404 tant qu'aucune page n'est publiée |
 | 7 pages secteurs | `/fr/secteurs/<slug>/` | **Brouillons** : à relire puis passer en « Publié » dans l'admin (Secteurs → Pages secteurs) |
 | 12 briefs de blog | Admin → Blog → Articles | **Brouillons**, à rédiger et valider |
@@ -175,7 +206,22 @@
 
 ### Lighthouse 12 « après », mesuré localement
 
-Conditions : production simulée, Lighthouse mobile par défaut (Moto G Power, 4G lente simulée) ou preset desktop, médias **synthétiques**. Le score « Bonnes pratiques » (75-76) est **pénalisé par le test en HTTP local** (`is-on-https`, `redirects-http`) et par l'erreur console de GTM bloqué : ce ne sont pas des défauts du site.
+Conditions : production simulée, Lighthouse mobile par défaut (Moto G Power, 4G lente simulée) ou preset desktop, médias **synthétiques**. Le score « Bonnes pratiques » (75-76) est **pénalisé par le test en HTTP local** (`is-on-https`, `redirects-http`) et par les erreurs console de GTM et du widget CRM, bloqués dans l'environnement de test : ce ne sont pas des défauts du site.
+
+**Après fusion avec le code de production** (base reconstruite comme en production, mêmes médias synthétiques) :
+
+| Page | Mobile Perf | Mobile LCP | CLS | Desktop Perf | Desktop LCP | SEO | Access. |
+|---|---|---|---|---|---|---|---|
+| `/fr/` (accueil) | 93–95 (2 passages) | 2,9–3,2 s | ≤ 0,005 | 99 | 0,8 s | **100** | 96 |
+| `/fr/zones-intervention/` | 99 | 1,7 s | 0,009 | — | — | **100** | 95 |
+| `/en/zones-intervention/` | 100 | 1,7 s | 0,005 | — | — | **100** | 95 |
+| `/fr/zones-intervention/tetouan/` | 97–98 (avant correction : 94, LCP 3,0 s) | 2,3–2,4 s | ≤ 0,009 | 100 | 0,5 s | **100** | 95 (avant : 93) |
+| `/ar/zones-intervention/chefchaouen/` | 98 | 2,3 s | 0,006 | — | — | **100** | 93 (mesuré avant la correction des titres) |
+| `/fr/services/visites-virtuelles/` | 97–98 | 2,3–2,4 s | ≤ 0,009 | — | — | **100** | 95 |
+| `/en/realisations/villa-mediterranee/` | 99 | 2,0 s | 0,009 | — | — | **100** | 95 |
+| `/ar/blog/` | 99 | 1,7 s | 0,009 | — | — | **100** | 100 |
+
+**Avant fusion** (base de démonstration de `main`) :
 
 | Page | Mobile Perf | Mobile LCP | CLS | TBT | Desktop Perf | Desktop LCP | SEO | Access. |
 |---|---|---|---|---|---|---|---|---|
@@ -192,33 +238,37 @@ Conditions : production simulée, Lighthouse mobile par défaut (Moto G Power, 4
 - CLS < 0,1 : **atteint** partout (≤ 0,009).
 - Performance mobile ≥ 90 : **atteint** sur toutes les pages mesurées, localement.
 - LCP ≤ 2,5 s : **atteint sur les pages intérieures**, **non atteint localement sur les pages d'accueil** (2,7 à 3,3 s en mobile). Cause identifiée : les 6 images des cartes « services » (chargement différé, mais récupérées tôt par Chrome mobile) se partagent la bande passante simulée avec l'image hero. Or les images synthétiques utilisées (bruit numérique, quasi incompressible, environ 83 Ko chacune en 800 px) sont plus lourdes que de vraies photos. **À vérifier sur PageSpeed Insights avec les vraies images.** Si le LCP reste au-dessus de 2,5 s : réduire le nombre de cartes visibles sous le hero sur mobile, ou passer ces cartes en 640 px.
-- Mesure « avant » : **non mesurable ici** (CDN bloqués, production injoignable).
+- Après fusion, le constat est le même : accueil mobile à 2,9–3,2 s. Le temps réellement observé est d'environ 0,3 s ; l'écart vient de la simulation de bande passante (6 × 83 Ko d'images de cartes demandées en même temps que le hero). Corriger demande un arbitrage de design : cartes en 480 px (moins nettes sur écran haute densité), ou chargement des cartes après le hero.
+- Mesure « avant » : pas de score PageSpeed (outil externe non joignable). La production charge encore Tailwind par CDN, Font Awesome complet, Google Fonts et flagcdn (constaté dans son HTML).
 
 ---
 
 ## 7. Résultats des tests
 
-- **Tests automatisés : 39/39 OK** (`python manage.py test apps`), dont 12 existants (5 étaient cassés avant) et **27 nouveaux** :
+- **Tests automatisés : 45/45 OK** (`python manage.py test`), dont 12 existants (5 étaient cassés avant) et **33 nouveaux** :
+  - Fusion avec la production : pages villes (canonical, hreflang FR/EN/AR, titre dans la langue, `provider` = entité unique), pages villes dans le sitemap avec des alternates identiques aux pages, un seul nœud `WebSite`, widget CRM présent et désactivable, FAQ et attribution des pages services, étoiles des témoignages fidèles à la note.
   - SEO : hreflang réciproque avec slug arabe, canonicals, 301 de slug, 301 `etudes-de-cas` → `realisations`, vrais 404 `noindex`, robots.txt, sitemap (pas de brouillon, pas de version non traduite, `x-default`), `noindex` des articles non traduits, `<title>` dans la langue de la page, absence de mojibake, réparation de l'encodage.
   - Secteurs : brouillons en 404, aperçu staff en `noindex`, page publiée (FAQPage, hreflang sans AR, secteur prérempli, lien de pied de page, sitemap).
   - Leads : préremplissage, enregistrement de l'attribution, `generate_lead` **une seule fois** et **sans donnée personnelle**, aucun événement sans soumission ni si le formulaire est invalide, troncature.
   - Blog : assainissement XSS, recalcul du temps de lecture, briefs en 404, rendu d'un article publié.
   - Core : aucun CDN bloquant, consentement refusé par défaut, cases décochées, Range 206 et traversée de chemin, `responsive_image`.
 - `manage.py check` OK · `makemigrations --check` : aucune migration manquante · `check --deploy` : 3 avertissements liés à la configuration de l'environnement local (voir §9).
-- **Crawl local** (paramètres de production, DEBUG désactivé) : **toutes les URL du sitemap répondent 200** (81 URL avec la base locale, contre 114 annoncées pour la production) et **200 liens ou ressources internes** ont été contrôlés. Aucun lien cassé, aucune 5xx. Canonical auto-référent partout, hreflang réciproques, une seule `<h1>` par page, aucun `alt` manquant, aucun `src` vide. Seule exception : l'`<img>` de la lightbox, remplie par JS, n'a pas de dimensions.
+- **Crawl local après fusion** (paramètres de production, DEBUG désactivé) : **les 102 URL du sitemap local répondent 200** et **192 liens ou ressources internes** ont été contrôlés. Comparaison avec les **114 URL de production** : les 13 absentes en local viennent des **données**, pas des routes (service `lead-generation`, 3 articles de blog et un slug arabe qui n'existent que dans la base de production). Toutes les routes de production existent dans le code fusionné.
+- **Crawl local avant fusion** : 81 URL, toutes en 200, et 200 liens ou ressources contrôlés. Aucun lien cassé, aucune 5xx. Canonical auto-référent partout, hreflang réciproques, une seule `<h1>` par page, aucun `alt` manquant, aucun `src` vide. Seule exception : l'`<img>` de la lightbox, remplie par JS, n'a pas de dimensions.
 - **Formulaires** : testés uniquement via le client de test Django, avec l'envoi d'e-mails simulé. **Aucun lead n'a été créé en production.**
-- **Captures** (FR/EN/AR, 1280 px, 1024 px et mobile) : design conservé, menu tenant sur une ligne à 1024 px (FR et AR), RTL correct, **aucune erreur JS**.
+- **Captures** (FR/EN/AR, 1280 px, 1024 px et mobile ; pages villes FR desktop et AR mobile après fusion) : design conservé, menu tenant sur une ligne à 1024 px (FR et AR), RTL correct, **aucune erreur JS**.
 - **Mode VR et visites** : bouton VR et Pannellum fonctionnels (chargement différé). La logique des visites n'a pas été modifiée.
 
 ---
 
 ## 8. Anomalies résiduelles
 
-1. LCP mobile de l'accueil entre 2,7 et 3,3 s en local (voir §6). À mesurer en production.
+1. LCP mobile de l'accueil entre 2,9 et 3,2 s en local, avant comme après fusion (voir §6). À mesurer en production.
 2. Contraste de `btn-primary` (décision de charte, voir §2-38).
 3. Vidéo hero : le gain réel de la commande `optimize_hero_video` n'est pas mesurable sur une vidéo synthétique. À lancer sur le vrai fichier.
-4. Le crawl de production (114 URL), la comparaison « avant » et la vérification des titres réellement servis en production (mojibake présent ou non) **restent à faire** dès que le domaine sera joignable.
-5. Points signalés en §2 (34 à 42), en attente de validation humaine.
+4. Le crawl de production a été fait (114 URL, voir §1) ; il reste à mesurer les scores PageSpeed avant et après déploiement.
+5. Points signalés en §2 (34 à 42, 47, 53 et 54), en attente de validation humaine.
+6. L'`<img>` de la lightbox (remplie en JS) reste sans dimensions ; contraste des couleurs de la charte (bleu `#3D8EB9`, gris du thème) sur les nouvelles pages villes.
 
 ---
 
@@ -235,7 +285,11 @@ Conditions : production simulée, Lighthouse mobile par défaut (Moto G Power, 4
 9. **Script anti-copie** : décider de sa suppression.
 10. **Contraste des boutons** : décision design.
 11. **Réseaux sociaux** : renseigner les URL réelles dans Paramètres du site (elles alimentent `sameAs`).
-12. Production : définir `DJANGO_SECRET_KEY` (clé longue et aléatoire), `SECURE_SSL_REDIRECT=True` si Apache ne force pas déjà HTTPS. Le réglage `X_FRAME_OPTIONS='DENY'` est possible si le site n'est jamais intégré dans une iframe : à vérifier pour les visites.
+12. **Widget CRM** : vérifier ce qu'il dépose (cookies, identifiants) et ce qu'il collecte. S'il suit les visiteurs, il doit être chargé **après consentement**, comme GTM : c'est un réglage simple à ajouter, mais il change le fonctionnement actuel du CRM, donc il faut votre accord. Vérifier aussi que la clé `data-key` est bien une clé publique de widget.
+13. **Pages villes** : valider ou corriger les affirmations listées en §2-53 (certification drone, LiDAR, délais de 24 à 48 h, devis sous 24 h, horaires, nombre de services).
+14. **Témoignages et logos clients** : n'en saisir que de réels, avec l'accord des clients.
+15. **Serveur de production** : le widget CRM y a été ajouté hors git. Avant le déploiement, lancer `git status` sur le serveur pour repérer d'autres modifications locales qui seraient écrasées.
+16. Production : définir `DJANGO_SECRET_KEY` (clé longue et aléatoire), `SECURE_SSL_REDIRECT=True` si Apache ne force pas déjà HTTPS. Le réglage `X_FRAME_OPTIONS='DENY'` est possible si le site n'est jamais intégré dans une iframe : à vérifier pour les visites.
 
 ---
 
@@ -243,7 +297,7 @@ Conditions : production simulée, Lighthouse mobile par défaut (Moto G Power, 4
 
 **Search Console**
 - Soumettre à nouveau `https://vrcreationcompany.com/sitemap.xml` après le déploiement.
-- Demander une indexation (inspection d'URL) pour l'accueil FR/EN/AR, les 6 services et Villa Méditerranée (AR).
+- Demander une indexation (inspection d'URL) pour l'accueil FR/EN/AR, les services, Villa Méditerranée (AR) et le hub « Zones d'intervention ».
 - Contrôler dans les rapports « Pages » et « Page avec redirection » les URL `/etudes-de-cas/…`, qui doivent passer en 301.
 - Surveiller les rapports Core Web Vitals (données terrain, 28 jours) et Résultats enrichis (FAQ, fil d'Ariane).
 
@@ -276,11 +330,14 @@ Conditions : production simulée, Lighthouse mobile par défaut (Moto G Power, 4
 ```bash
 # 0. Sauvegarde
 cp data/db.sqlite3 data/db.sqlite3.bak-$(date +%F) && tar czf media-backup-$(date +%F).tgz media/
-# 1. Code
-git fetch origin && git checkout claude/friendly-ride-uvv6yl   # ou merge dans la branche de prod
+# 1. Code — la production est sur seo-overhaul ; cette branche la contient déjà (fusion ffa6802)
+git status                                   # repérer les modifications locales du serveur (ex. widget CRM ajouté à la main)
+git fetch origin && git checkout claude/friendly-ride-uvv6yl   # ou fusionner cette branche dans seo-overhaul
 # 2. Dépendances (ajoutées : Markdown, nh3)
 pip install -r requirements.txt
 # 3. Migrations (schéma additif + données : liens, mojibake, meta EN/AR, brouillons secteurs/blog, statut blog)
+#    Elles s'appliquent après celles déjà présentes en production (services 0005_city, core 0020, blog 0003).
+python manage.py showmigrations | grep "\[ \]"   # doit lister les 12 migrations de cette branche
 python manage.py migrate
 # 4. Traductions et statiques (les CSS/polices compilés sont versionnés : Node n'est PAS requis sur le serveur)
 python manage.py compilemessages
@@ -291,24 +348,25 @@ python manage.py optimize_hero_video --apply --poster      # nécessite ffmpeg ;
 # 6. Redémarrer Passenger
 touch tmp/restart.txt
 ```
-Contrôles : `/fr/`, `/ar/realisations/fyl-lbhr-labyd-lmtost-km-khs-fkhr/`, `/fr/etudes-de-cas/residence-azure/` (doit répondre 301), `/sitemap.xml`, `/robots.txt`, un envoi de test du formulaire, une visite 360°, le mode VR.
+Contrôles : `/fr/`, `/ar/realisations/fyl-lbhr-labyd-lmtost-km-khs-fkhr/`, `/fr/etudes-de-cas/residence-azure/` (doit répondre 301), `/fr/zones-intervention/tetouan/`, `/sitemap.xml`, `/robots.txt`, présence du widget CRM dans le HTML, un envoi de test du formulaire, une visite 360°, le mode VR.
 
 Rebuild des CSS (uniquement si des gabarits changent de classes) : `cd frontend && npm ci && npm run build`. Rebuild des icônes : `python manage.py build_icons`.
 
 ### Retour arrière
 ```bash
-# Code
-git checkout 2119899              # ou le tag local backup/pre-seo-geo-audit-20261216
 # Base : restaurer la sauvegarde (le plus sûr)
 cp data/db.sqlite3.bak-AAAA-MM-JJ data/db.sqlite3
-# ou, sans sauvegarde, défaire les migrations (dans cet ordre) :
+# ou, sans sauvegarde, défaire les migrations AVANT de changer de code (dans cet ordre) :
 python manage.py migrate sectors zero
-python manage.py migrate blog 0002
+python manage.py migrate blog 0003_article_meta_description_article_meta_description_ar_and_more
 python manage.py migrate contact 0001
 python manage.py migrate portfolio 0001
-python manage.py migrate services 0004
+python manage.py migrate services 0005_city
 python manage.py migrate seo 0002
-python manage.py migrate core 0019
+python manage.py migrate core 0020_clientlogo_testimonial_alter_sitesettings_address_and_more
+# Code : revenir à la version de production actuelle
+git checkout de9933c              # = origin/seo-overhaul au moment de l'audit
 python manage.py collectstatic --noinput && touch tmp/restart.txt
+# Le widget CRM ne fait pas partie de de9933c : le remettre à la main dans base.html s'il le faut.
 ```
 Remarque : les migrations de données (réparation de l'encodage, liens, meta EN/AR, statut du blog) ont un retour arrière « no-op » : elles corrigent des données sans les remettre dans leur état d'origine, qui était erroné. Les briefs de blog et les pages secteurs en brouillon sont supprimés par leur retour arrière.
