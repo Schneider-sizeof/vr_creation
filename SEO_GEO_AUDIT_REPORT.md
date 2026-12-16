@@ -6,7 +6,7 @@
 - Date : 16/12/2026
 - Statut : **rien n'a été déployé en production.** Le déploiement attend votre validation (voir §12).
 
-> **Limite de l'environnement d'audit, à lire en premier.** La base de données et les médias de production ne sont pas dans le dépôt. Plusieurs CDN (cdn.tailwindcss.com, cdnjs, googletagmanager, flagcdn, unsplash) et le CRM (`crm.vrcreationcompany.com`) n'étaient pas joignables depuis l'environnement de travail. Le site de production (`vrcreationcompany.com`) est devenu joignable en cours de mission, **en lecture seule** : son sitemap (114 URL) et ses pages ont été crawlés, sans aucune écriture (aucun formulaire envoyé).
+> **Limite de l'environnement d'audit, à lire en premier.** La base de données et les médias de production ne sont pas dans le dépôt. Plusieurs CDN (cdn.tailwindcss.com, cdnjs, googletagmanager, flagcdn, unsplash) n'étaient pas joignables depuis l'environnement de travail. Le site de production (`vrcreationcompany.com`) est devenu joignable en cours de mission, **en lecture seule** : son sitemap (114 URL) et ses pages ont été crawlés, sans aucune écriture (aucun formulaire envoyé).
 > Par conséquent :
 > - Tout a été développé et testé **localement**, sur une base reconstruite **comme en production** : migrations et commandes de données de la branche `seo-overhaul` (`load_demo_data`, `seed_northern_cities`, `seed_seo`), **puis** les migrations de cette branche par-dessus. Les médias sont **synthétiques**, de même poids que ceux de l'audit (image hero de 4,46 Mio, vidéo de 12,6 Mio).
 > - Les scores PageSpeed « avant » n'ont pas pu être mesurés (outil externe non joignable). Les chiffres « avant » ci-dessous sont des poids de fichiers connus et des constats faits sur le HTML de production, pas des scores.
@@ -23,7 +23,7 @@
 - La production charge toujours **Tailwind par le CDN** (compilation dans le navigateur).
 - Les titres servis en production sont **corrects (pas de mojibake)** : le mojibake venait du fichier `seed_seo.py` du dépôt et n'apparaissait qu'avec une base reconstruite depuis ce fichier. La migration de réparation est donc sans effet en production (voir §2-18).
 - Le numéro +212 660 78 50 38 n'apparaît en production que dans un **commentaire HTML** `TODO_OWNER`, pas dans le contenu visible.
-- La production charge un **widget CRM absent de toutes les branches git** : `<script src="https://crm.vrcreationcompany.com/api/widget.js" data-key="…" data-mode="connect" defer>`, inséré entre `</head>` et `<body>`, donc ajouté directement sur le serveur. Il a été intégré au code (voir §2-47).
+- Le HTML de production contient une balise `<script>` **ajoutée à la main sur le serveur** (absente de toutes les branches git), placée entre `</head>` et `<body>` et suivie d'une balise `</body>` en trop : le HTML est donc invalide à cet endroit. Elle ne fait pas partie du site et n'est **pas reprise** dans le code : un déploiement depuis git la retire.
 
 **Constats sur le code du commit 2119899** :
 
@@ -46,7 +46,7 @@
 | Blog | Le contenu Markdown (produit par le générateur Gemini) était rendu brut avec `|safe` : mise en forme cassée et risque XSS. Le temps de lecture était figé après le premier enregistrement. Les articles similaires étaient calculés mais jamais affichés. Pas d'auteur structuré. Le blog n'apparaissait ni dans le menu ni dans le pied de page. |
 | Blog (bug de données) | La migration 0002 avait ajouté `status='draft'` par défaut à des articles **déjà publiés**. Le premier enregistrement dans l'admin les **dépubliait sans prévenir**. |
 | Secteurs, GEO | Aucune page sectorielle. Aucune page géographique, ce qui est une bonne chose : pas de pages minces dupliquées. |
-| CRM | Aucun CRM externe dans le dépôt (le widget `crm.vrcreationcompany.com` existe seulement sur le serveur de production, voir plus haut). Les leads sont enregistrés dans `ContactSubmission` (admin Django). Aucune attribution des leads (source, UTM, page d'origine). Aucun événement `generate_lead`. |
+| Leads | Les demandes de contact sont enregistrées dans `ContactSubmission` (admin Django). Aucune attribution des leads (source, UTM, page d'origine). Aucun événement `generate_lead`. |
 | Tests | 5 des 12 tests existants échouaient : le middleware de domaine canonique rejetait `testserver`. |
 
 ---
@@ -101,7 +101,7 @@
 44. ℹ️ Classes `prose` sans le plugin typography (pages légales, projets) : sans effet, mais inchangées pour préserver le rendu actuel. Le blog utilise un style dédié, `.article-body`.
 45. ℹ️ Classe `text-xxs` non définie (déjà présente avant). Le rendu reste inchangé.
 46. ℹ️ **Pages géographiques** : la production possède déjà, via `seo-overhaul`, un hub « Zones d'intervention » et 9 pages villes (Tanger, Tétouan, Asilah, Larache, Chefchaouen, Al Hoceima, M'diq, Martil, Fnideq), en 3 langues. Elles ont été **conservées**. Le contenu est propre à chaque ville (contexte local, quartiers, logistique, FAQ), donc ce ne sont pas des pages minces dupliquées. Aucune nouvelle page ville n'a été créée, et aucune ne déclare d'agence ou d'adresse locale : les données structurées décrivent un service rendu **depuis le bureau de Tanger** (voir 49).
-47. ✅ **Widget CRM** de production (absent de git) intégré au code : réglages `CRM_WIDGET_ENABLED`, `CRM_WIDGET_SRC`, `CRM_WIDGET_KEY` et `CRM_WIDGET_MODE` (valeurs par défaut identiques à la production : même URL, même clé publique, mode `connect`). Le script est chargé en `defer` avant `</body>`. Sans cela, un déploiement depuis git aurait **supprimé** le widget. Il est chargé sans attendre le consentement, comme aujourd'hui en production : **décision du 16/12/2026, conserver ce fonctionnement** (voir §9).
+47. ℹ️ Le `<script>` ajouté à la main dans le HTML du serveur de production (voir §1) n'est pas repris dans le code.
 48. ✅ **Sitemap** : les alternates utilisaient `hreflang="fr"`/`"ar"`, alors que les pages déclarent `fr-MA`/`ar-MA`. Le `x-default` pointait vers une URL sans préfixe (`/zones-intervention/…`), qui n'est qu'une redirection. Les deux sont maintenant identiques aux balises des pages (`x-default` → version `/fr/`). Le défaut existe aussi en production.
 49. ✅ **Pages villes** : WhatsApp codé en dur → numéro des Paramètres du site. Les CTA « devis » portent l'attribution (`?page=zone-<ville>`) et l'événement `request_quote`. Le JSON-LD ville est un `Service` dont le `provider` est l'entité unique (`#organization`), sans fausse agence locale. L'image de fond du hero, élément LCP en mobile, passe d'un JPEG de 223 Ko en CSS à un WebP responsive (LCP 3,0 s → 2,3–2,4 s). Ordre des titres corrigé, pastilles « #01 » de nouveau lisibles. Des **scénarios types** étaient présentés comme des projets réalisés (« Projets types réalisés à … », « Exemples récents de missions menées », « Livrables validés ») : reformulés en « Projets types à … », « Exemples de missions que nous pouvons mener », « Scénario type ».
 50. ✅ **Pages services enrichies** (catalogue de `seo-overhaul`) : la recherche des données se faisait avec le slug de la langue courante, donc l'enrichissement aurait disparu en EN/AR dès qu'un slug traduit diffère. Elle utilise maintenant le slug FR, stable. FAQ du catalogue par langue, avec repli sur les FAQ génériques. Les cartes « réalisations associées » affichaient « Tanger, Maroc » pour tous les projets : elles affichent maintenant le champ `location` du projet, s'il est rempli.
@@ -145,7 +145,7 @@
 - **12 briefs éditoriaux en BROUILLON** (migration `blog/0005`), sans aucun prix, chiffre ni client. Chacun contient la requête cible, l'intention, un plan, les informations à fournir et les services liés. **Ils ne sont jamais publiés automatiquement.**
 - Migrations `blog/0003` (schéma), `0004` (recalcul du temps de lecture) et `0006` (correctif de statut).
 
-### Phase 4 — Secteurs, portfolio, CRM, analytics
+### Phase 4 — Secteurs, portfolio, leads, analytics
 - **Nouvelle app `apps/sectors`**, administrable et multilingue (modeltranslation) : proposition de valeur, problèmes, services, bénéfices, livrables, contenu, projets réels (manuels et/ou par secteur du portfolio), FAQ (inline), CTA contact (secteur prérempli) et WhatsApp, image, meta.
   - **7 pages créées en brouillon** (migration `sectors/0002`) : promoteurs-immobiliers, architectes, hotels-tourisme, evenementiel, showrooms-commerces, industrie, collectivites-patrimoine. Contenu FR et EN **sans aucun chiffre, client ni prix**. L'arabe reste vide, donc ces pages ne seront pas publiées en AR tant qu'une traduction n'aura pas été faite.
   - Un brouillon (ou une page non traduite) renvoie 404 au public. L'aperçu est réservé au staff, en `noindex`. La page liste renvoie 404 tant qu'aucune page n'est publiée. Le lien du pied de page n'apparaît qu'à la première publication.
@@ -161,7 +161,7 @@
 - **Migrations renumérotées** après celles de la production (`services/0005_city`, `core/0020_clientlogo…`, `blog/0003_article_meta…`) : `services/0006` et `0007`, `core/0021`, `blog/0004` à `0007`. Vérifié sur une base créée et alimentée avec le code de `seo-overhaul`, puis migrée avec cette branche : les 12 migrations s'appliquent sans erreur et `makemigrations --check` ne signale rien.
 - Traductions : union des deux catalogues (3 libellés différaient ; la version de production a été gardée), plus les nouveaux libellés, en FR/EN/AR.
 - CSS Tailwind et sous-ensemble d'icônes recompilés pour les classes et icônes des pages villes.
-- Widget CRM, sitemap, pages villes, services, témoignages : voir §2, points 47 à 52.
+- Sitemap, pages villes, services, témoignages : voir §2, points 48 à 52.
 
 ---
 
@@ -180,7 +180,6 @@
 | Élément | URL / accès | État |
 |---|---|---|
 | Zones d'intervention (hub + 9 villes) | `/fr/zones-intervention/`, `/fr/zones-intervention/<ville>/` (FR/EN/AR) | Existant en production, conservé et corrigé (§2-49) |
-| Widget CRM | toutes les pages | Actif, réglable par `CRM_WIDGET_*` |
 | Hub Secteurs | `/fr/secteurs/`, `/en/secteurs/` | 404 tant qu'aucune page n'est publiée |
 | 7 pages secteurs | `/fr/secteurs/<slug>/` | **Brouillons** : à relire puis passer en « Publié » dans l'admin (Secteurs → Pages secteurs) |
 | 12 briefs de blog | Admin → Blog → Articles | **Brouillons**, à rédiger et valider |
@@ -206,7 +205,7 @@
 
 ### Lighthouse 12 « après », mesuré localement
 
-Conditions : production simulée, Lighthouse mobile par défaut (Moto G Power, 4G lente simulée) ou preset desktop, médias **synthétiques**. Le score « Bonnes pratiques » (75-76) est **pénalisé par le test en HTTP local** (`is-on-https`, `redirects-http`) et par les erreurs console de GTM et du widget CRM, bloqués dans l'environnement de test : ce ne sont pas des défauts du site.
+Conditions : production simulée, Lighthouse mobile par défaut (Moto G Power, 4G lente simulée) ou preset desktop, médias **synthétiques**. Le score « Bonnes pratiques » (75-76) est **pénalisé par le test en HTTP local** (`is-on-https`, `redirects-http`) et par l'erreur console de GTM, bloqué dans l'environnement de test : ce ne sont pas des défauts du site.
 
 **Après fusion avec le code de production** (base reconstruite comme en production, mêmes médias synthétiques) :
 
@@ -245,8 +244,8 @@ Conditions : production simulée, Lighthouse mobile par défaut (Moto G Power, 4
 
 ## 7. Résultats des tests
 
-- **Tests automatisés : 45/45 OK** (`python manage.py test`), dont 12 existants (5 étaient cassés avant) et **33 nouveaux** :
-  - Fusion avec la production : pages villes (canonical, hreflang FR/EN/AR, titre dans la langue, `provider` = entité unique), pages villes dans le sitemap avec des alternates identiques aux pages, un seul nœud `WebSite`, widget CRM présent et désactivable, FAQ et attribution des pages services, étoiles des témoignages fidèles à la note.
+- **Tests automatisés : 44/44 OK** (`python manage.py test`), dont 12 existants (5 étaient cassés avant) et **32 nouveaux** :
+  - Fusion avec la production : pages villes (canonical, hreflang FR/EN/AR, titre dans la langue, `provider` = entité unique), pages villes dans le sitemap avec des alternates identiques aux pages, un seul nœud `WebSite`, FAQ et attribution des pages services, étoiles des témoignages fidèles à la note.
   - SEO : hreflang réciproque avec slug arabe, canonicals, 301 de slug, 301 `etudes-de-cas` → `realisations`, vrais 404 `noindex`, robots.txt, sitemap (pas de brouillon, pas de version non traduite, `x-default`), `noindex` des articles non traduits, `<title>` dans la langue de la page, absence de mojibake, réparation de l'encodage.
   - Secteurs : brouillons en 404, aperçu staff en `noindex`, page publiée (FAQPage, hreflang sans AR, secteur prérempli, lien de pied de page, sitemap).
   - Leads : préremplissage, enregistrement de l'attribution, `generate_lead` **une seule fois** et **sans donnée personnelle**, aucun événement sans soumission ni si le formulaire est invalide, troncature.
@@ -267,7 +266,7 @@ Conditions : production simulée, Lighthouse mobile par défaut (Moto G Power, 4
 2. Contraste de `btn-primary` (décision de charte, voir §2-38).
 3. Vidéo hero : le gain réel de la commande `optimize_hero_video` n'est pas mesurable sur une vidéo synthétique. À lancer sur le vrai fichier.
 4. Le crawl de production a été fait (114 URL, voir §1) ; il reste à mesurer les scores PageSpeed avant et après déploiement.
-5. Points signalés en §2 (34 à 42, 47, 53 et 54), en attente de validation humaine.
+5. Points signalés en §2 (34 à 42, 53 et 54), en attente de validation humaine.
 6. L'`<img>` de la lightbox (remplie en JS) reste sans dimensions ; contraste des couleurs de la charte (bleu `#3D8EB9`, gris du thème) sur les nouvelles pages villes.
 
 ---
@@ -285,11 +284,10 @@ Conditions : production simulée, Lighthouse mobile par défaut (Moto G Power, 4
 9. **Script anti-copie** : décider de sa suppression.
 10. **Contraste des boutons** : décision design.
 11. **Réseaux sociaux** : renseigner les URL réelles dans Paramètres du site (elles alimentent `sameAs`).
-12. **Widget CRM** : **décision prise (16/12/2026) : il reste chargé comme aujourd'hui, sans attendre le consentement.** Point de vigilance pour votre conseil : si le widget dépose des cookies ou des identifiants de suivi, la réglementation peut exiger un consentement préalable ; le conditionner au consentement resterait un changement simple. Vérifier aussi que la clé `data-key` est bien une clé publique de widget.
-13. **Pages villes** : valider ou corriger les affirmations listées en §2-53 (certification drone, LiDAR, délais de 24 à 48 h, devis sous 24 h, horaires, nombre de services).
-14. **Témoignages et logos clients** : n'en saisir que de réels, avec l'accord des clients.
-15. **Serveur de production** : le widget CRM y a été ajouté hors git. Avant le déploiement, lancer `git status` sur le serveur pour repérer d'autres modifications locales qui seraient écrasées.
-16. Production : définir `DJANGO_SECRET_KEY` (clé longue et aléatoire), `SECURE_SSL_REDIRECT=True` si Apache ne force pas déjà HTTPS. Le réglage `X_FRAME_OPTIONS='DENY'` est possible si le site n'est jamais intégré dans une iframe : à vérifier pour les visites.
+12. **Pages villes** : valider ou corriger les affirmations listées en §2-53 (certification drone, LiDAR, délais de 24 à 48 h, devis sous 24 h, horaires, nombre de services).
+13. **Témoignages et logos clients** : n'en saisir que de réels, avec l'accord des clients.
+14. **Serveur de production** : des fichiers y ont été modifiés hors git (au moins `base.html`, voir §1). Avant le déploiement, lancer `git status` sur le serveur pour repérer les modifications locales qui seraient écrasées.
+15. Production : définir `DJANGO_SECRET_KEY` (clé longue et aléatoire), `SECURE_SSL_REDIRECT=True` si Apache ne force pas déjà HTTPS. Le réglage `X_FRAME_OPTIONS='DENY'` est possible si le site n'est jamais intégré dans une iframe : à vérifier pour les visites.
 
 ---
 
@@ -331,7 +329,7 @@ Conditions : production simulée, Lighthouse mobile par défaut (Moto G Power, 4
 # 0. Sauvegarde
 cp data/db.sqlite3 data/db.sqlite3.bak-$(date +%F) && tar czf media-backup-$(date +%F).tgz media/
 # 1. Code — la production est sur seo-overhaul ; cette branche la contient déjà (fusion ffa6802)
-git status                                   # repérer les modifications locales du serveur (ex. widget CRM ajouté à la main)
+git status                                   # repérer les modifications locales du serveur (au moins base.html, voir §1)
 git fetch origin && git checkout claude/friendly-ride-uvv6yl   # ou fusionner cette branche dans seo-overhaul
 # 2. Dépendances (ajoutées : Markdown, nh3)
 pip install -r requirements.txt
@@ -348,7 +346,7 @@ python manage.py optimize_hero_video --apply --poster      # nécessite ffmpeg ;
 # 6. Redémarrer Passenger
 touch tmp/restart.txt
 ```
-Contrôles : `/fr/`, `/ar/realisations/fyl-lbhr-labyd-lmtost-km-khs-fkhr/`, `/fr/etudes-de-cas/residence-azure/` (doit répondre 301), `/fr/zones-intervention/tetouan/`, `/sitemap.xml`, `/robots.txt`, présence du widget CRM dans le HTML, un envoi de test du formulaire, une visite 360°, le mode VR.
+Contrôles : `/fr/`, `/ar/realisations/fyl-lbhr-labyd-lmtost-km-khs-fkhr/`, `/fr/etudes-de-cas/residence-azure/` (doit répondre 301), `/fr/zones-intervention/tetouan/`, `/sitemap.xml`, `/robots.txt`, un envoi de test du formulaire, une visite 360°, le mode VR.
 
 Rebuild des CSS (uniquement si des gabarits changent de classes) : `cd frontend && npm ci && npm run build`. Rebuild des icônes : `python manage.py build_icons`.
 
@@ -367,6 +365,5 @@ python manage.py migrate core 0020_clientlogo_testimonial_alter_sitesettings_add
 # Code : revenir à la version de production actuelle
 git checkout de9933c              # = origin/seo-overhaul au moment de l'audit
 python manage.py collectstatic --noinput && touch tmp/restart.txt
-# Le widget CRM ne fait pas partie de de9933c : le remettre à la main dans base.html s'il le faut.
 ```
 Remarque : les migrations de données (réparation de l'encodage, liens, meta EN/AR, statut du blog) ont un retour arrière « no-op » : elles corrigent des données sans les remettre dans leur état d'origine, qui était erroné. Les briefs de blog et les pages secteurs en brouillon sont supprimés par leur retour arrière.

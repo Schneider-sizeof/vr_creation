@@ -140,7 +140,7 @@ class TextRepairTests(TestCase):
 
 
 class MergedProductionFeatureTests(TestCase):
-    """Features coming from the production branch (city pages, CRM widget)
+    """Features coming from the production branch (city pages, testimonials)
     combined with the SEO rules of this branch."""
 
     def setUp(self):
@@ -179,13 +179,8 @@ class MergedProductionFeatureTests(TestCase):
     def test_single_website_node(self):
         html = self.client.get('/fr/').content.decode()
         self.assertEqual(html.count('"@id":"https://vrcreationcompany.com/#website"'), 1)
-
-    def test_crm_widget_loaded_and_configurable(self):
-        html = self.client.get('/fr/').content.decode()
-        self.assertIn('src="https://crm.vrcreationcompany.com/api/widget.js"', html)
-        self.assertIn('data-mode="connect"', html)
-        with self.settings(CRM_WIDGET_ENABLED=False):
-            self.assertNotIn('crm.vrcreationcompany.com', self.client.get('/fr/').content.decode())
+        # The site loads no script from the separate CRM application.
+        self.assertNotIn('crm.vrcreationcompany.com', html)
 
     def test_service_detail_faq_fallback_and_attribution(self):
         from apps.services.models import Service

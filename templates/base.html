@@ -125,8 +125,5 @@
     {% endif %}
 
     {% block extra_js %}{% endblock %}
-
-    {# CRM widget (crm.vrcreationcompany.com) — settings CRM_WIDGET_* #}
-    {% if crm_widget %}<script src="{{ crm_widget.src }}" data-key="{{ crm_widget.key }}" data-mode="{{ crm_widget.mode }}" defer></script>{% endif %}
 </body>
 </html>
