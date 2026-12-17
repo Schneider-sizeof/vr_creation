@@ -7,6 +7,7 @@ import requests
 from django.test import TestCase, Client, override_settings
 from django.contrib.auth import get_user_model
 from django.urls import reverse
+from django.utils import translation
 from apps.blog.models import Article, Category
 from apps.blog.services import (
     generate_blog_post_with_gemini,
@@ -186,3 +187,56 @@ class BlogRenderingAndDraftsTestCase(TestCase):
         self.assertContains(resp, '<strong>gras</strong>', html=False)
         self.assertContains(resp, 'BlogPosting')
         self.assertContains(resp, 'min de lecture')
+
+
+class BlogCoverDisplayTestCase(TestCase):
+    """Les couvertures 16:9 s'affichent entières (pas de recadrage) dans les cartes."""
+
+    def setUp(self):
+        import io, tempfile
+        from PIL import Image
+        from django.core.files.uploadedfile import SimpleUploadedFile
+        from django.utils import timezone
+        self._media = tempfile.TemporaryDirectory()
+        self._override = override_settings(MEDIA_ROOT=self._media.name)
+        self._override.enable()
+        translation.activate('fr')
+        buf = io.BytesIO()
+        Image.new('RGB', (1400, 788), (30, 90, 140)).save(buf, 'PNG')
+        cat = Category.objects.create(name='Conseils', slug='conseils-cover-test')
+        self.articles = []
+        for i in range(2):
+            a = Article(title=f'Couverture {i}', title_fr=f'Couverture {i}', title_en=f'Cover {i}',
+                        title_ar=f'غلاف {i}', slug=f'couverture-{i}', slug_fr=f'couverture-{i}',
+                        slug_en=f'cover-{i}', slug_ar=f'ghilaf-{i}', excerpt='e', content='texte',
+                        category=cat, published_date=timezone.now(), status='published')
+            a.featured_image = SimpleUploadedFile(f'cover{i}.png', buf.getvalue(), content_type='image/png')
+            a.save()
+            self.articles.append(a)
+
+    def tearDown(self):
+        translation.activate('fr')  # les requêtes /ar/ laissent la langue active
+        self._override.disable()
+        self._media.cleanup()
+
+    def _assert_uncropped(self, html):
+        self.assertIn('aspect-video object-contain object-center', html)
+        self.assertNotIn('object-cover', html.split('<main', 1)[-1].split('</main>', 1)[0])
+
+    def test_list_cards_all_languages(self):
+        for lang in ('fr', 'en', 'ar'):
+            resp = self.client.get(f'/{lang}/blog/')
+            self.assertEqual(resp.status_code, 200, lang)
+            html = resp.content.decode()
+            self._assert_uncropped(html)
+            self.assertNotIn('relative h-48 overflow-hidden', html)
+            self.assertIn('loading="lazy"', html)
+            self.assertIn('.webp', html)
+
+    def test_related_cards(self):
+        resp = self.client.get(self.articles[0].get_absolute_url())
+        self.assertEqual(resp.status_code, 200)
+        html = resp.content.decode()
+        self.assertIn('Couverture 1', html)
+        self._assert_uncropped(html)
+        self.assertNotIn('h-44 overflow-hidden', html)

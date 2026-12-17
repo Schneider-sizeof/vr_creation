@@ -23,11 +23,11 @@
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
             {% for article in articles %}
             <article class="card p-0 overflow-hidden border-0 shadow-sm hover:shadow-md transition-shadow group">
-                <div class="relative h-48 overflow-hidden">
+                <div class="relative overflow-hidden bg-gray-100">
                     {% if article.featured_image %}
-                    {% responsive_image article.featured_image alt=article.title css="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" sizes="(min-width:1024px) 33vw, (min-width:768px) 50vw, 100vw" extra="onerror=\"this.onerror=null;this.src='/static/img/strategic/projet-immobilier.webp';\"" %}
+                    {% responsive_image article.featured_image alt=article.title css="w-full h-auto aspect-video object-contain object-center" sizes="(min-width:1024px) 33vw, (min-width:768px) 50vw, 100vw" extra="onerror=\"this.onerror=null;this.src='/static/img/strategic/projet-immobilier.webp';\"" %}
                     {% else %}
-                    <img src="/static/img/strategic/projet-immobilier.webp" alt="" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" width="1200" height="630" loading="lazy">
+                    <img src="/static/img/strategic/projet-immobilier.webp" alt="" class="w-full h-auto aspect-video object-contain object-center" width="1200" height="630" loading="lazy">
                     {% endif %}
                     {% if article.category %}<div class="absolute top-4 left-4 rtl:left-auto rtl:right-4 bg-primary text-white text-xs font-bold px-3 py-1 rounded-full">
                         {{ article.category }}
