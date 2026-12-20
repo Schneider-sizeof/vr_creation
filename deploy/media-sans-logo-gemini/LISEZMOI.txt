@@ -4,7 +4,7 @@ par-dessus, puis de régénérer les variantes WebP.
 
   cd ~/vr_creation
   mkdir -p ~/sauvegarde-media-gemini && cp -a media/case_studies media/portfolio media/services ~/sauvegarde-media-gemini/
-  cp -a deploy/media-sans-logo-gemini/media/. media/
+  cp -a deploy/media-sans-logo-gemini/fichiers/. media/
   python manage.py optimize_media --force
   touch tmp/restart.txt
 
