@@ -1,4 +1,5 @@
 Images téléversées via l'admin (dossier media/ du serveur, hors git), logo Gemini retiré.
+Chaque image existe en .webp et en .png sur le serveur : les deux versions sont fournies.
 Mêmes noms et mêmes dimensions que les fichiers actuels du serveur : il suffit de les copier
 par-dessus, puis de régénérer les variantes WebP.
 
