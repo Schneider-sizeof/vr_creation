@@ -1,0 +1,11 @@
+Images téléversées via l'admin (dossier media/ du serveur, hors git), logo Gemini retiré.
+Mêmes noms et mêmes dimensions que les fichiers actuels du serveur : il suffit de les copier
+par-dessus, puis de régénérer les variantes WebP.
+
+  cd ~/vr_creation
+  mkdir -p ~/sauvegarde-media-gemini && cp -a media/case_studies media/portfolio media/services ~/sauvegarde-media-gemini/
+  cp -a deploy/media-sans-logo-gemini/media/. media/
+  python manage.py optimize_media --force
+  touch tmp/restart.txt
+
+Ce dossier peut être supprimé du dépôt une fois la copie faite.
