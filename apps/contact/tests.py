@@ -59,3 +59,34 @@ class LeadAttributionTests(TestCase):
         resp = self._post(utm_campaign='x' * 1000)
         self.assertEqual(resp.status_code, 302)
         self.assertEqual(len(ContactSubmission.objects.get().utm_campaign), 150)
+
+
+class ContactEmailTests(TestCase):
+    """One submission = a notification to the business inbox + a confirmation to the visitor,
+    both sent from contact@vrcreationcompany.com."""
+
+    def test_notification_and_confirmation(self):
+        from django.core import mail
+        from django.test import override_settings
+        with override_settings(EMAIL_BACKEND='django.core.mail.backends.locmem.EmailBackend',
+                               DEFAULT_FROM_EMAIL='VR Creation <contact@vrcreationcompany.com>',
+                               CONTACT_EMAIL='contact@vrcreationcompany.com'):
+            for lang, word in (('fr', 'Confirmation'), ('en', 'Confirmation'), ('ar', 'تأكيد')):
+                mail.outbox = []
+                resp = self.client.post(f'/{lang}/contact/', {
+                    'name': 'Jean Test', 'email': 'jean@example.invalid', 'phone': '0600000000',
+                    'subject': 'Projet', 'sector': 'immobilier', 'message': 'Bonjour',
+                    'form_time': int(time.time()) - 10, 'website_url': ''})
+                self.assertEqual(resp.status_code, 302, lang)
+                self.assertEqual(len(mail.outbox), 2, lang)
+                notif, confirm = mail.outbox
+                self.assertEqual(notif.to, ['contact@vrcreationcompany.com'])
+                self.assertEqual(notif.reply_to, ['jean@example.invalid'])
+                self.assertIn('Jean Test', notif.body)
+                self.assertEqual(confirm.to, ['jean@example.invalid'])
+                self.assertEqual(confirm.reply_to, ['contact@vrcreationcompany.com'])
+                self.assertIn(word, confirm.subject)
+                for m in (notif, confirm):
+                    self.assertEqual(m.from_email, 'VR Creation <contact@vrcreationcompany.com>')
+                    self.assertEqual(len(m.alternatives), 1)  # HTML + plain text
+                self.client.cookies.clear()

@@ -1,6 +1,7 @@
 """
 Context processor to inject site settings into all templates.
 """
+from django.conf import settings
 from django.utils.translation import get_language
 
 from .models import SiteSettings, Promotion
@@ -28,4 +29,11 @@ def site_settings(request):
         'current_language': current_language,
         'is_rtl': is_rtl,
         'text_dir': 'rtl' if is_rtl else 'ltr',
+        'crm_widget': _crm_widget(),
     }
+
+
+def _crm_widget():
+    key = getattr(settings, 'CRM_WIDGET_KEY', '')
+    src = getattr(settings, 'CRM_WIDGET_SRC', '')
+    return {'key': key, 'src': src} if key and src else None

@@ -179,8 +179,10 @@ class MergedProductionFeatureTests(TestCase):
     def test_single_website_node(self):
         html = self.client.get('/fr/').content.decode()
         self.assertEqual(html.count('"@id":"https://vrcreationcompany.com/#website"'), 1)
-        # The site loads no script from the separate CRM application.
-        self.assertNotIn('crm.vrcreationcompany.com', html)
+        # CRM widget: loaded once, attached to existing forms only, never to the language switcher.
+        self.assertEqual(html.count('crm.vrcreationcompany.com/api/widget.js'), 1)
+        self.assertIn('data-mode="connect" data-fallback="none" data-lang="fr"', html)
+        self.assertNotIn('class="lang-switch-form', html.replace('data-crm-ignore class="lang-switch-form', ''))
 
     def test_service_detail_faq_fallback_and_attribution(self):
         from apps.services.models import Service

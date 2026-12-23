@@ -23,6 +23,14 @@ except ImportError:
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
 BASE_DIR = Path(__file__).resolve().parent.parent.parent
 
+# Server secrets (SMTP password, SECRET_KEY...) live in BASE_DIR/.env, outside git.
+# Loaded here too so that manage.py commands see the same values as the site.
+try:
+    from dotenv import load_dotenv
+    load_dotenv(BASE_DIR / '.env', override=False)
+except ImportError:
+    pass
+
 # SECURITY WARNING: keep the secret key used in production secret!
 SECRET_KEY = os.environ.get(
     'DJANGO_SECRET_KEY',
@@ -196,6 +204,12 @@ EMAIL_HOST_PASSWORD = os.environ.get('EMAIL_HOST_PASSWORD', '')
 DEFAULT_FROM_EMAIL = os.environ.get('DEFAULT_FROM_EMAIL', 'VR Creation <contact@vrcreationcompany.com>')
 SERVER_EMAIL = os.environ.get('SERVER_EMAIL', 'contact@vrcreationcompany.com')
 CONTACT_EMAIL = os.environ.get('CONTACT_EMAIL', 'contact@vrcreationcompany.com')
+
+# CRM lead capture: the widget attaches to the site's existing forms only
+# (data-mode="connect", no automatic button). The key is public by design
+# (sending is restricted to the site's domain by the CRM); empty disables it.
+CRM_WIDGET_SRC = os.environ.get('CRM_WIDGET_SRC', 'https://crm.vrcreationcompany.com/api/widget.js')
+CRM_WIDGET_KEY = os.environ.get('CRM_WIDGET_KEY', 'a9cb6a3d6417a3a037c2563b7677ce4e5a8b6a03')
 
 # Google Search Console Verification ID (fallback from .env if not in admin)
 GOOGLE_SEARCH_CONSOLE_ID = os.environ.get('GOOGLE_SEARCH_CONSOLE_ID', '')

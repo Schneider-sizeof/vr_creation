@@ -7,7 +7,7 @@ from django.utils.translation import gettext_lazy as _
 from django.views.decorators.cache import cache_page
 
 from .models import (
-    TeamMember, Value, Strength, ProcessStep, HeroSlide, StrategicSuccess, Promotion,
+    Value, Strength, ProcessStep, HeroSlide, StrategicSuccess, Promotion,
     Testimonial, ClientLogo
 )
 from apps.services.models import Service, City
@@ -75,7 +75,6 @@ def home(request):
     promotions = list(Promotion.objects.filter(is_active=True).order_by('order'))
     testimonials = Testimonial.objects.filter(is_active=True)
     client_logos = ClientLogo.objects.filter(is_active=True)
-    team_members = TeamMember.objects.all()
 
     context = {
         'services': services,
@@ -89,7 +88,6 @@ def home(request):
         'promotions': promotions,
         'testimonials': testimonials,
         'client_logos': client_logos,
-        'team_members': team_members,
         'page_seo': get_page_seo('home'),
         'page_identifier': 'home',
     }
@@ -97,8 +95,7 @@ def home(request):
 
 
 def about(request):
-    """About page — history, team, values, methodology."""
-    team_members = TeamMember.objects.all()
+    """About page — history, values, methodology."""
     values = Value.objects.all()
     process_steps = ProcessStep.objects.all()
     strengths = Strength.objects.all()
@@ -106,7 +103,6 @@ def about(request):
     client_logos = ClientLogo.objects.filter(is_active=True)
     
     context = {
-        'team_members': team_members,
         'values': values,
         'process_steps': process_steps,
         'strengths': strengths,

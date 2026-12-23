@@ -124,6 +124,11 @@
     <script id="ga-script-holder" data-ga-id="{{ site_settings.google_analytics_id }}" style="display:none;"></script>
     {% endif %}
 
+    {# CRM: also sends leads from the existing forms (no extra button or form). #}
+    {% if crm_widget %}
+    <script src="{{ crm_widget.src }}" data-key="{{ crm_widget.key }}" data-mode="connect" data-fallback="none" data-lang="{{ current_language|slice:':2' }}" defer></script>
+    {% endif %}
+
     {% block extra_js %}{% endblock %}
 </body>
 </html>

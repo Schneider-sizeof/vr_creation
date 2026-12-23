@@ -52,7 +52,7 @@
                     {% get_language_info_list for LANGUAGES as languages %}
                     {% for language in languages %}
                         {% get_translated_url language.code as translated_url %}
-                        <form action="{% url 'set_language' %}" method="post" class="lang-switch-form block">
+                        <form action="{% url 'set_language' %}" method="post" data-crm-ignore class="lang-switch-form block">
                             {% csrf_token %}
                             <input name="next" type="hidden" value="{{ translated_url }}">
                             <input name="language" type="hidden" value="{{ language.code }}">
@@ -107,7 +107,7 @@
                 {% get_language_info_list for LANGUAGES as languages %}
                 {% for language in languages %}
                     {% get_translated_url language.code as translated_url %}
-                    <form action="{% url 'set_language' %}" method="post" class="lang-switch-form inline-block">
+                    <form action="{% url 'set_language' %}" method="post" data-crm-ignore class="lang-switch-form inline-block">
                         {% csrf_token %}
                         <input name="next" type="hidden" value="{{ translated_url }}">
                         <input name="language" type="hidden" value="{{ language.code }}">

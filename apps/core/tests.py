@@ -89,3 +89,18 @@ class MediaAndPerformanceTestCase(TestCase):
         self.assertIn('src="/static/img/strategic/projet-immobilier.webp"', out)
         self.assertIn('alt="A"', out)
         self.assertIn('loading="lazy"', out)
+
+
+class AboutPageTests(TestCase):
+    def test_team_section_removed(self):
+        from apps.core.models import TeamMember
+        TeamMember.objects.create(name='Membre Test', role='Artiste 3D')
+        from django.utils import translation
+        for lang in ('fr', 'en', 'ar'):
+            with translation.override(lang):
+                url = reverse('core:about')
+            resp = self.client.get(url)
+            self.assertEqual(resp.status_code, 200, url)
+            html = resp.content.decode()
+            self.assertNotIn('Membre Test', html, lang)
+            self.assertNotIn('Les talents derrière vos créations', html)
